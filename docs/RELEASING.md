@@ -1,8 +1,9 @@
 # Releasing Skative
 
 The full path from a version bump to a published release: build a signed
-APK, verify its signature, attach it to a GitHub release, publish it on
-Zapstore, and point skative.com at it.
+APK, verify its signature, publish it on Zapstore (which uploads it to
+`files.decented.org`), attach the same APK to a GitHub release, and point
+skative.com at it.
 
 Releases used to be announced over Nostr for the app's own update check
 (kind 30063, `tools/release/`). That path is parked: Settings now sends
@@ -192,50 +193,61 @@ canonical one recorded in step 0 and in the README. If it doesn't — wrong
 keystore, or `keystore.properties` was missing and the build silently fell
 back to the debug key — stop, do not publish, and go find out why.
 
-## 5. Publish a GitHub release
+## 5. Publish on Zapstore
 
-The tag is `vX.Y.Z`; Zapstore reads releases whose tag matches
-`release_filter` in `zapstore.yaml`. Name the asset after the version:
+Needs [`zsp`](https://github.com/zapstore/zsp) and two environment variables:
+
+- `SIGN_WITH`: the `bunker://` URI of the Zapstore connection on the decented
+  Heartwood. It signs as the "decented releases" persona, and only kinds
+  32267 (the app listing), 30063 (the release), 3063 (the APK) and 24242
+  (Blossom uploads). zsp keeps its client key, so only the first connection
+  on a machine needs pairing on the device.
+- `BLOSSOM_URL=https://files.decented.org`: decented's own Blossom server.
+  It takes uploads only from the publisher's key, at most 256 MiB a file,
+  and serves them to anyone by hash.
+
+**Once per publisher key:**
+- Run `zsp` yourself and let its wizard link the APK signing certificate to
+  the publisher npub (a NIP-C1 proof). It needs the release keystore, so
+  don't hand it to anyone else to run.
+- Publish the persona's Blossom server list (kind 10063) naming
+  `https://files.decented.org`, and its relay list (kind 10002). Zapstore
+  reads listings and files from these, and zsp also copies uploads to every
+  server in the 10063 list.
+
+Then, from the repository root, after the release build (§3) and the
+signature check (§4):
+
+```bash
+zsp publish -q
+```
+
+It reads `zapstore.yaml`, takes `app/build/outputs/apk/release/app-release.apk`,
+uploads it (and the icon, when the listing changed) to `files.decented.org`,
+and signs the events. Hold the Heartwood button for each approval
+promptly: an upload approval is only valid for 5 minutes. A `pending`
+result means the relay accepted the events and is running its own checks.
+
+The APK's address is then `https://files.decented.org/<sha256>.apk`
+(`sha256sum app/build/outputs/apk/release/app-release.apk`).
+
+## 6. Attach the APK to a GitHub release
+
+Optional, for people who look on GitHub. Same file, so the same hash:
 
 ```bash
 cp app/build/outputs/apk/release/app-release.apk /tmp/skative-X.Y.Z.apk
 gh release create vX.Y.Z /tmp/skative-X.Y.Z.apk --title "Skative X.Y.Z" --notes-file <notes>
 ```
 
-The repository must be public for Zapstore and riders to download the asset.
-
-## 6. Publish on Zapstore
-
-Needs [`zsp`](https://github.com/zapstore/zsp) and, in `SIGN_WITH`, the
-`bunker://` URI of the Zapstore connection on the decented Heartwood. That
-connection signs, as the decented publisher key: kind 32267 (the app
-listing), 30063 (the release), 3063 (the APK) and 24242 (Blossom uploads of
-the icon). zsp keeps its client key, so only the first connection on a
-machine needs pairing on the device.
-
-**Once per publisher key:** run `zsp` yourself and let its wizard link the
-APK signing certificate to the publisher npub (a NIP-C1 proof). It needs
-the release keystore, so don't hand it to anyone else to run.
-
-Then, from the repository root:
-
-```bash
-zsp publish -q
-```
-
-It reads `zapstore.yaml`, downloads the APK from the GitHub release, checks
-it, and asks Heartwood for each signature (hold the button). The listing
-event is skipped when nothing in it changed. A `pending` result means the
-relay accepted the events and is running its own checks.
-
 ## 7. Point skative.com at the release
 
-In the `skative-site` repository, with the same APK and its GitHub release
-asset URL:
+In the `skative-site` repository, with the same APK and its
+`files.decented.org` address from §5:
 
 ```bash
 python3 scripts/site-release.py ../skative/app/build/outputs/apk/release/app-release.apk \
-  X.Y.Z N YYYY-MM-DD https://github.com/decented/skative/releases/download/vX.Y.Z/skative-X.Y.Z.apk
+  X.Y.Z N YYYY-MM-DD https://files.decented.org/<sha256>.apk
 ```
 
 Commit, merge and run its deploy workflow (see that repository's README).
@@ -273,7 +285,7 @@ release key held on the signer (section 1) and announcing every release.
   `signingConfig` (falls back to debug when no keystore is present), and
   `buildFeatures.buildConfig` (exposes `BuildConfig.VERSION_CODE` /
   `VERSION_NAME` at runtime, e.g. to `UpdateChecker`).
-- `zapstore.yaml` — the Zapstore listing and where `zsp` finds the APK (§6).
+- `zapstore.yaml` — the Zapstore listing and where `zsp` finds the APK (§5).
 - `tools/release/publish-release.mjs` — announces one release over Nostr (parked, §9).
 - `tools/release/check-release.mjs` — reads back the latest announced release.
 - `tools/release/README.md` — the channel format, all flags, key rotation.

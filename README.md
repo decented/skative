@@ -27,8 +27,11 @@ otherwise) and the publishing runbook, see [docs/RELEASING.md](docs/RELEASING.md
 
 ## Install
 
-Releases are published on [Zapstore](https://zapstore.dev) and as APKs on this repository's GitHub Releases
-and [skative.com](https://skative.com). Android 10 or later, arm64.
+Releases are published on [Zapstore](https://zapstore.dev), with the APK hosted at `files.decented.org`. The
+same APK is on this repository's GitHub Releases and [skative.com](https://skative.com). Android 10 or later, arm64.
+
+**Publisher:** releases are signed on Nostr by "decented releases",
+`npub19358tntucskud9l5545pv725d83us48py65nd243mzd7jsllvjuqp5vw3g` (`releases@decented.org`).
 
 **Release signing certificate SHA-256:** `ffe7b27f28c46ad870af0caa9d7e983e61780859aac4b250483125468b63073a`
 

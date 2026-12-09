@@ -1,9 +1,8 @@
 # Zapstore listing, read by `zsp publish` (docs/RELEASING.md, "Publish on
-# Zapstore"). The APK comes from this repository's GitHub release for the tag.
+# Zapstore"). zsp takes the locally built, release-signed APK and uploads it
+# to the Blossom server in BLOSSOM_URL (https://files.decented.org).
 repository: https://github.com/decented/skative
-release_source: https://github.com/decented/skative
-release_filter: '^v[0-9]+\.[0-9]+\.[0-9]+$'
-match: '\.apk$'
+release_source: ./app/build/outputs/apk/release/app-release.apk
 
 name: Skative
 summary: A video-first trick scrapbook for skate, scooter and BMX
