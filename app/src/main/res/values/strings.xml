@@ -1,0 +1,987 @@
+<resources>
+    <string name="app_name">Skative</string>
+
+    <!-- Brand line and descriptive line (guidelines §5, replaced 2026-09-27). Shown together,
+         under the mark + wordmark, on the welcome screen and in About (Settings). -->
+    <string name="brand_line">Practice. Progress. Proof.</string>
+    <string name="brand_descriptive">Track what you\'re learning, record what you land, and share your progression.</string>
+
+    <!-- Add clip flow -->
+    <string name="add_clip_title">Add %1$s clip</string>
+    <string name="step_pick">Pick a video</string>
+    <string name="step_pick_summary">%1$s, %2$d x %3$d</string>
+    <string name="step_trim">Trim</string>
+    <string name="step_trim_summary">%1$s selected</string>
+    <string name="step_sticker">Sticker</string>
+    <string name="step_sticker_summary">Frame and crop chosen</string>
+    <string name="step_tag">Tag the trick</string>
+    <string name="pick_video">Choose from camera roll</string>
+    <string name="pick_another_video">Choose a different video</string>
+    <string name="reading_video">Reading the video…</string>
+    <string name="trim_length">%1$s</string>
+    <string name="trim_rotate">Rotate</string>
+    <string name="trim_rotate_hint">If the camera guessed which way was up.</string>
+    <string name="sticker_hint">Drag the square to move it, pinch to resize.</string>
+    <string name="sticker_size">Crop %1$d%%</string>
+    <string name="trick">Trick</string>
+    <string name="yours_group">Yours (%1$d)</string>
+    <string name="family_header">%1$s (%2$d)</string>
+    <string name="no_trick_matches">No tricks match your search.</string>
+    <string name="context_label">Where</string>
+    <string name="more_contexts">%1$d more</string>
+    <string name="modifiers_label">Modifiers</string>
+    <string name="outcome_label">How did it go</string>
+    <string name="outcome_landed">Landed</string>
+    <string name="outcome_bail">Bail</string>
+    <!-- decisions-v0.2 §20a: a bail is stepping off, a fail is committing and not landing. -->
+    <string name="outcome_fail">Fail</string>
+    <!-- decisions-v0.2 §30: committed, rode away, not the full trick. Also the Bag section and
+         Friends feed chip's label, which are simply "Sketchy" too, so one string does both jobs. -->
+    <string name="outcome_sketchy">Sketchy</string>
+    <!-- decisions-v0.2 §31: an optional note on a trick, beyond what the tags already say. -->
+    <string name="note_label">Note</string>
+    <string name="note_hint">Anything worth remembering — wind, third try, foot slipped</string>
+    <string name="spot_label">Spot (optional)</string>
+    <string name="performed_on">Filmed %1$s</string>
+    <string name="save_clip">Save to the bag</string>
+    <string name="saving_trimming">Trimming the clip…</string>
+    <string name="saving_sticker">Cutting the sticker…</string>
+    <string name="saving_writing">Saving…</string>
+    <string name="save_failed">That did not save</string>
+    <string name="next">Next</string>
+    <string name="edit">Edit</string>
+    <string name="change">Change</string>
+    <string name="retry">Try again</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+
+    <!-- Bag -->
+    <string name="add_clip">Add clip</string>
+    <string name="bag_empty">Nothing in your bag yet. Add your first clip.</string>
+    <string name="no_sports_enabled">No sports enabled yet. Turn one on in Settings.</string>
+    <string name="choose_sports">Choose sports</string>
+    <string name="section_recent">Recent</string>
+    <string name="section_in_the_bag">In the bag</string>
+    <string name="section_landed">Landed</string>
+    <string name="section_working">Working on</string>
+    <!-- decisions-v0.2 §14: fails and bails are celebrated, so they get a section rather than being hidden. -->
+    <string name="section_bails">Fails &amp; Bails</string>
+    <string name="mark_as_bail">Mark as bail</string>
+    <string name="mark_as_landed">Mark as landed</string>
+    <string name="mark_as_fail">Mark as fail</string>
+    <!-- decisions-v0.2 §20b: the player's sheet has no top bar, so its actions are worded. -->
+    <!-- Publish, not Share: this opens the Nostr tier sheet (Private / Friends / Public), and
+         "Send clip" below is the one that means handing the file to another app. -->
+    <string name="action_share">Publish</string>
+    <string name="action_witness">Witness</string>
+    <string name="action_move_session">Move</string>
+    <!-- The file goes out exactly as stored: no watermark, no logo, no overlay burned in. -->
+    <string name="action_send_clip">Send clip</string>
+    <string name="action_send_sticker">Send sticker</string>
+    <string name="send_failed">No app on this phone can take a video</string>
+    <string name="player_mute">Mute</string>
+    <string name="player_unmute">Sound on</string>
+    <string name="player_filmed_by">filmed by %1$s</string>
+    <string name="player_vouches">%1$d vouched</string>
+    <!-- decisions-v0.2 §20b: the sideways swipe is discoverable or it is a surprise. -->
+    <string name="player_same_trick">%1$d more of this trick</string>
+    <!-- Navigation overhaul §4: where the player is, always on screen. -->
+    <string name="player_position">%1$d of %2$d</string>
+    <string name="player_header_description">%1$s, clip %2$d of %3$d</string>
+    <string name="player_next_clip">Next clip</string>
+    <string name="player_previous_clip">Previous clip</string>
+    <string name="player_next_row">Next row</string>
+    <string name="player_previous_row">Previous row</string>
+    <!-- The player's crumb: the place a row was opened from (§3). -->
+    <string name="player_crumb_bag">Bag · %1$s</string>
+    <string name="player_crumb_bag_map">Bag map</string>
+    <string name="player_crumb_timeline">Timeline</string>
+    <string name="player_crumb_feed">Feed</string>
+    <string name="player_crumb_everyone">Everyone</string>
+    <string name="player_crumb_train">Train</string>
+    <string name="player_crumb_line">Line</string>
+    <string name="player_crumb_game">Game of %1$s</string>
+    <string name="player_crumb_search">Search</string>
+    <string name="player_crumb_clip">Clip</string>
+    <string name="player_row_your_clips_here">Your clips here</string>
+    <string name="player_row_recent_clips">Recent clips</string>
+    <!-- The Feed tab (navigation overhaul §5): its title, its segments, and its day rows' names. -->
+    <string name="feed_title">Feed</string>
+    <string name="feed_segment_friends">Friends</string>
+    <string name="feed_segment_everyone">Everyone</string>
+    <string name="feed_today">Today</string>
+    <string name="feed_yesterday">Yesterday</string>
+    <!-- The gear at the right end of every top-level screen's header (decisions §55). -->
+    <string name="settings_open">Settings</string>
+    <string name="bag_see_all">See all</string>
+    <string name="bails_are_worth_keeping">Fails and bails are worth keeping — they still count towards the trick.</string>
+    <string name="badge_in_the_bag">Bagged</string>
+    <string name="badge_landed">Landed</string>
+    <string name="badge_working">Working</string>
+    <string name="section_up_next">Up next</string>
+    <string name="section_almost_in_bag">Almost in your bag</string>
+    <string name="section_try_these_first">Try these first</string>
+    <string name="open_trick_detail">Open trick detail</string>
+    <string name="search">Search</string>
+
+    <!-- Trick detail -->
+    <string name="your_variants">Your variants</string>
+    <string name="realistic_next_variants">Realistic next variants</string>
+    <string name="add_clip_of_this">Add a clip of this</string>
+    <string name="related_tricks">Related tricks</string>
+    <string name="prerequisites">Prerequisites</string>
+    <string name="clip_history">Clip history</string>
+    <string name="working_on_this">Working on this</string>
+    <!-- decisions-v0.2 §21f: coaches who cover a spot the rider has actually used. -->
+    <string name="get_coached">Get coached</string>
+    <string name="no_variants_yet">Nothing landed on this trick yet.</string>
+
+    <!-- Timeline -->
+    <string name="timeline_empty">Your progression across every sport will show up here.</string>
+    <string name="all_sports">All</string>
+
+    <!-- Search -->
+    <string name="search_hint">Search tricks, spots, contexts…</string>
+    <string name="search_tricks">Tricks</string>
+    <string name="search_contexts">Contexts</string>
+    <string name="search_spots">Spots</string>
+    <string name="search_your_clips">Your clips</string>
+    <string name="search_no_results">No results.</string>
+
+    <!-- Export and restore -->
+    <string name="export_restore">Export &amp; restore</string>
+    <string name="export_scrapbook">Export scrapbook</string>
+    <string name="export_scrapbook_summary">Save your clips, stickers and claims to a zip file. It also carries the keys that open clips your friends have sent you, and the secrets from your in-person scans, so keep the file somewhere you would keep those.</string>
+    <string name="restore_from_zip">Restore from zip</string>
+    <string name="restore_from_zip_summary">Bring back a scrapbook from an exported zip file.</string>
+    <string name="export_reminder">Save a backup somewhere off this phone, like Drive or a computer: an uninstall or a lost phone can\'t take it then.</string>
+    <string name="export_now">Export now</string>
+    <string name="last_export_summary">Last backup: %1$s in %2$s, %3$s</string>
+    <string name="last_export_none">No backup yet on this device.</string>
+    <string name="export_in_progress">Exporting…</string>
+    <string name="restore_in_progress">Restoring…</string>
+    <string name="export_done">Exported %1$d claims.</string>
+    <string name="restore_done">Restored %1$d claims.</string>
+    <string name="export_failed">Export failed: %1$s</string>
+    <string name="restore_failed">Restore failed: %1$s</string>
+    <string name="restore_skipped_clips">%1$d clip(s) skipped (missing media).</string>
+    <string name="restore_skipped_claims">%1$d claim(s) skipped (missing clip or session).</string>
+    <string name="restore_skipped_deleted_claims">%1$d deleted claim(s) skipped.</string>
+
+    <!-- Automatic backup (decisions-v0.2 §35 session 4) -->
+    <string name="notifications">Notifications</string>
+    <string name="notifications_switch">Tell me when something comes in</string>
+    <string name="notifications_denied">Android has notifications off for Skative.</string>
+    <string name="notifications_open_settings">Open notification settings</string>
+    <string name="notifications_every_hour">Every hour</string>
+    <string name="notifications_every_hours">Every %1$d hours</string>
+    <string name="notifications_wifi_only">Only on Wi-Fi</string>
+    <string name="notifications_explainer">Skative checks the relays itself, now and then. No push service, no server. If My Signet isn\'t open, Skative can only tell you that something is waiting, not what it is. What shows on your lock screen follows your phone\'s notification settings.</string>
+    <string name="automatic_backup">Automatic backup</string>
+    <string name="automatic_backup_summary">Back up to a folder you choose -- Drive, Nextcloud, an SD card -- on a schedule, with no need to remember.</string>
+    <string name="automatic_backup_choose_folder">Choose a folder</string>
+    <string name="automatic_backup_change_folder">Folder: %1$s</string>
+    <string name="automatic_backup_no_folder">No folder chosen yet</string>
+    <string name="automatic_backup_folder_error">Could not use that folder: %1$s</string>
+    <string name="automatic_backup_interval_weekly">Weekly</string>
+    <string name="automatic_backup_interval_daily">Daily</string>
+    <string name="automatic_backup_now">Back up now</string>
+    <string name="automatic_backup_last">Last backed up %1$s to %2$s.</string>
+    <string name="automatic_backup_never">No automatic backup yet.</string>
+    <string name="automatic_backup_failing">Automatic backup failing: %1$s</string>
+    <string name="automatic_backup_failing_generic">hasn\'t run in a while</string>
+
+    <!-- Clip screen -->
+    <string name="back">Back</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="edit_sticker">Sticker frame</string>
+    <string name="edit_tags_title">Re-tag this clip</string>
+    <string name="detail_filmed">Filmed</string>
+    <string name="detail_outcome">Outcome</string>
+    <string name="detail_spot">Spot</string>
+    <string name="detail_session">Session</string>
+    <string name="detail_variant">Variant</string>
+    <string name="other_clips_of_variant">Other clips of this variant</string>
+    <string name="delete_clip_title">Delete this clip?</string>
+    <string name="delete_clip_body">The trimmed video, its sticker and this claim are removed from the device. This cannot be undone.</string>
+    <string name="vouch_warning">This claim has been published. Changing the trick, context or clip invalidates any vouches on it.</string>
+    <string name="sticker_frame_at">Frame at %1$.1fs</string>
+    <plurals name="variant_progress">
+        <item quantity="one">%1$d clip, %2$s</item>
+        <item quantity="other">%1$d clips, %2$s</item>
+    </plurals>
+
+    <!-- Suggestion cards: "not for me", and the Tricks list (§41) -->
+    <string name="undo">Undo</string>
+    <string name="suggestion_more">More about this suggestion</string>
+    <string name="suggestion_not_interested">Not interested in the %1$s</string>
+    <string name="suggestion_no_context">No %1$s near me</string>
+    <string name="suggestion_stop_working">Stop working on this</string>
+    <string name="suggestion_hidden">Hidden. You can bring it back in Settings.</string>
+    <string name="friend_fallback_name">A friend</string>
+    <string name="friend_wants_to_see">%1$s wants to see:</string>
+    <string name="friend_suggestion_on_it">You\'re on it.</string>
+    <string name="suggestion_take_on">Take it on</string>
+    <string name="suggestion_make_game">Make it a game</string>
+    <string name="suggestion_dismiss">Dismiss</string>
+    <string name="suggestion_mute_friend">Mute %1$s for suggestions</string>
+    <string name="suggestion_muted">Muted %1$s for suggestions. You can unmute them in Settings.</string>
+    <string name="suggestions_hidden_title">Hidden suggestions</string>
+    <plurals name="suggestions_hidden_count">
+        <item quantity="one">You have hidden %1$d trick or obstacle.</item>
+        <item quantity="other">You have hidden %1$d tricks and obstacles.</item>
+    </plurals>
+    <string name="suggestions_muted_title">Muted for suggestions</string>
+    <string name="suggestions_unmute">Unmute</string>
+    <string name="suggestions_show_again">Show them again</string>
+    <string name="tricks_open">All tricks</string>
+    <string name="tricks_title">Tricks</string>
+    <string name="tricks_filter_all">All</string>
+    <string name="tricks_filter_working_on">Working on</string>
+    <string name="tricks_filter_not_tried">Not tried</string>
+    <string name="tricks_filter_landed">Landed</string>
+    <string name="tricks_filter_in_the_bag">In the bag</string>
+    <string name="tricks_empty">No tricks match this filter.</string>
+    <string name="tricks_not_tried">Not tried</string>
+    <string name="tricks_working_on_label">Working on</string>
+    <plurals name="tricks_on_obstacles">
+        <item quantity="one">On %1$d obstacle</item>
+        <item quantity="other">On %1$d obstacles</item>
+    </plurals>
+
+    <!-- Spots and parks (decisions-v0.2 §12) -->
+    <string name="spot_from_directory">From the spot directory.</string>
+    <string name="spot_new_hint">Not in the directory yet — this becomes a spot of your own.</string>
+    <string name="use_my_location">Use my location</string>
+    <string name="add_spot_named">Add \u201c%1$s\u201d</string>
+    <!-- The clip sheet's edit can take a spot back off a clip, which the add flow cannot (§20c). -->
+    <string name="spot_none">No spot</string>
+    <string name="spot_pick_one">Pick one from the list, or use where you are.</string>
+
+    <!-- Somebody else's clip in the player (decisions-v0.2 §20b). -->
+    <string name="remote_fetch">Download and play</string>
+    <string name="remote_fetch_decrypt">Download and play</string>
+    <string name="remote_downloading">Downloading %1$d%%</string>
+    <string name="remote_vouch">I saw that</string>
+    <string name="remote_vouched_by">Vouched by</string>
+    <string name="remote_open_author">Open this rider</string>
+    <string name="remote_mute">Mute this account</string>
+    <string name="remote_report">Report\u2026</string>
+    <string name="remote_hand_on">Open in another Nostr client</string>
+    <string name="remote_view_claim">View claim</string>
+    <string name="remote_no_clip">No clip on this claim \u2014 the vouch would be in-person only.</string>
+    <string name="remote_open_feed_note">From the open feed. Nobody moderates this.</string>
+    <!-- Who held the camera (GOAL Phase 1). A credit only: it queues no vouch. -->
+    <string name="filmed_by_label">Filmed by (optional)</string>
+    <string name="filmed_by_nobody">Nobody</string>
+    <!-- Brands on a clip (decisions-v0.2 §17). Optional: most clips have none. -->
+    <string name="brands_label">Brands (optional)</string>
+    <string name="brands_hint">Whose board, wheels, shoes…</string>
+    <string name="add_brand_named">Add \u201c%1$s\u201d as a brand</string>
+    <string name="remove">Remove</string>
+    <string name="tagged_brands">Tagged brands</string>
+
+    <!-- Trains: one clip, several riders (decisions-v0.2 §15) -->
+    <string name="done">Done</string>
+    <string name="train_add_title">Tag a train · %1$s</string>
+    <string name="train_add_clip">Tag a train</string>
+    <string name="train_add_choice">What are you adding?</string>
+    <string name="train_add_choice_clip">One clip, one rider</string>
+    <string name="train_add_choice_train">A train — one clip, several riders</string>
+    <string name="train_explainer">One video, several riders. Mark each rider\'s part, and everyone who is not you gets sent their own clip to keep.</string>
+    <string name="train_step_details">Where and on what</string>
+    <string name="train_step_segments">Mark the riders</string>
+    <string name="train_obstacle_label">Obstacle</string>
+    <string name="train_segment_count">%1$d segments</string>
+    <string name="train_mark_in">Mark in</string>
+    <string name="train_mark_in_move">Move mark in</string>
+    <string name="train_mark_out">Mark out</string>
+    <string name="train_mark_in_at">Marked in at %1$s — scrub on and tap Mark out.</string>
+    <string name="train_no_trick_yet">Pick a trick</string>
+    <string name="train_segment_at">Segment %1$s–%2$s</string>
+    <string name="train_who_is_riding">Who is riding?</string>
+    <string name="train_offer_note">%1$s gets this clip offered to them. Nothing is published — it goes to them alone, encrypted.</string>
+    <string name="train_delete_segment">Delete</string>
+    <string name="train_save">Save train</string>
+    <string name="train_saving_whole">Cutting the whole train…</string>
+    <string name="train_saving_offer">Sending the offer…</string>
+    <string name="train_saving_step">Step %1$d of %2$d</string>
+    <string name="train_fault_empty">Segment %1$d has no length.</string>
+    <string name="train_fault_range">Segment %1$d runs outside the video.</string>
+    <string name="train_fault_order">Segment %1$d starts before segment %2$d.</string>
+    <string name="train_fault_overlap">Segment %1$d overlaps segment %2$d, and it is the same rider — one person cannot do two tricks at once.</string>
+    <string name="section_trains">Trains</string>
+    <string name="train_card_riders">%1$d riders · %2$d segments</string>
+    <!-- Lines: the same rider, several tricks, one take (§25o, §35 session 12) -->
+    <string name="line_add_choice">Line</string>
+    <string name="line_add_choice_summary">One take, several tricks, each its own clip</string>
+    <string name="line_add_title">Tag a line · %1$s</string>
+    <string name="line_explainer">One take, several tricks. Mark each trick, tag it, and each becomes its own clip in your bag.</string>
+    <string name="line_step_where">Where and when</string>
+    <string name="line_step_tricks">Mark the tricks</string>
+    <string name="line_trick_count">%1$d tricks</string>
+    <string name="line_add_next">Add the next trick</string>
+    <string name="line_no_room">There is no room left in the video for another trick.</string>
+    <string name="line_trim_hint">Drag the handles to fit trick %1$d. They stop at the tricks either side.</string>
+    <string name="line_row_title">%1$d. %2$s</string>
+    <string name="line_row_untagged">Pick a trick</string>
+    <string name="line_tag">Tag</string>
+    <string name="line_trim">Trim</string>
+    <string name="line_tag_title">Trick %1$d · %2$s–%3$s</string>
+    <string name="line_obstacle_label">Obstacle for this trick</string>
+    <string name="line_delete_trick">Delete this trick</string>
+    <string name="line_save">Save line</string>
+    <string name="line_need_two">A line is two tricks or more. For one trick, add a clip.</string>
+    <string name="line_saving_step">Trick %1$d of %2$d</string>
+    <string name="line_fault_short">Trick %1$d is too short.</string>
+    <string name="line_fault_range">Trick %1$d runs outside the video.</string>
+    <string name="line_fault_order">Trick %1$d starts before trick %2$d.</string>
+    <string name="line_fault_overlap">Trick %1$d overlaps trick %2$d.</string>
+    <string name="line_title">Line</string>
+    <string name="line_summary_tricks">Line · %1$d tricks</string>
+    <string name="line_part_of">Part of a line (%1$d tricks)</string>
+    <string name="line_open">Open the line</string>
+    <string name="line_missing">That line is gone.</string>
+    <string name="line_no_video">The original video is no longer on this phone, so the whole take cannot be played or shared. Each trick\'s own clip is still in your bag.</string>
+    <string name="line_share_take">Share the whole take</string>
+    <string name="line_share_note">Nothing is published. Each trick stays its own clip, shared one at a time.</string>
+    <string name="line_sharing">Cutting the whole take…</string>
+    <string name="line_share_failed">Could not share the take: %1$s</string>
+    <string name="line_no_share_app">No app can take that video.</string>
+    <string name="line_finish_saving">Finish saving %1$d tricks</string>
+    <string name="line_finish_hint">Some tricks were not saved. Try again to cut them from the video.</string>
+    <string name="line_trick_failed">Not saved: %1$s</string>
+    <string name="line_trick_in_bag">In your bag</string>
+    <string name="line_delete">Delete this line</string>
+    <string name="line_delete_title">Delete this line?</string>
+    <string name="line_delete_keep">Delete the line only</string>
+    <string name="line_delete_keep_summary">Its clips stay in your bag.</string>
+    <string name="line_delete_all">Delete the line and its %1$d clips</string>
+    <string name="line_delete_all_summary">They leave your bag too, and anything published of them is withdrawn.</string>
+    <plurals name="line_delete_kept">
+        <item quantity="one">%1$d clip couldn\'t be withdrawn while you\'re logged out; it\'s still here.</item>
+        <item quantity="other">%1$d clips couldn\'t be withdrawn while you\'re logged out; they\'re still here.</item>
+    </plurals>
+    <string name="train_part_of">Part of a train</string>
+    <string name="train_open">Open the train</string>
+    <string name="detail_filmed_by">Filmed by</string>
+    <!--
+      The filmer's own word on it (decisions-v0.2 §3, §15). A credit is one
+      rider's say-so; a confirmation is the person behind the camera saying
+      they were there, which is the layer of proof a machine cannot give.
+    -->
+    <string name="filmed_by_confirmed">%1$s \u00b7 confirmed</string>
+    <string name="filmed_by_unconfirmed">%1$s \u00b7 not yet confirmed</string>
+    <string name="filmed_by_share_to_confirm">Share it with %1$s (Friends) so they can confirm it.</string>
+    <string name="vouch_filmed_it">I filmed this</string>
+    <string name="vouch_filmed_it_explainer">You are named as the filmer. Confirming says you were behind the camera when this was landed.</string>
+
+    <!--
+      A player that has given up. ExoPlayer reports the failure and then shows
+      nothing at all, so without these a broken file is indistinguishable from
+      a broken app.
+    -->
+    <string name="player_failed_clip">This clip will not play. The file may be damaged.</string>
+    <string name="player_failed_source">The original video is no longer readable on this phone.</string>
+    <string name="player_failed_stream">This clip would not load.</string>
+    <string name="player_failed_candidate">This one will not play on this phone. Try another.</string>
+
+    <!-- Roll recorder (decisions-v0.2 §16) -->
+    <string name="roll_title">Roll camera</string>
+    <string name="roll_choice_summary">Buffer the last seconds and keep what just happened</string>
+    <string name="roll_keep">Keep the last %1$d s</string>
+    <string name="roll_stop">Stop</string>
+    <string name="roll_again">Roll again</string>
+    <string name="roll_paused">Not rolling</string>
+    <string name="roll_seconds">%1$d s</string>
+    <!-- §25k's Custom chip: a hand-entered Keep length, 5..120 s. -->
+    <string name="roll_window_custom">Custom</string>
+    <string name="roll_window_custom_set">Custom · %1$d s</string>
+    <string name="roll_window_custom_title">Custom length</string>
+    <string name="roll_window_custom_hint">Seconds (%1$d–%2$d)</string>
+    <string name="roll_window_custom_confirm">Set</string>
+    <!--
+      §16 offers a 60 s window; the ring is capped at a quarter of the heap, so
+      at 1080p the phone holds about half of that. The button says the number
+      it can actually deliver, and this says why.
+    -->
+    <string name="roll_window_capped">%1$d s is all this phone can buffer at %2$s. Pick 720p for longer.</string>
+    <!-- The same, for the phone small enough that 720p is capped too: there is no lower rung to send anyone to. -->
+    <string name="roll_window_capped_lowest">%1$d s is all this phone can buffer at %2$s.</string>
+    <string name="roll_nothing_saved">Nothing is saved until you tap Keep.</string>
+    <string name="roll_not_rolling">The camera is off. Nothing is being buffered.</string>
+    <string name="roll_silent">No microphone permission — your rolls will be silent.</string>
+    <string name="roll_heat">Rolling for 20 minutes. Keep an eye on the battery and the heat.</string>
+    <!--
+      §43: shown once the phone has turned since this roll started, because
+      the ring then holds footage filmed both ways up and a Keep that spans
+      the turn plays half of it on its side. Tapping it restarts the roll in
+      the way the phone is held now.
+    -->
+    <string name="roll_reset_orientation">Reset to this way up</string>
+    <!-- §25j's zoom: the factor, shown only while it is not 1x, and the two buttons over it. -->
+    <string name="roll_zoom">%1$.1fx</string>
+    <string name="roll_zoom_in">Zoom in</string>
+    <string name="roll_zoom_out">Zoom out</string>
+    <!-- A second Keep landing while the first is still being written (§16). -->
+    <!-- §17: a brand's word about a rider. %1$s is the brand, %2$s the level. -->
+    <string name="rides_for">Rides for %1$s</string>
+    <string name="rides_for_level">Rides for %1$s · %2$s</string>
+    <string name="roll_camera_needed">Skative needs the camera to roll. Sound is optional.</string>
+    <string name="roll_grant_camera">Allow the camera</string>
+    <!-- The scanner's version of roll_camera_needed: same shape, and it names the way through. -->
+    <string name="scan_camera_needed">Skative needs the camera to read a friend\'s code. Paste the code below instead, or allow the camera in app settings.</string>
+    <string name="open_app_settings">Open app settings</string>
+    <!--
+      §25m's one row on the save step: what becomes of the take the clip was
+      cut out of. Discarding is the default, and it is what stops a fifteen
+      second Keep and a three second clip both living on the phone for ever.
+    -->
+    <string name="take_choice_label">The take this came from</string>
+    <string name="take_discard">Discard the take</string>
+    <string name="take_keep">Keep the full take in my gallery</string>
+    <!-- Said as the scrapbook comes back: the clip is saved either way. -->
+    <string name="take_copy_failed">Clip saved. The take could not be copied to your gallery — it stays in Skative for three days.</string>
+    <string name="take_already_gone">Clip saved. That take had already been cleared from Skative, so there was nothing to copy to your gallery.</string>
+    <string name="your_rolls">Your rolls</string>
+    <string name="your_rolls_hint">Kept off the roll camera. Tap one to tag it.</string>
+    <string name="roll_clips_cut">Clips already cut from this roll</string>
+    <string name="roll_remove">Remove</string>
+    <string name="roll_remove_title">Remove this roll?</string>
+    <string name="roll_remove_body">It comes off this shelf. The footage itself stays in your gallery -- this only forgets it was here.</string>
+    <string name="roll_missing">This roll is no longer on the phone.</string>
+    <!-- decisions-v0.2 §38: Keep & roll on, and To sort after the session. -->
+    <string name="roll_keep_tag">Keep &amp; tag</string>
+    <string name="roll_keep_roll_on">Keep &amp; roll on</string>
+    <string name="roll_keep_window">Both keep the last %1$d s</string>
+    <plurals name="roll_quick_kept">
+        <item quantity="one">%1$d kept</item>
+        <item quantity="other">%1$d kept</item>
+    </plurals>
+    <string name="roll_quick_saving">saving %1$d</string>
+    <string name="roll_queue_full">Still saving %1$d takes. Tap again in a moment.</string>
+    <string name="to_sort_title">To sort</string>
+    <string name="to_sort_count">To sort · %1$d</string>
+    <string name="to_sort_empty">Nothing to sort. Takes you keep with Keep &amp; roll on wait here until you tag or discard them.</string>
+    <string name="to_sort_space">%1$s of unsorted takes on this phone. They stay until you sort them.</string>
+    <string name="to_sort_this_roll">This roll</string>
+    <string name="to_sort_all">All · %1$d</string>
+    <string name="to_sort_tag">Tag</string>
+    <string name="to_sort_play">Play</string>
+    <string name="to_sort_select">Select</string>
+    <string name="to_sort_tag_same">Tag %1$d as one trick</string>
+    <string name="to_sort_discard_selected">Discard %1$d</string>
+    <string name="to_sort_discard_rest">Discard the rest of this roll (%1$d)</string>
+    <string name="to_sort_discard_title">Discard %1$d takes?</string>
+    <string name="to_sort_discard_body">They come off To sort and off your rolls. The footage is not in your gallery, and this phone deletes it in a few days.</string>
+    <string name="to_sort_discard">Discard</string>
+    <string name="to_sort_run_progress">Tagging %1$d of %2$d as one trick</string>
+    <string name="to_sort_run_stopped">Stopped: that take was not tagged.</string>
+    <string name="close">Close</string>
+
+    <!-- Add clip, step 1: the shortlist the picker hands back (decisions-v0.2 §7). -->
+    <string name="candidate_hint">Watch before you import. Tap a frame to switch, tap the video to pause.</string>
+    <string name="candidate_use_this">Use this one</string>
+    <string name="candidate_choose_different">Choose different videos</string>
+    <string name="candidate_resume">Resume</string>
+    <!-- Last crash (Settings > About). The row only shows once a crash file exists. -->
+    <string name="last_crash">Last crash</string>
+    <string name="last_crash_summary">%1$s · %2$s</string>
+    <string name="last_crash_unknown_time">unknown time</string>
+    <string name="last_crash_copy">Copy</string>
+    <string name="last_crash_clear">Clear</string>
+    <string name="last_crash_copied">Copied to the clipboard.</string>
+    <!-- §20c: the map of the rider's own tricks, in the Bag. -->
+    <string name="map_toggle">Map of your tricks</string>
+    <string name="map_toggle_close">Back to the bag</string>
+    <string name="map_no_pins">No spots yet. Tag a clip with a spot and it appears here.</string>
+    <!-- Field report 2026-09-15: a rider-created spot has no coordinate, so a
+         clip tagged there is counted but has nowhere to draw. Says why the map
+         is still empty and how the next tag there fixes it. -->
+    <plurals name="map_no_spot_message">
+        <item quantity="one">%1$d clip is at a spot with no location on record. Tag a clip there again with location allowed and it will be placed.</item>
+        <item quantity="other">%1$d clips are at spots with no location on record. Tag a clip there again with location allowed and they will be placed.</item>
+    </plurals>
+    <!-- Counted, so they are plurals: "1 clips with no spot" is the app not reading its own screen. -->
+    <plurals name="map_no_spot_chip">
+        <item quantity="one">%1$d clip with no spot</item>
+        <item quantity="other">%1$d clips with no spot</item>
+    </plurals>
+    <plurals name="map_spot_clips">
+        <item quantity="one">%1$d clip</item>
+        <item quantity="other">%1$d clips</item>
+    </plurals>
+    <plurals name="map_spot_tricks">
+        <item quantity="one">%1$d trick</item>
+        <item quantity="other">%1$d tricks</item>
+    </plurals>
+    <plurals name="map_all_clips_here">
+        <item quantity="one">Watch this clip</item>
+        <item quantity="other">All %1$d clips here</item>
+    </plurals>
+    <plurals name="map_landed_count">
+        <item quantity="one">%1$d landed</item>
+        <item quantity="other">%1$d landed</item>
+    </plurals>
+    <plurals name="map_attempt_count">
+        <item quantity="one">%1$d fail or bail</item>
+        <item quantity="other">%1$d fails &amp; bails</item>
+    </plurals>
+
+    <!--
+      Aggregated events (decisions-v0.2 §18a/§18b): the app read these off a
+      public page or the pinned calendar key rather than a rider or a park
+      publishing its own event, so every one of them points back at the source.
+    -->
+    <string name="event_double_check">Double-check the website for confirmation and details.</string>
+    <string name="event_double_check_caption">Double-check the website for details</string>
+    <string name="event_open_host">Open %1$s</string>
+    <string name="event_no_link_published">No link was published for this one.</string>
+    <string name="event_add_to_calendar">Add to calendar</string>
+    <string name="events_going_filter">Going</string>
+    <!--
+      Paste a link into Add event (decisions-v0.2 §18f, door 1). The rider
+      pastes their event's own page and the form fills in what it finds. The
+      line under the button is the only place the app says how much of the page
+      it could use, so it never claims more than it did.
+    -->
+    <string name="event_paste_label">Paste the event\'s link</string>
+    <string name="event_paste_hint">From your own site, Eventbrite or a venue\'s booking page. Skative reads that one page from your phone and fills in what it finds. The picture is yours to add, and nothing goes out until you save.</string>
+    <string name="event_paste_button">Fill in from the link</string>
+    <string name="event_paste_working">Reading the page…</string>
+    <string name="event_paste_filled">Filled in from the page. Check it before you save.</string>
+    <string name="event_paste_title_only">That page doesn\'t describe an event. Only the title was filled in.</string>
+    <string name="event_paste_title_description_only">That page doesn\'t describe an event. Only the title and description were filled in.</string>
+    <string name="event_paste_failed">Couldn\'t read that page.</string>
+    <string name="event_paste_spot_suggestion">Is it at %1$s?</string>
+    <string name="event_paste_cell_caption">It will show on the map near the venue on the page.</string>
+    <!--
+      The game of SKATE by post (decisions-v0.2 §19). Two riders, one trick at
+      a time, no clock: the words here have to work equally for a game that
+      goes back and forth in an afternoon and one that takes six weeks.
+    -->
+    <string name="games_section">Games</string>
+    <string name="games_your_move">Your move</string>
+    <string name="games_their_move">Their move</string>
+    <string name="games_finished">Finished</string>
+    <string name="games_none">No games yet. Challenge a friend from their row.</string>
+    <string name="game_challenge">Challenge to a game</string>
+    <string name="game_word_label">The word</string>
+    <string name="game_word_own">Your own…</string>
+    <string name="game_word_hint">3 to 9 letters, A to Z.</string>
+    <string name="game_word_refused">Letters only, A to Z. 3 to 9 of them.</string>
+    <string name="game_challenge_title">Challenge %1$s</string>
+    <string name="game_challenge_send">Send the challenge</string>
+    <string name="game_challenge_hint">You set the first trick once the game opens. How about %1$s?</string>
+
+    <!-- A friend's page: what they have shared, and what to try (§36b) -->
+    <string name="friend_fallback_them">this rider</string>
+    <string name="friend_shared_title">What they\'ve shared</string>
+    <string name="friend_shared_caption">Only what %1$s has shared with you.</string>
+    <string name="friend_shared_none">Nothing landed from %1$s yet.</string>
+    <string name="friend_not_yours_title">They\'ve landed, you haven\'t</string>
+    <string name="friend_challenge_with_this">Challenge with this</string>
+    <string name="friend_add_to_working_on">Add to working on</string>
+    <string name="friend_suggest_button">Suggest a trick</string>
+    <string name="suggest_title">Suggest a trick to %1$s</string>
+    <string name="suggest_trick_label">Trick</string>
+    <string name="suggest_context_label">Where</string>
+    <string name="suggest_more_contexts">More (%1$d)</string>
+    <string name="suggest_modifiers_label">Add-ons</string>
+    <string name="suggest_note_label">A note, if you like</string>
+    <string name="suggest_note_left">%1$d left</string>
+    <string name="suggest_send">Send the suggestion</string>
+    <string name="suggest_pick_a_trick">Pick a trick to send.</string>
+    <string name="suggest_limit">You\'ve %1$d suggestions waiting with %2$s.</string>
+    <string name="suggest_limit_hint">You can send more once %1$s has landed one, or you take one back.</string>
+    <string name="suggest_sent">Suggested %1$s to %2$s.</string>
+    <string name="suggest_not_a_friend">%1$s isn\'t in your Kin or Kith, so you can\'t suggest a trick to them.</string>
+    <string name="suggest_failed">That didn\'t send. Try again.</string>
+    <string name="sent_title">Your suggestions to %1$s</string>
+    <string name="sent_waiting">Waiting</string>
+    <string name="sent_no_word">No word yet</string>
+    <string name="sent_landed">Landed it on %1$s</string>
+    <string name="sent_did_not_send">Didn\'t send</string>
+    <string name="sent_take_back">Take back</string>
+    <string name="sent_remove">Remove</string>
+    <string name="friend_added_to_working_on">Added %1$s to working on.</string>
+    <string name="game_tries_label">Tries per match</string>
+    <string name="game_sport_label">Sport</string>
+    <string name="game_mode_any">From the bag or live</string>
+    <string name="game_mode_live">Live only</string>
+    <string name="game_mode_live_caption">Every move is recorded on the spot and sent as it stops. No picking, no retakes.</string>
+    <!-- %1$s the opponent, %2$s the game's own word (§19b): SKATE, SCOOT, BIKE, SKATIVE or their own. -->
+    <string name="game_title">%2$s vs %1$s</string>
+    <string name="game_you">You</string>
+    <string name="game_turn_set">Your move: set anything.</string>
+    <string name="game_turn_match">Your move: match %1$s.</string>
+    <string name="game_turn_theirs">Waiting on %1$s.</string>
+    <string name="game_won">You won.</string>
+    <string name="game_lost">%1$s won.</string>
+    <string name="game_tries_left">Try %1$d of %2$d.</string>
+    <string name="game_from_the_bag">From the bag</string>
+    <string name="game_live">Live</string>
+    <string name="game_badge_live">Live</string>
+    <string name="game_badge_bag">From the bag</string>
+    <string name="game_move_number">Move %1$d</string>
+    <string name="game_letter_yours">A letter.</string>
+    <string name="game_letter_theirs">A letter for %1$s.</string>
+    <string name="game_ask_angle">Show me another angle</string>
+    <string name="game_ask_angle_title">Ask for another angle</string>
+    <string name="game_ask_angle_body">This goes to %1$s and nowhere else. Skative never publishes a doubt about a clip.</string>
+    <string name="game_ask_angle_send">Ask</string>
+    <string name="game_ask_angle_sent">Asked. Only they will see it.</string>
+    <string name="game_angle_asked">They asked for another angle on this one.</string>
+    <string name="game_flag_out_of_turn">Not their turn — this one does not count.</string>
+    <string name="game_flag_wrong_trick">A different trick — not a match, and no letter for it.</string>
+    <string name="game_flag_not_live">Not recorded live — this game is live only.</string>
+    <string name="game_pick_both_bags">Random trick from both bags</string>
+    <string name="game_pick_disclosure">Playing this way tells %1$s which tricks you have in the bag.</string>
+    <string name="game_pick_badge">Both bags</string>
+    <string name="game_pick_waiting">Waiting for %1$s to accept.</string>
+    <string name="game_pick_dont_wait">Set my own trick instead</string>
+    <string name="game_pick_dont_wait_caption">An older Skative can\'t accept, and nothing happens until you set. If you set your own trick and %1$s shares later, the game picks every set after yours, and marks yours as not its pick. It still counts.</string>
+    <string name="game_pick_challenger_set_first">%1$s set the first trick themselves; the random picks start after it.</string>
+    <string name="game_pick_accept">Accept and share your bag</string>
+    <string name="game_pick_nothing_in_common">You two have nothing landed in common yet, so this game can\'t pick from both bags. Leave it, and challenge each other as setter\'s choice instead.</string>
+    <string name="game_pick_leave">Leave the game</string>
+    <string name="game_pick_the_trick">The trick is %1$s</string>
+    <string name="game_pick_their_trick">%1$s\'s trick is %2$s</string>
+    <string name="game_pick_second">Second time this game</string>
+    <string name="game_pick_third">Third time this game</string>
+    <string name="game_pick_nth">Picked %1$d times this game</string>
+    <string name="game_pick_waiting_upload">%1$s\'s next trick shows once your last clip has gone out.</string>
+    <string name="game_pick_no_seed">%1$s\'s last move came without its clip hash, so this set is your choice.</string>
+    <string name="game_pick_declined">%1$s\'s Skative plays this one as setter\'s choice.</string>
+    <string name="game_pick_unplayable">You two have nothing landed in common, so this one is setter\'s choice.</string>
+    <string name="game_flag_off_pick">Not the trick the game picked. It still counts.</string>
+    <string name="game_flag_out_of_order">Filmed before the move it answers. Shown as it is; make of it what you like.</string>
+    <string name="game_pick_title">Pick the clip</string>
+    <string name="game_pick_match">It has to be %1$s.</string>
+    <string name="game_pick_set">Anything you like — they have to match it.</string>
+    <string name="game_pick_none">Nothing in your bag fits. Record it live instead.</string>
+    <string name="game_no_moves">No moves yet.</string>
+    <string name="game_reminder">Nothing for %1$d days. Nudge them, or make your move.</string>
+    <string name="game_abandoned">Abandoned after %1$d days. A move picks it straight back up.</string>
+    <string name="game_hide">Hide this game</string>
+    <string name="game_delete">Delete game</string>
+    <string name="game_delete_title">Delete this game?</string>
+    <string name="game_delete_body_running">%1$s will be told you left, so their app can close it too. Your %2$d own move clip(s) stay in your Bag; their %3$d clip(s), held only for this game, go with it.</string>
+    <string name="game_delete_body_finished">Your %1$d own move clip(s) stay in your Bag; their %2$d clip(s), held only for this game, go with it. Anything already on a relay cannot be recalled, but it stays unreadable to anyone but the two of you.</string>
+    <string name="game_left_by_them">%1$s left the game.</string>
+    <string name="game_move_sent">Sent. It is their move.</string>
+    <string name="game_from_clip">Set this as a %1$s challenge</string>
+    <string name="game_from_clip_title">Challenge somebody with this clip</string>
+    <string name="game_from_clip_body">This clip becomes your set. They have to match it.</string>
+    <string name="game_open">Open the game</string>
+    <string name="game_clip_part_of">%3$s vs %1$s, move %2$d</string>
+    <!-- §19's live move: one take, sent the moment it stops. -->
+    <string name="live_move_title">Your move, live</string>
+    <string name="live_move_set">Set anything</string>
+    <string name="live_move_match">Match %1$s</string>
+    <string name="live_move_record">Record</string>
+    <string name="live_move_stop">Stop</string>
+    <string name="live_move_hint">One take. It goes the moment you stop — no retakes, no trimming.</string>
+    <string name="live_move_outcome">How did it go?</string>
+    <string name="live_move_send">Send it</string>
+    <string name="live_move_sending">Sending…</string>
+    <string name="live_move_leaving_title">Leave without sending?</string>
+    <string name="live_move_leaving_body">The take stays in your bag as an untagged roll. Nothing is ever deleted.</string>
+    <string name="live_move_leave">Leave it</string>
+    <string name="live_move_keep_going">Keep going</string>
+    <string name="live_move_camera_needed">Skative needs the camera to record a move.</string>
+    <string name="live_move_backgrounded">That take stopped when Skative went into the background. The footage is in your bag as an untagged roll — start the next take when you are ready.</string>
+    <!-- Sharing out (§25b, §25f): the bag as a picture and the paper bag. -->
+    <string name="share_bag_title_named">%1$s\'s %2$s bag</string>
+    <string name="share_bag_title_mine">My %1$s bag</string>
+    <string name="share_bag_counts">%1$d in the bag · %2$d landed</string>
+    <string name="share_badge_in_the_bag">In the bag</string>
+    <string name="share_badge_landed">Landed</string>
+    <string name="share_more">+ %1$d more in the app</string>
+    <string name="share_paper_subtitle">Printed %1$s · %2$d in the bag · %3$d landed</string>
+    <string name="share_paper_landed">Landed</string>
+    <string name="share_paper_in_the_bag">In the bag</string>
+    <string name="share_paper_continued">continued</string>
+    <string name="share_paper_footer">Skative</string>
+    <string name="share_paper_page">Page %1$d of %2$d</string>
+    <string name="share_failed">Couldn\'t make that. Try again.</string>
+    <string name="share_no_app">No app on this phone can take that</string>
+    <string name="bag_more">More ways to share your bag</string>
+    <string name="bag_share_picture">Share my bag as a picture</string>
+    <string name="bag_share_picture_empty">Land something first</string>
+    <string name="bag_print">Print my bag (PDF)</string>
+    <string name="bag_make_part">Make a part</string>
+    <!-- The part editor, phase 1 (§37a.1, §25a) -->
+    <string name="part_title">Make a part</string>
+    <string name="part_step_pick">Pick your clips</string>
+    <plurals name="part_picked">
+        <item quantity="one">%1$d clip picked</item>
+        <item quantity="other">%1$d clips picked</item>
+    </plurals>
+    <string name="part_step_order">Order and trim</string>
+    <string name="part_step_finish">Finish</string>
+    <string name="part_filter_in_the_bag">In the bag</string>
+    <string name="part_filter_landed">Landed</string>
+    <string name="part_filter_everything">Everything</string>
+    <string name="part_quick_month">This month</string>
+    <string name="part_quick_year">This year</string>
+    <string name="part_quick_bag">Everything in the bag</string>
+    <string name="part_clear">Clear</string>
+    <string name="part_cap">That\'s the most for one part.</string>
+    <plurals name="part_missing">
+        <item quantity="one">%1$d clip isn\'t on this phone, so it can\'t go in a part.</item>
+        <item quantity="other">%1$d clips aren\'t on this phone, so they can\'t go in a part.</item>
+    </plurals>
+    <string name="part_clip_gone">%1$s isn\'t on this phone any more.</string>
+    <string name="part_empty">No clips here yet. Add a clip and it shows up here.</string>
+    <string name="part_next">Next</string>
+    <string name="part_order_hint">Tap a clip to trim it. The arrows change the order.</string>
+    <string name="part_move_up">Move up</string>
+    <string name="part_move_down">Move down</string>
+    <string name="part_remove">Take it out of the part</string>
+    <string name="part_title_cards">Trick names between clips</string>
+    <string name="part_track_add">Add a track</string>
+    <string name="part_track_remove">Remove the track</string>
+    <string name="part_track_unnamed">Your track</string>
+    <string name="part_track_rights">Use music you have the right to use. Skative adds none of its own.</string>
+    <string name="part_clip_sound">Clip sound</string>
+    <string name="part_sound_on">On</string>
+    <string name="part_sound_under">Under the track</string>
+    <string name="part_sound_off">Off</string>
+    <string name="part_total">Total length %1$s</string>
+    <string name="part_make">Make the part</string>
+    <string name="part_making">Making your part</string>
+    <string name="part_keep_open">Keep Skative open while your part is made.</string>
+    <string name="part_failed">Couldn\'t make your part. Try again.</string>
+
+    <!-- The part editor's phases 2 and 3 (§37a.2, §37a.3): speed, transitions, text and looks -->
+    <string name="part_speed_normal">1×</string>
+    <string name="part_speed_half">½×</string>
+    <string name="part_speed_quarter">¼×</string>
+    <string name="part_speed_desc">Speed %1$s. Tap to change.</string>
+    <string name="part_slowed_muted">Slowed, so its own sound is off.</string>
+    <string name="part_gap_cut">Cut</string>
+    <string name="part_gap_crossfade">Crossfade</string>
+    <string name="part_gap_quick_fade">Quick fade</string>
+    <string name="part_gap_dip">Dip to black</string>
+    <string name="part_gap_desc">Between %1$s and %2$s: %3$s. Tap to change.</string>
+    <string name="part_all_gaps">All gaps</string>
+    <string name="part_opening_card">Opening card</string>
+    <string name="part_text">Text</string>
+    <plurals name="part_text_count">
+        <item quantity="one">%d text</item>
+        <item quantity="other">%d texts</item>
+    </plurals>
+    <string name="part_text_none">No text yet</string>
+    <string name="part_text_add">Add text</string>
+    <string name="part_text_edit">Edit text</string>
+    <string name="part_text_spot">Add %1$s</string>
+    <string name="part_text_hint">Your text</string>
+    <string name="part_text_top">Top</string>
+    <string name="part_text_middle">Middle</string>
+    <string name="part_text_bottom">Bottom</string>
+    <string name="part_text_sticker">Sticker</string>
+    <string name="part_text_plain">Plain</string>
+    <string name="part_text_when">From %1$s to %2$s</string>
+    <string name="part_text_remove">Remove this text</string>
+    <string name="part_text_cap">Eight is the most for one part.</string>
+    <string name="part_text_done">Done</string>
+    <string name="part_look">Look</string>
+    <string name="part_look_none">None</string>
+    <string name="part_look_fisheye">Fisheye</string>
+    <string name="part_look_analog">Analog</string>
+    <string name="part_look_fisheye_hint">A wide lens bulge with dark corners.</string>
+    <string name="part_look_analog_hint">4:3 tape, with each clip\'s date in the corner.</string>
+    <string name="part_look_preview">Your first clip with the %1$s look</string>
+    <string name="part_look_dropped">That look couldn\'t be made on this phone, so the part was made without it.</string>
+
+    <!-- Sign in with My Signet: the waiting row and the relays a failed attempt tried -->
+    <string name="sign_in_waiting">Waiting for My Signet…</string>
+    <string name="sign_in_trying_relay">Trying relay %1$d of %2$d…</string>
+    <string name="sign_in_come_back">After you approve in My Signet, come back here. Skative finishes on its own.</string>
+    <string name="relay_failure_timeout">didn\'t answer in time</string>
+    <string name="relay_failure_connect">couldn\'t connect</string>
+    <string name="relay_failure_closed">closed the request</string>
+    <string name="relay_failure_other">failed</string>
+
+    <!-- Tutorials: saved YouTube links (§32, §35 session 11) -->
+    <string name="tutorials_section">Tutorials</string>
+    <string name="tutorials_empty">No tutorials saved for this trick yet.</string>
+    <string name="tutorial_save_link">Save a YouTube link</string>
+    <string name="tutorial_sheet_title">Save a YouTube link</string>
+    <string name="tutorial_paste_label">Paste a YouTube link</string>
+    <string name="tutorial_link_ok">Saving %1$s</string>
+    <string name="tutorial_link_refused">YouTube links only</string>
+    <string name="tutorial_title_label">Title</string>
+    <string name="tutorial_title_fetching">Looking up the title…</string>
+    <string name="tutorial_title_type_it">Couldn\'t look the title up. Type one.</string>
+    <string name="tutorial_for_variant">For this variant</string>
+    <string name="tutorial_context_label">Where</string>
+    <string name="tutorial_modifiers_label">Modifiers</string>
+    <string name="tutorial_share_switch">Share with your friends</string>
+    <string name="tutorial_share_hint">Your Kin and Kith in My Signet. Nothing is public.</string>
+    <string name="tutorial_save">Save</string>
+    <string name="tutorial_already_saved">That link is already saved for this variant.</string>
+    <string name="tutorial_playlist">Playlist</string>
+    <string name="tutorial_untitled_video">YouTube video</string>
+    <string name="tutorial_untitled_playlist">YouTube playlist</string>
+    <string name="tutorial_menu_edit">Edit</string>
+    <string name="tutorial_menu_share">Share with friends</string>
+    <string name="tutorial_menu_unshare">Stop sharing</string>
+    <string name="tutorial_menu_delete">Delete</string>
+    <string name="tutorial_edit_title">Edit tutorial</string>
+    <string name="tutorial_shared_badge">Shared</string>
+    <string name="tutorial_chip">Tutorial</string>
+    <string name="tutorial_player_title">Tutorial</string>
+    <string name="tutorial_cannot_open">That link cannot be opened.</string>
+    <string name="tutorial_open_in_youtube">Open in YouTube</string>
+    <!-- Uploaded tutorials (docs/plans/2026-10-07-uploaded-tutorials.md, "Copy"). -->
+    <string name="tutorial_add">Add a tutorial</string>
+    <string name="tutorial_add_upload">Upload a video</string>
+    <string name="tutorial_upload_for">For %1$s</string>
+    <string name="tutorial_upload_working">Making your tutorial\u2026</string>
+    <string name="tutorial_trim_cap">Tutorials can be up to 3 minutes. Trim it a bit shorter.</string>
+    <string name="tutorial_upload_title_label">What it teaches</string>
+    <string name="tutorial_upload_title_placeholder">e.g. Ollie: where your back foot goes</string>
+    <string name="tutorial_upload_title_error">Give it a title.</string>
+    <string name="tutorial_upload_share_hint">Only your Kin contacts receive it. They can keep or share a copy.</string>
+    <string name="tutorial_upload_too_big">That\'s too big to share (over 200 MB). Trim it shorter.</string>
+    <string name="tutorial_upload_refused">The video server turned it down. It may be too big for it: trim it shorter and try again.</string>
+    <string name="tutorial_row_own">Your tutorial</string>
+    <string name="tutorial_row_by">Tutorial by %1$s</string>
+    <string name="tutorial_worked_button">It worked for me</string>
+    <string name="tutorial_worked_done">You told %1$s it worked</string>
+    <string name="tutorial_worked_undo">Undo</string>
+    <string name="tutorial_delete_shared">Delete this tutorial? It will also disappear from your Kin\'s Skative apps when Skative next checks. Copies saved elsewhere may remain.</string>
+    <string name="tutorial_delete_private">Delete this tutorial?</string>
+    <string name="tutorial_video_gone">That tutorial is no longer here.</string>
+    <string name="tutorial_setting_title">Play tutorials inside Skative</string>
+    <string name="tutorial_setting_summary">Off: tutorials open in YouTube. On: they play here, using YouTube\'s player. Some videos cannot be played outside YouTube and will open there.</string>
+
+    <!-- Report abuse v1a (docs/plans/2026-10-05-report-abuse-v1a.md, "Copy"): the report types, by tier. -->
+    <string name="report_tier_a">Never OK</string>
+    <string name="report_tier_b">Harmful</string>
+    <string name="report_tier_c">Unpleasant</string>
+    <string name="report_type_illegal">Illegal</string>
+    <string name="report_help_illegal">Serious illegal content, like anything sexual involving a child. Not street spots or skating where you shouldn\'t.</string>
+    <string name="report_type_malware">Harmful link</string>
+    <string name="report_help_malware">A link or file meant to harm your phone or steal from you.</string>
+    <string name="report_type_nudity">Sexual content</string>
+    <string name="report_help_nudity">Nudity or sexual material.</string>
+    <string name="report_type_harassment">Bullying</string>
+    <string name="report_help_harassment">Picking on, threatening or humiliating someone.</string>
+    <string name="report_type_violence">Violence</string>
+    <string name="report_help_violence">Gore, injuries shown for shock, or self-harm.</string>
+    <string name="report_type_profanity">Offensive language</string>
+    <string name="report_type_spam">Spam</string>
+    <string name="report_type_impersonation">Pretending to be someone</string>
+    <string name="report_type_other">Something else</string>
+    <!-- The report sheet. -->
+    <string name="report_sheet_title">Report this</string>
+    <string name="report_send">Report</string>
+    <string name="report_note_label">Anything to add (optional)</string>
+    <string name="report_will_be_private">Only %1$s is told</string>
+    <string name="report_will_be_public">Reports are public and signed by you</string>
+    <string name="report_daily_limit">You\'ve made %1$d reports today. You can report again tomorrow.</string>
+    <string name="report_a_lot">You\'ve reported %1$s a lot this week. If someone is targeting you, block them in My Signet instead.</string>
+    <string name="report_needs_item">A report from your account has to name a clip, so it can\'t be sent from here.</string>
+    <string name="report_sent">Report saved. Waiting to send.</string>
+    <!-- Blur covers, the reason line and "It\'s fine". -->
+    <string name="flag_blur_line">Reported as %1$s by %2$s</string>
+    <string name="flag_by_friend">a friend</string>
+    <string name="flag_by_you">you</string>
+    <plurals name="flag_by_strangers">
+        <item quantity="one">%1$d person you don\'t know</item>
+        <item quantity="other">%1$d people you don\'t know</item>
+    </plurals>
+    <string name="flag_u18_line">Marked not for under-18s by whoever shared it</string>
+    <string name="flag_show">Show</string>
+    <string name="flag_fine">It\'s fine</string>
+    <string name="flag_fine_done">Marked as fine</string>
+    <string name="flag_undo">Undo</string>
+    <string name="flag_hidden_title">Reported clip</string>
+    <string name="flag_hidden_for_you">This has been hidden for you.</string>
+    <!-- The reported rider\'s own clip page. -->
+    <string name="reported_line">Reported as %1$s · by %2$s</string>
+    <string name="reported_by_friend">a friend</string>
+    <plurals name="reported_by_strangers">
+        <item quantity="one">%1$d person you don\'t know</item>
+        <item quantity="other">%1$d people you don\'t know</item>
+    </plurals>
+    <string name="second_look_button">Ask for a second look</string>
+    <string name="second_look_title">Ask for a second look?</string>
+    <string name="second_look_body">The people who reported it are asked to review your clip again. Nobody else receives this request.</string>
+    <string name="tutorial_second_look_body">The people who reported it are asked to review your tutorial again. Nobody else receives this request.</string>
+    <string name="second_look_message">Anything to add (optional)</string>
+    <string name="second_look_send">Send request</string>
+    <string name="second_look_sent">Request saved. Waiting to send.</string>
+    <!-- The share dialog. -->
+    <string name="share_not_u18">Not for under-18s</string>
+    <string name="share_not_u18_hint">Hidden from riders using a supervised My Signet account. Other riders\' ages aren\'t checked.</string>
+    <!-- Settings: What you see, and Your reports. -->
+    <string name="see_title">What you see</string>
+    <string name="see_summary">How a reported clip shows up for you. Reports from your friends count straight away; strangers need three.</string>
+    <string name="see_show">Show</string>
+    <string name="see_blur">Blur</string>
+    <string name="see_hide">Hide</string>
+    <string name="see_set_by_signet">Set by My Signet · %1$s</string>
+    <string name="see_set_by_signet_nameless">Set by My Signet</string>
+    <string name="see_stricter">Use the stricter settings</string>
+    <string name="see_overruled_title">Reporters you\'ve overruled</string>
+    <string name="see_overruled_stranger">Counted like a stranger</string>
+    <string name="see_overruled_ignored">Their reports are ignored</string>
+    <string name="see_overruled_reset">Reset</string>
+    <string name="reports_private">Private</string>
+    <string name="reports_second_look">%1$s asked you to take another look</string>
+    <string name="reports_withdraw_private_body">%1$s is told you have withdrawn it.</string>
+    <string name="tutorial_upload_share_label">Share with Kin</string>
+    <string name="tutorial_saved_local">Saved only on this phone.</string>
+    <string name="tutorial_save_local">Save tutorial</string>
+    <string name="tutorial_save_share">Save and share</string>
+    <string name="tutorial_more_detail">More detail</string>
+    <string name="tutorial_less_detail">Less detail</string>
+    <string name="tutorial_trim_selected_cap">Selected 3 minutes. Move the handles to choose which part.</string>
+    <string name="tutorial_play">Play</string>
+    <string name="tutorial_download_play">Download and play</string>
+    <string name="tutorial_download_failed">Couldn\'t download this video. Try again.</string>
+    <string name="tutorial_waiting_share">Saved on this phone. Waiting to share.</string>
+    <string name="tutorial_share_retrying">Sharing hasn\'t finished. We\'ll try again.</string>
+    <string name="tutorial_share_failed">Couldn\'t share this tutorial. Try again.</string>
+    <string name="tutorial_second_look_named">Ask %1$s to review your tutorial again? Nobody else receives this request.</string>
+    <string name="second_look_named">Ask %1$s to review your clip again? Nobody else receives this request.</string>
+    <string name="report_yours">Your report</string>
+    <string name="report_public">Public report</string>
+    <string name="report_edit">Edit report</string>
+    <string name="report_withdraw">Withdraw</string>
+    <string name="report_withdraw_hint">Withdraw to stop this report affecting what you see. The withdrawal also asks for your report to be removed where it was shared. Copies may remain.</string>
+    <string name="report_withdraw_queued">Report withdrawn on this phone. Waiting to send the withdrawal.</string>
+    <string name="report_action_failed">Couldn\'t save that change. Try again.</string>
+    <string name="report_checking_audience">Checking who receives this report…</string>
+    <string name="report_audience_failed">Couldn\'t check who receives this report. Try again before sending.</string>
+    <string name="report_audience_changed">Who receives this report has changed. Review it before sending.</string>
+
+    <!-- Failures that used to say nothing, or a raw exception (ui/common/UserMessage.kt) -->
+    <string name="more_actions">More actions</string>
+    <string name="to_sort_take_label">Take, %1$s</string>
+    <string name="no_app_can_open">No app can open this</string>
+    <string name="error_generic">That didn\'t work. Try again.</string>
+    <string name="error_something_wrong">something went wrong</string>
+    <string name="clip_move_failed">Couldn\'t move the clip. Try again.</string>
+    <string name="clip_share_failed">Couldn\'t share the clip. Try again.</string>
+    <string name="clip_cancel_share_failed">Couldn\'t cancel that. Try again.</string>
+    <string name="clip_delete_failed">Couldn\'t delete the clip. Try again.</string>
+    <string name="challenge_failed">Couldn\'t send the challenge. Try again.</string>
+    <string name="line_finish_failed">Couldn\'t finish saving the line. Try again.</string>
+    <string name="line_delete_failed">Couldn\'t delete the line and its clips. Try again.</string>
+    <string name="line_delete_only_failed">Couldn\'t delete the line. Try again.</string>
+    <string name="line_add_failed">Couldn\'t add that. Try again.</string>
+    <string name="mute_failed">Couldn\'t mute them. Try again.</string>
+    <string name="vouch_failed">Couldn\'t queue the vouch. Try again.</string>
+    <string name="friends_refresh_failed">Couldn\'t reach your friends\' relays. Try again.</string>
+    <string name="offer_accept_failed">Couldn\'t save that to your bag. Try again.</string>
+    <string name="friend_remove_failed">Couldn\'t remove them. Try again.</string>
+    <string name="friend_rename_failed">Couldn\'t rename them. Try again.</string>
+    <string name="live_move_failed">Couldn\'t send that move. Try again.</string>
+</resources>

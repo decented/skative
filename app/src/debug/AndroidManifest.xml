@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <!--
+          Debug builds only: run the inbox check once, now, from adb (§25d):
+            adb shell am broadcast -n dev.forgesworn.skative/.notify.DebugInboxCheckReceiver
+          Forcing the periodic job with `cmd jobscheduler run -f` does not
+          reach the worker (WorkManager skips a periodic run before its time).
+          Exported so the shell can reach it; DUMP keeps every other app out.
+        -->
+        <receiver
+            android:name=".notify.DebugInboxCheckReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP" />
+
+        <!--
+          Debug builds only: seed a logged-in rider with ~27 own Skate clips
+          (real videos, stickers) for UI walkthroughs, then force-stop and relaunch:
+            adb shell am broadcast -n dev.forgesworn.skative/.debug.DebugSeedReceiver
+            adb logcat -s SkativeSeed      # wait for "done N clips"
+        -->
+        <receiver
+            android:name=".debug.DebugSeedReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP" />
+    </application>
+</manifest>

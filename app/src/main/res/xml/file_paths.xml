@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Exposes, through the FileProvider:
+       - cacheDir/updates/ (where ApkInstaller stages downloaded APKs);
+       - cacheDir/shared-out/ (what Skative makes to share: the paper bag, the bag picture);
+       - filesDir/parts/ (saved rendered parts, shared only on the rider's Export tap);
+       - external-files-dir/clips/ and /stickers/ (MediaStorage.clipsDir and
+         .stickersDir), so "Send clip" and "Send sticker" can hand a trimmed
+         MP4 or a sticker crop to another app, and the file goes out exactly
+         as stored; nothing else in the app's storage is reachable this way;
+       - the matching files-path entries, for the device where
+         getExternalFilesDir(name) returns null and MediaStorage falls back
+         to filesDir/clips and filesDir/stickers.
+-->
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <cache-path name="updates" path="updates/" />
+    <!-- §42: "Send clip" on an accepted whole train sends a cut of the rider's own segment, staged here. -->
+    <cache-path name="sent-segments" path="sent-segments/" />
+    <!-- §25: the paper bag (PDF), the bag as a picture (PNG) and, later, a part (MP4), written by share/SharedOut and handed to the share sheet. -->
+    <cache-path name="shared_out" path="shared-out/" />
+    <external-files-path name="clips" path="clips/" />
+    <external-files-path name="stickers" path="stickers/" />
+    <files-path name="parts" path="parts/" />
+    <files-path name="clips-fallback" path="clips/" />
+    <files-path name="stickers-fallback" path="stickers/" />
+</paths>

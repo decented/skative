@@ -1,0 +1,66 @@
+{
+ "schemaVersion": 1,
+ "generatedAt": "2026-09-09T00:00:00Z",
+ "source": "Skative coaches directory (hand-curated, decisions-v0.2 §21a)",
+ "note": "Written by hand from each coach's own public pages: facts only (who they are, where they teach, how to reach them), in our words, never their text. A coach who wants their entry changed or removed claims the listing (§12) or asks. Nothing here is an attestation: what a coach says about themselves is what a coach says about themselves, and the venue's word for it is §21d's coaches-at.",
+ "spots": [
+  {
+   "id": "coach:abc-skateboarding",
+   "name": "ABC Skateboarding",
+   "kind": "coach",
+   "sports": [
+    "skate"
+   ],
+   "features": [],
+   "geohash": "gcpw",
+   "onlineOnly": true,
+   "access": "paid",
+   "website": "https://www.abcskateboarding.co.uk/",
+   "formats": [
+    "1to1",
+    "group"
+   ],
+   "ages": [
+    "under 5s (one to one only)",
+    "5-8",
+    "8-15",
+    "adults"
+   ],
+   "covers": [
+    "osm:node:3800680169",
+    "osm:way:469393050"
+   ],
+   "description": "A Hertfordshire skateboard coaching company running weekly courses, holiday camps, school workshops and one-to-one lessons. It works with Watford Borough Council at Oxhey Activity Park and also teaches at The XC in Hemel Hempstead, Pioneer in St Albans, Ware and Croxley Green. Bookings go through its Bookwhen page; outdoor sessions can be called off in rain and rebooked.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-09T00:00:00Z"
+  },
+  {
+   "id": "coach:trick-tech",
+   "name": "Trick Tech",
+   "kind": "coach",
+   "sports": [
+    "skate",
+    "scooter",
+    "bmx"
+   ],
+   "features": [],
+   "geohash": "gcpt",
+   "onlineOnly": true,
+   "access": "paid",
+   "website": "https://www.tricktech.co.uk/",
+   "formats": [
+    "1to1",
+    "group"
+   ],
+   "ages": [
+    "8-15"
+   ],
+   "covers": [],
+   "description": "Skateboard, scooter and BMX lessons around Watford and Hemel Hempstead, mostly at Oxhey Activity Park: one-to-one, courses, groups, schools and birthdays. A Sunday junior club runs for ages 8 to 15, with a one-to-one lesson suggested first for anyone starting out. Wet weather is rescheduled with a day's notice.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-09T00:00:00Z"
+  }
+ ]
+}

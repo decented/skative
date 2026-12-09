@@ -1,0 +1,19 @@
+# Zapstore listing, read by `zsp publish` (docs/RELEASING.md, "Publish on
+# Zapstore"). The APK comes from this repository's GitHub release for the tag.
+repository: https://github.com/decented/skative
+release_source: https://github.com/decented/skative
+release_filter: '^v[0-9]+\.[0-9]+\.[0-9]+$'
+match: '\.apk$'
+
+name: Skative
+summary: A video-first trick scrapbook for skate, scooter and BMX
+description: |
+  Import a clip, trim it, tag the trick and where you landed it, and watch it
+  join your bag. Skative works offline first and keeps your clips on your
+  phone. Share with friends, follow progress and sign in with your own Nostr
+  identity when you want to.
+license: MIT
+website: https://skative.com
+tags: [skateboarding, bmx, scooter, video, nostr]
+
+icon: ./branding/png/skative-app-icon-512.png

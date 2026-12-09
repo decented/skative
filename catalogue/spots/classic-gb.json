@@ -1,0 +1,473 @@
+{
+ "schemaVersion": 1,
+ "generatedAt": "2026-09-07T00:00:00Z",
+ "source": "Skative classic spots (hand-curated)",
+ "spots": [
+  {
+   "id": "classic:adrenaline-alley-corby",
+   "name": "Adrenaline Alley",
+   "kind": "indoor",
+   "geohash": "gcrd9mu5",
+   "lat": 52.5029,
+   "lon": -0.6426,
+   "sports": [
+    "skate",
+    "scooter",
+    "bmx"
+   ],
+   "features": [
+    "bowl",
+    "mini-ramp",
+    "vert",
+    "foam-pit"
+   ],
+   "surface": "wood",
+   "indoor": true,
+   "lit": false,
+   "access": "paid",
+   "description": "One of Europe's largest indoor skateparks, a Corby warehouse of ramps, bowls, rails and a foam pit.",
+   "status": "open",
+   "source": "classic",
+   "updatedAt": "2026-09-07T00:00:00Z"
+  },
+  {
+   "id": "classic:dean-lane-bristol",
+   "name": "Dean Lane Skatepark",
+   "kind": "park",
+   "geohash": "gcnhsuc8",
+   "lat": 51.442269,
+   "lon": -2.601622,
+   "sports": [
+    "skate",
+    "scooter",
+    "bmx"
+   ],
+   "features": [
+    "bowl",
+    "street"
+   ],
+   "surface": "concrete",
+   "indoor": false,
+   "lit": false,
+   "access": "free",
+   "description": "Bedminster park combining a bowl with street terrain, a Bristol skateboarding mainstay for decades.",
+   "status": "open",
+   "source": "classic",
+   "updatedAt": "2026-09-07T00:00:00Z"
+  },
+  {
+   "id": "classic:harrow",
+   "name": "Harrow Skatepark",
+   "kind": "park",
+   "geohash": "gcpv886b",
+   "lat": 51.593171,
+   "lon": -0.325604,
+   "sports": [
+    "skate",
+    "scooter",
+    "bmx"
+   ],
+   "features": [
+    "street",
+    "bowl"
+   ],
+   "surface": "concrete",
+   "indoor": false,
+   "lit": false,
+   "access": "free",
+   "description": "Long-running northwest London park popular with street and transition riders alike.",
+   "status": "open",
+   "source": "classic",
+   "updatedAt": "2026-09-07T00:00:00Z"
+  },
+  {
+   "id": "classic:hull-rock-city",
+   "name": "Rock City",
+   "kind": "indoor",
+   "geohash": "gcx9xqnj",
+   "lat": 53.735,
+   "lon": -0.376,
+   "sports": [
+    "skate",
+    "scooter",
+    "bmx"
+   ],
+   "features": [
+    "bowl",
+    "foam-pit",
+    "mini-ramp"
+   ],
+   "surface": "wood",
+   "indoor": true,
+   "lit": false,
+   "access": "paid",
+   "description": "Large indoor park in Hull sharing a building with a climbing centre, holding a main room, bowl room and foam pit.",
+   "status": "unknown",
+   "source": "classic",
+   "updatedAt": "2026-09-07T00:00:00Z"
+  },
+  {
+   "id": "classic:kelvingrove-glasgow",
+   "name": "Kelvingrove Skatepark",
+   "kind": "park",
+   "geohash": "gcuvy6rp",
+   "lat": 55.868076,
+   "lon": -4.285891,
+   "sports": [
+    "skate",
+    "scooter",
+    "bmx"
+   ],
+   "features": [
+    "street",
+    "bowl"
+   ],
+   "surface": "concrete",
+   "indoor": false,
+   "lit": false,
+   "access": "free",
+   "description": "Long-standing Glasgow park beside Kelvingrove Park, a fixture of the city's street skating scene.",
+   "status": "open",
+   "source": "classic",
+   "updatedAt": "2026-09-07T00:00:00Z"
+  },
+  {
+   "id": "classic:livingston",
+   "name": "Livingston Skatepark",
+   "kind": "park",
+   "geohash": "gcvtbjfv",
+   "lat": 55.88709,
+   "lon": -3.51157,
+   "sports": [
+    "skate",
+    "scooter",
+    "bmx"
+   ],
+   "features": [
+    "bowl",
+    "vert",
+    "mini-ramp"
+   ],
+   "surface": "concrete",
+   "indoor": false,
+   "lit": false,
+   "access": "free",
+   "description": "Sprawling West Lothian concrete park of bowls, pipes and street sections, long regarded as Scotland's premier skatepark.",
+   "status": "open",
+   "source": "classic",
+   "updatedAt": "2026-09-07T00:00:00Z"
+  },
+  {
+   "id": "classic:lloyds-amphitheatre-bristol",
+   "name": "Lloyds Amphitheatre",
+   "kind": "classic",
+   "geohash": "gcnhsvfj",
+   "lat": 51.44862,
+   "lon": -2.60085,
+   "sports": [
+    "skate"
+   ],
+   "features": [
+    "street",
+    "ledges",
+    "stairs"
+   ],
+   "surface": "concrete",
+   "indoor": false,
+   "lit": false,
+   "access": "free",
+   "description": "Curved ledge steps at Bristol's Harbourside, filmed for skate videos since the 1990s and still a benchmark street spot.",
+   "status": "open",
+   "source": "classic",
+   "updatedAt": "2026-09-07T00:00:00Z"
+  },
+  {
+   "id": "classic:meanwhile-gardens",
+   "name": "Meanwhile Gardens Skatepark",
+   "kind": "park",
+   "geohash": "gcpv57km",
+   "lat": 51.522769,
+   "lon": -0.202893,
+   "sports": [
+    "skate",
+    "bmx"
+   ],
+   "features": [
+    "bowl"
+   ],
+   "surface": "concrete",
+   "indoor": false,
+   "lit": false,
+   "access": "free",
+   "description": "One of Britain's oldest DIY concrete bowls, built by the local community beside the Grand Union Canal in the 1970s.",
+   "status": "open",
+   "source": "classic",
+   "updatedAt": "2026-09-07T00:00:00Z"
+  },
+  {
+   "id": "classic:mile-end",
+   "name": "Mile End Skatepark",
+   "kind": "park",
+   "geohash": "gcpvp63p",
+   "lat": 51.517604,
+   "lon": -0.031494,
+   "sports": [
+    "skate",
+    "scooter",
+    "bmx"
+   ],
+   "features": [
+    "bowl",
+    "street"
+   ],
+   "surface": "concrete",
+   "indoor": false,
+   "lit": false,
+   "access": "free",
+   "description": "East London park beneath the Mile End climbing wall, mixing a bowl with street ledges, rails and banks.",
+   "status": "open",
+   "source": "classic",
+   "updatedAt": "2026-09-07T00:00:00Z"
+  },
+  {
+   "id": "classic:mk-buszy",
+   "name": "The Buszy",
+   "kind": "classic",
+   "geohash": "gcr2n2x0",
+   "lat": 52.03416,
+   "lon": -0.77038,
+   "sports": [
+    "skate",
+    "bmx"
+   ],
+   "features": [
+    "street"
+   ],
+   "surface": "concrete",
+   "indoor": false,
+   "lit": false,
+   "access": "free",
+   "description": "Sheltered plaza under the roof of Milton Keynes's former bus station, once free and open around the clock; now closed to skating.",
+   "status": "closed",
+   "source": "classic",
+   "updatedAt": "2026-09-07T00:00:00Z"
+  },
+  {
+   "id": "classic:playing-place-cornwall",
+   "name": "Playing Place Skatepark",
+   "kind": "park",
+   "geohash": "gbumu8tp",
+   "lat": 50.2336,
+   "lon": -5.0686,
+   "sports": [
+    "skate"
+   ],
+   "features": [
+    "bowl"
+   ],
+   "surface": "concrete",
+   "indoor": false,
+   "lit": false,
+   "access": "free",
+   "description": "Mellow, coping-less concrete bowl built in 1977 behind the village hall, one of Britain's oldest surviving skateparks.",
+   "status": "open",
+   "source": "classic",
+   "updatedAt": "2026-09-07T00:00:00Z"
+  },
+  {
+   "id": "classic:projekts-mcr-manchester",
+   "name": "Projekts MCR",
+   "kind": "indoor",
+   "geohash": "gcw2jqd3",
+   "lat": 53.4735,
+   "lon": -2.227,
+   "sports": [
+    "skate",
+    "scooter",
+    "bmx"
+   ],
+   "features": [
+    "street",
+    "bowl"
+   ],
+   "surface": "mixed",
+   "indoor": true,
+   "lit": false,
+   "access": "paid",
+   "description": "Cooperative-run indoor concrete-and-wood plaza under the Mancunian Way, a hub for Manchester's street skating scene since 2012.",
+   "status": "open",
+   "source": "classic",
+   "updatedAt": "2026-09-07T00:00:00Z"
+  },
+  {
+   "id": "classic:pumpcage-manchester",
+   "name": "The Pump Cage",
+   "kind": "classic",
+   "geohash": "gcw2jqd9",
+   "lat": 53.4735,
+   "lon": -2.2266,
+   "sports": [
+    "skate",
+    "bmx"
+   ],
+   "features": [
+    "bowl",
+    "mini-ramp"
+   ],
+   "surface": "concrete",
+   "indoor": false,
+   "lit": false,
+   "access": "free",
+   "description": "Outdoor bowl and ramp structure under the Mancunian Way that predated Projekts MCR on the same site; no longer skateable in its original form.",
+   "status": "closed",
+   "source": "classic",
+   "updatedAt": "2026-09-07T00:00:00Z"
+  },
+  {
+   "id": "classic:radlands-northampton",
+   "name": "Radlands",
+   "kind": "classic",
+   "geohash": "gcr372xp",
+   "lat": 52.255,
+   "lon": -0.901944,
+   "sports": [
+    "skate"
+   ],
+   "features": [
+    "vert",
+    "street"
+   ],
+   "surface": "wood",
+   "indoor": true,
+   "lit": false,
+   "access": "paid",
+   "description": "Indoor Northampton vert ramp and street course that shaped a generation of 1990s UK skaters before closing in 2004.",
+   "status": "closed",
+   "source": "classic",
+   "updatedAt": "2026-09-07T00:00:00Z"
+  },
+  {
+   "id": "classic:rampworx-liverpool",
+   "name": "Rampworx Skatepark",
+   "kind": "indoor",
+   "geohash": "gctbk8pw",
+   "lat": 53.4825,
+   "lon": -2.955833,
+   "sports": [
+    "skate",
+    "scooter",
+    "bmx"
+   ],
+   "features": [
+    "mini-ramp",
+    "vert",
+    "street"
+   ],
+   "surface": "wood",
+   "indoor": true,
+   "lit": false,
+   "access": "paid",
+   "description": "Vast indoor park in Aintree, long billed as the biggest indoor skatepark in the UK.",
+   "status": "open",
+   "source": "classic",
+   "updatedAt": "2026-09-07T00:00:00Z"
+  },
+  {
+   "id": "classic:rom-hornchurch",
+   "name": "Rom Skatepark",
+   "kind": "park",
+   "geohash": "u10jk392",
+   "lat": 51.556165,
+   "lon": 0.188488,
+   "sports": [
+    "skate",
+    "bmx"
+   ],
+   "features": [
+    "bowl",
+    "vert"
+   ],
+   "surface": "concrete",
+   "indoor": false,
+   "lit": false,
+   "access": "free",
+   "description": "Grade II listed 1978 park in Hornchurch, the oldest surviving purpose-built skatepark in England and the first in Europe to gain listed status.",
+   "status": "open",
+   "source": "classic",
+   "updatedAt": "2026-09-07T00:00:00Z"
+  },
+  {
+   "id": "classic:southbank-undercroft",
+   "name": "Southbank Undercroft",
+   "kind": "classic",
+   "geohash": "gcpvj2e0",
+   "lat": 51.506658,
+   "lon": -0.116573,
+   "sports": [
+    "skate",
+    "scooter",
+    "bmx"
+   ],
+   "features": [
+    "street",
+    "ledges"
+   ],
+   "surface": "concrete",
+   "indoor": false,
+   "lit": false,
+   "access": "free",
+   "description": "Riverside undercroft beside the Royal Festival Hall, skated continuously since the early 1970s and saved from redevelopment by a long community campaign.",
+   "status": "open",
+   "source": "classic",
+   "updatedAt": "2026-09-07T00:00:00Z"
+  },
+  {
+   "id": "classic:stockwell-brixton-beach",
+   "name": "Stockwell Skatepark (Brixton Beach)",
+   "kind": "classic",
+   "geohash": "gcpuv35k",
+   "lat": 51.466144,
+   "lon": -0.116302,
+   "sports": [
+    "skate",
+    "bmx"
+   ],
+   "features": [
+    "street",
+    "ledges"
+   ],
+   "surface": "concrete",
+   "indoor": false,
+   "lit": false,
+   "access": "free",
+   "description": "South London concrete plaza, community-built through the 1990s and known to generations of skaters as \"Brixton Beach\".",
+   "status": "open",
+   "source": "classic",
+   "updatedAt": "2026-09-07T00:00:00Z"
+  },
+  {
+   "id": "classic:victoria-park-london",
+   "name": "Victoria Park Skatepark",
+   "kind": "park",
+   "geohash": "gcpvpnnx",
+   "lat": 51.538117,
+   "lon": -0.034861,
+   "sports": [
+    "skate",
+    "scooter",
+    "bmx"
+   ],
+   "features": [
+    "street"
+   ],
+   "surface": "concrete",
+   "indoor": false,
+   "lit": false,
+   "access": "free",
+   "description": "Well-used street-style park in Hackney's Victoria Park, a regular stop on the East London skate circuit.",
+   "status": "open",
+   "source": "classic",
+   "updatedAt": "2026-09-07T00:00:00Z"
+  }
+ ]
+}

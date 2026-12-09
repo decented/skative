@@ -1,0 +1,81 @@
+{
+  "name": "Skative",
+  "tagline": "Practice. Progress. Proof.",
+  "descriptive": "Track what you're learning, record what you land, and share your progression.",
+  "positioning": "Track your skating. Build your skate identity.",
+  "guidelines": "branding/skative-product-positioning-brand-ux-guidelines.md",
+  "tone": {
+    "personality": ["understated", "plain", "dry", "on the rider's side", "unbranded"],
+    "voice": {
+      "do": [
+        "Say what it does not do before what it does",
+        "Name things exactly: the trick, the context, the count",
+        "Credit the filmer every time",
+        "Use the rider's words: landed, bailed, in the bag, a train, a session",
+        "Count bails honestly and without comment",
+        "British English; one sentence where one will do",
+        "Write like a README; the founder writes as himself"
+      ],
+      "dont": [
+        "Cheerlead (Awesome!, You crushed it!, confetti)",
+        "Put a logo, watermark or 'made with' on anything a rider shares",
+        "Explain the protocol to the rider (powered by Nostr, decentralised)",
+        "Use platform words: content, creator, community, engagement, growth",
+        "Reach outside the culture: never explain what a kickflip is",
+        "Write like a landing page: revolutionary, seamless, unleash, next-gen",
+        "Let an AI speak in public; drafts are fine, the owner presses send"
+      ]
+    },
+    "examples": {
+      "greeting": "Pick your sports. Nothing leaves this phone unless you send it.",
+      "success": "Kickflip on flat. Landed. One more clip and it's in the bag.",
+      "error": "Couldn't read that clip. It's still in your camera roll; nothing was changed.",
+      "encouragement": "Bails count. Tag it anyway.",
+      "cta": "Install it, film a trick, tag it. No account.",
+      "vouch": "Filmed by Sam. Seen by Jo and Ash."
+    }
+  },
+  "domain": {
+    "primary": "skative.com",
+    "alternates": ["skative.org", "skative.app"],
+    "defensive": ["skative.uk", "skativ.com"],
+    "owned": ["skative.com", "skative.org"],
+    "toBuy": ["skative.app", "skative.uk"],
+    "watch": { "skative.co.uk": "third party or own 123-Reg account, unused since 2018, expires 2027-01-15" }
+  },
+  "handles": {
+    "github": { "name": "skative", "available": true, "note": "repo is decented/skative" },
+    "npm": { "name": "skative", "available": true },
+    "crates": { "name": "skative", "available": true },
+    "pypi": { "name": "skative", "available": true },
+    "instagram": { "name": "skative", "available": false, "note": "owned since the 2015 decks and grip project" },
+    "tiktok": { "name": "skative", "available": false, "note": "owned" },
+    "x": { "name": "skative", "available": true },
+    "bluesky": { "name": "skative.bsky.social", "available": true },
+    "mastodon": { "name": "mastodon.social/@skative", "available": true },
+    "youtube": { "name": "skative", "available": "unknown" },
+    "reddit": { "name": "skative", "available": "unknown" },
+    "nostr": { "name": "_@skative.com", "available": true }
+  },
+  "priorUse": {
+    "since": "2015-07-14",
+    "what": "Laser engraved skateboards, laser cut griptape, UK skateboarding podcast",
+    "where": "skative.org, Matlock, UK (BarkEng Mad Ltd)"
+  },
+  "collisions": [
+    { "name": "Skative (skativeofficial.com, @skative_official)", "country": "US", "what": "skate apparel and decks team, BigCartel shop", "registered": false, "classes": "25/28 (unregistered use)" }
+  ],
+  "trademark": {
+    "uspto": "no results for skative in any class (2026-09-15)",
+    "tmview": "no rows for skative at any office (2026-09-15)",
+    "recommended": ["UK application classes 9, 41, 42 (+28)", "US intent-to-use classes 9, 42 before public launch"]
+  },
+  "meta": {
+    "generatedAt": "2026-09-15T15:20:00Z",
+    "generatedBy": "brand-forge v1",
+    "scoringRubric": "holodeck-derived-v1",
+    "score": 64,
+    "scoreInterpretation": "Strong",
+    "mode": "validation"
+  }
+}

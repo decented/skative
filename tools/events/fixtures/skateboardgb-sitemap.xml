@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Trimmed from https://skateboardgb.org/event-sitemap.xml, fetched
+     2026-09-08 (92KB and 300+ <url> entries in full). Two real event urls,
+     plus one non-event url to prove the urlPattern filter actually filters. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+	<url>
+		<loc>https://skateboardgb.org/event/london-copelands-autumn-comp-night/</loc>
+		<lastmod>2026-09-07T17:11:15+00:00</lastmod>
+	</url>
+	<url>
+		<loc>https://skateboardgb.org/event/croxley-jam/</loc>
+		<lastmod>2026-08-02T09:12:03+00:00</lastmod>
+	</url>
+	<url>
+		<loc>https://skateboardgb.org/membership/</loc>
+		<lastmod>2026-01-04T11:00:00+00:00</lastmod>
+	</url>
+</urlset>

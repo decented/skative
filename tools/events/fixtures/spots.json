@@ -1,0 +1,42 @@
+{
+ "_comment": "A handful of rows in the shape catalogue/spots/*.json uses, for the venue-matching tests.",
+ "schemaVersion": 1,
+ "spots": [
+  {
+   "id": "classic:adrenaline-alley-corby",
+   "name": "Adrenaline Alley",
+   "kind": "indoor",
+   "geohash": "gcrd9mu5",
+   "lat": 52.5029,
+   "lon": -0.6426,
+   "sports": ["skate", "scooter", "bmx"]
+  },
+  {
+   "id": "osm:way:111",
+   "name": "Rampworx Skatepark",
+   "kind": "indoor",
+   "geohash": "gcw2j0dp",
+   "lat": 53.4622,
+   "lon": -2.9556,
+   "sports": ["skate", "scooter", "bmx"]
+  },
+  {
+   "id": "osm:way:222",
+   "name": "Unit 23 Skatepark",
+   "kind": "indoor",
+   "geohash": "gfjs2xp0",
+   "lat": 55.9435,
+   "lon": -4.5652,
+   "sports": ["skate", "bmx"]
+  },
+  {
+   "id": "osm:node:333",
+   "name": "Someplace Skatepark",
+   "kind": "park",
+   "geohash": "gcpvj0du",
+   "lat": 51.5,
+   "lon": -0.1,
+   "sports": ["skate"]
+  }
+ ]
+}

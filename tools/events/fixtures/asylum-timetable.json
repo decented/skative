@@ -1,0 +1,45 @@
+{
+  "_comment": "adapters/browser.test.mjs's fixture for the §18g rework of the Asylum extractor. `activities` is the real `#ctl00_ContentMainContent_drpActivity` dropdown, and `grids` is what `asylumSlotsFromPage` (a.bookingClick's own title/onclick attributes) returned for two of its seven options, both read live from https://www.asylumskatepark.co.uk/book/timetableactivity.aspx?parkid=1 on 2026-09-09 with Playwright: `Skatepark` (general entry — trimmed to the first 8-day window, with Monday the 14th kept empty to show a closed weekday is simply absent rather than guessed) has real bookable slots every day but one; `Lessons` came back with an empty grid in the same window — checked directly, not a stand-in — which is the real finding `crawlAsylumTimetable` is expected to note rather than treat as a failure. Every other activity checked live that day (Scoot GB, Spanner Tour, Spanner Shutdown, Summer Scooter Camp) was equally empty in the near term; `Lessons` alone is kept here as the representative empty grid.",
+  "activities": [
+    { "value": "10", "label": "Bouldering" },
+    { "value": "14", "label": "Lessons" },
+    { "value": "15", "label": "Scoot GB" },
+    { "value": "1", "label": "Skatepark" },
+    { "value": "19", "label": "Spanner Shutdown" },
+    { "value": "16", "label": "Spanner Tour" },
+    { "value": "17", "label": "Summer Scooter Camp" }
+  ],
+  "grids": {
+    "Skatepark": [
+      {
+        "title": "Click to book Skatepark Entry at 16:00 - 22:00 at Asylum",
+        "onclick": "bookingClickDependencyCheck('Skatepark Entry','0','None','/Book/BookByHour.aspx?parkid=1&ActivityID=1&ScheduleID=1&from=timetable&slotDate=09/09/2026 16:00:00');"
+      },
+      {
+        "title": "Click to book Skatepark Entry at 16:00 - 22:00 at Asylum",
+        "onclick": "bookingClickDependencyCheck('Skatepark Entry','0','None','/Book/BookByHour.aspx?parkid=1&ActivityID=1&ScheduleID=1&from=timetable&slotDate=10/09/2026 16:00:00');"
+      },
+      {
+        "title": "Click to book Skatepark Entry at 16:00 - 22:00 at Asylum",
+        "onclick": "bookingClickDependencyCheck('Skatepark Entry','0','None','/Book/BookByHour.aspx?parkid=1&ActivityID=1&ScheduleID=1&from=timetable&slotDate=11/09/2026 16:00:00');"
+      },
+      {
+        "title": "Click to book Skatepark Entry at 10:00 - 20:00 at Asylum",
+        "onclick": "bookingClickDependencyCheck('Skatepark Entry','0','None','/Book/BookByHour.aspx?parkid=1&ActivityID=1&ScheduleID=1&from=timetable&slotDate=12/09/2026 10:00:00');"
+      },
+      {
+        "title": "Click to book Skatepark Entry at 10:00 - 20:00 at Asylum",
+        "onclick": "bookingClickDependencyCheck('Skatepark Entry','0','None','/Book/BookByHour.aspx?parkid=1&ActivityID=1&ScheduleID=1&from=timetable&slotDate=13/09/2026 10:00:00');"
+      },
+      {
+        "title": "Click to book Skatepark Entry at 16:00 - 22:00 at Asylum",
+        "onclick": "bookingClickDependencyCheck('Skatepark Entry','0','None','/Book/BookByHour.aspx?parkid=1&ActivityID=1&ScheduleID=1&from=timetable&slotDate=15/09/2026 16:00:00');"
+      },
+      {
+        "title": "Click to book Skatepark Entry at 16:00 - 22:00 at Asylum",
+        "onclick": "bookingClickDependencyCheck('Skatepark Entry','0','None','/Book/BookByHour.aspx?parkid=1&ActivityID=1&ScheduleID=1&from=timetable&slotDate=16/09/2026 16:00:00');"
+      }
+    ],
+    "Lessons": []
+  }
+}

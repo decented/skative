@@ -1,0 +1,408 @@
+{
+ "schemaVersion": 1,
+ "generatedAt": "2026-09-07T07:50:33Z",
+ "source": "Skative builders and equipment directory (hand-curated)",
+ "spots": [
+  {
+   "id": "builder:a1-skate-ramps",
+   "name": "A1 Skate Ramps",
+   "kind": "supplier",
+   "sports": [
+    "skate"
+   ],
+   "features": [],
+   "geohash": "u10yf9p8",
+   "lat": 51.817019,
+   "lon": 1.174859,
+   "onlineOnly": false,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://a1skateramps.com/",
+   "description": "An Essex-based, skateboarder-owned manufacturer of custom-built skate ramps with over 20 years in the trade.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T07:50:33Z"
+  },
+  {
+   "id": "builder:bendcrete-skateparks",
+   "name": "Bendcrete Skateparks",
+   "kind": "builder",
+   "sports": [
+    "skate",
+    "scooter"
+   ],
+   "features": [],
+   "onlineOnly": true,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://bendcreteskate.co.uk/",
+   "description": "A concrete skatepark builder operating since 1995, with more than 400 completed projects across the UK and Ireland.",
+   "builtParks": [
+    "osm:way:1131704515",
+    "osm:way:128613658",
+    "osm:way:1422538891",
+    "osm:way:223418504",
+    "osm:way:48616354",
+    "osm:way:651831170",
+    "osm:way:694509151",
+    "osm:way:766793056",
+    "osm:way:85873890",
+    "osm:way:909917344"
+   ],
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T07:50:33Z"
+  },
+  {
+   "id": "builder:betongpark",
+   "name": "Betongpark",
+   "kind": "builder",
+   "sports": [
+    "skate"
+   ],
+   "features": [],
+   "geohash": "gcpvntgg",
+   "lat": 51.536083,
+   "lon": -0.06061,
+   "onlineOnly": false,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://www.betongpark.co.uk/",
+   "description": "A skatepark design-and-construction studio with Norwegian roots and a London base, recognised as one of Europe's leading concrete skatepark builders.",
+   "builtParks": [
+    "osm:way:288224019",
+    "osm:way:45010463"
+   ],
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T07:50:33Z"
+  },
+  {
+   "id": "builder:canvas-spaces",
+   "name": "Canvas Spaces",
+   "kind": "builder",
+   "sports": [
+    "skate",
+    "bmx"
+   ],
+   "features": [],
+   "onlineOnly": true,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://canvasspaces.co.uk/",
+   "description": "A UK skatepark design-and-construction company, formed in 2013, known for community co-design workshops and concrete skateparks that blur into the wider public space around them.",
+   "builtParks": [
+    "osm:way:128613658",
+    "osm:way:618629016",
+    "osm:way:995895848"
+   ],
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T07:50:33Z"
+  },
+  {
+   "id": "builder:clark-and-kent-contractors",
+   "name": "Clark & Kent Contractors",
+   "kind": "builder",
+   "sports": [
+    "skate",
+    "scooter",
+    "bmx"
+   ],
+   "features": [],
+   "onlineOnly": true,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://www.clarkkentcontractors.com/skateparks.html",
+   "description": "A long-running UK contractor building and refurbishing skateparks and BMX tracks for councils, schools and community groups nationwide.",
+   "builtParks": [
+    "osm:way:1354164935",
+    "osm:way:821625235"
+   ],
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T07:50:33Z"
+  },
+  {
+   "id": "builder:fearless-ramps",
+   "name": "Fearless Ramps",
+   "kind": "supplier",
+   "sports": [
+    "skate",
+    "bmx"
+   ],
+   "features": [],
+   "geohash": "u10kkzkh",
+   "lat": 51.412719,
+   "lon": 0.565874,
+   "onlineOnly": false,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://www.fearlessramps.com/",
+   "description": "A Kent-based manufacturer and installer of timber, steel and concrete skate ramps, founded in the 1980s by former quad-skating champion Andy Peerless.",
+   "builtParks": [
+    "osm:way:187943809"
+   ],
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T07:50:33Z"
+  },
+  {
+   "id": "builder:four-one-four-skateparks",
+   "name": "Four One Four Skateparks",
+   "kind": "supplier",
+   "sports": [
+    "skate",
+    "bmx"
+   ],
+   "features": [],
+   "geohash": "gcrd9mge",
+   "lat": 52.502814,
+   "lon": -0.643132,
+   "onlineOnly": false,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://www.414skateparks.com/",
+   "description": "A Corby-based ramp equipment supplier, event ramp hire and self-build skate ramp kit maker that has supplied BMX ramp equipment for events as large as a London 2012 Olympic ceremony.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T07:50:33Z"
+  },
+  {
+   "id": "builder:gravity-skateparks",
+   "name": "Gravity Skateparks",
+   "kind": "builder",
+   "sports": [
+    "skate"
+   ],
+   "features": [],
+   "onlineOnly": true,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://www.gravityparks.co.uk/",
+   "description": "A UK freeform skatepark design-and-build company, established in 2002, with well over a hundred CDM-compliant parks built for councils and communities.",
+   "builtParks": [
+    "osm:way:204394068",
+    "osm:way:226270624",
+    "osm:way:231656486",
+    "osm:way:283152190",
+    "osm:way:379180623",
+    "osm:way:408404132",
+    "osm:way:411939060",
+    "osm:way:45875377",
+    "osm:way:588995093",
+    "osm:way:840561774",
+    "osm:way:90311539"
+   ],
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T07:50:33Z"
+  },
+  {
+   "id": "builder:king-ramps",
+   "name": "King Ramps",
+   "kind": "builder",
+   "sports": [
+    "skate",
+    "bmx"
+   ],
+   "features": [],
+   "onlineOnly": true,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://kingramps.co.uk/",
+   "description": "A skater-owned company building custom skateparks and ramps across the UK and Europe since 2006, alongside mobile ramp hire and rider workshops for events.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T07:50:33Z"
+  },
+  {
+   "id": "builder:mac-groundwork-contractors",
+   "name": "MAC Groundwork Contractors",
+   "kind": "builder",
+   "sports": [
+    "skate",
+    "scooter",
+    "bmx"
+   ],
+   "features": [],
+   "geohash": "gcqseq8n",
+   "lat": 52.859015,
+   "lon": -1.966255,
+   "onlineOnly": false,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://www.macgroundworks.co.uk/sports-and-leisure-installations/skate-park-bmx-tracks/",
+   "description": "A Staffordshire groundworks contractor with over 20 years' experience building, resurfacing and repairing skateparks and BMX tracks across the UK.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T07:50:33Z"
+  },
+  {
+   "id": "builder:maverick-skateparks",
+   "name": "Maverick Skateparks",
+   "kind": "builder",
+   "sports": [
+    "skate"
+   ],
+   "features": [],
+   "geohash": "gcn8dtkh",
+   "lat": 50.74243,
+   "lon": -1.993876,
+   "onlineOnly": false,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://www.maverickskateparks.co.uk/",
+   "description": "A Poole-based, skater-run studio that has designed and installed spray concrete skateparks across the UK since 2007.",
+   "builtParks": [
+    "osm:node:8780964334",
+    "osm:way:1150988850",
+    "osm:way:1467646653",
+    "osm:way:239443472"
+   ],
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T07:50:33Z"
+  },
+  {
+   "id": "builder:morti-sport-and-play",
+   "name": "Morti Sport & Play Equipment",
+   "kind": "supplier",
+   "sports": [
+    "skate",
+    "scooter",
+    "bmx"
+   ],
+   "features": [],
+   "geohash": "gcjfgeu9",
+   "lat": 51.12931,
+   "lon": -3.003749,
+   "onlineOnly": false,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://www.mortisportandplay.co.uk/",
+   "description": "A Somerset-based outdoor sport and play specialist supplying and installing large modular skatepark systems, resurfacing and repair for councils and schools.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T07:50:33Z"
+  },
+  {
+   "id": "builder:proludic-uk",
+   "name": "Proludic UK",
+   "kind": "supplier",
+   "sports": [
+    "skate"
+   ],
+   "features": [],
+   "geohash": "gcrhy226",
+   "lat": 52.868028,
+   "lon": -1.131217,
+   "onlineOnly": false,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://www.proludic.co.uk/products/skate-ramps-skate-parks/",
+   "description": "The UK distributor of Rhino Ramps skatepark systems, supplying prefabricated ramps and grind rails from half-pipes to full park layouts.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T07:50:33Z"
+  },
+  {
+   "id": "builder:skatepark-design",
+   "name": "Skatepark Design",
+   "kind": "builder",
+   "sports": [
+    "skate",
+    "scooter",
+    "bmx"
+   ],
+   "features": [],
+   "onlineOnly": true,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://skatepark-design.co.uk/",
+   "description": "A UK skatepark design consultancy offering site surveys, feasibility studies, 3D visualisation and construction drawings for councils and community groups.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T07:50:33Z"
+  },
+  {
+   "id": "builder:slapramps",
+   "name": "Slapramps",
+   "kind": "supplier",
+   "sports": [
+    "skate"
+   ],
+   "features": [],
+   "onlineOnly": true,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://slapramps1.com/",
+   "description": "A West Midlands maker of flat-pack, portable skateboard ramps, kickers, wedges and grindboxes for driveway and street setups.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T07:50:33Z"
+  },
+  {
+   "id": "builder:the-skate-company",
+   "name": "The Skate Company",
+   "kind": "builder",
+   "sports": [
+    "skate",
+    "scooter",
+    "bmx"
+   ],
+   "features": [],
+   "geohash": "gcjtrh23",
+   "lat": 51.57142,
+   "lon": -3.207608,
+   "onlineOnly": false,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://theskatecompany.co.uk/",
+   "description": "A Caerphilly-based skatepark design-and-build company also delivering pump tracks and bike parks across the UK.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T07:50:33Z"
+  },
+  {
+   "id": "builder:wheelscape",
+   "name": "Wheelscape",
+   "kind": "builder",
+   "sports": [
+    "skate"
+   ],
+   "features": [],
+   "onlineOnly": true,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://www.wheelscape.co.uk/",
+   "description": "An Oxfordshire and Bristol-based design-and-build company, run by skaters and riders, that has guided hundreds of UK communities from funding through to a finished concrete skatepark.",
+   "builtParks": [
+    "osm:way:1458344804",
+    "osm:way:1549570378",
+    "osm:way:34231461",
+    "osm:way:630374556"
+   ],
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T07:50:33Z"
+  }
+ ]
+}

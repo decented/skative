@@ -1,0 +1,118 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://skative.app/schema/catalogue.json",
+  "title": "Skative trick catalogue",
+  "description": "Per-sport catalogue of contexts, modifiers, tricks and progressions for the Skative app.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "sport", "contexts", "modifiers", "tricks", "progressions"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "sport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "catalogueVersion", "emoji"],
+      "properties": {
+        "id": { "type": "string", "enum": ["skate", "scooter", "bmx"] },
+        "name": { "type": "string", "minLength": 1 },
+        "catalogueVersion": { "type": "integer", "minimum": 1 },
+        "emoji": { "type": "string", "minLength": 1 }
+      }
+    },
+    "contexts": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/context" }
+    },
+    "modifiers": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/modifier" }
+    },
+    "tricks": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/trick" }
+    },
+    "progressions": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/progression" }
+    }
+  },
+  "definitions": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Lowercase kebab-case identifier. Stable and permanent once published."
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "aliases", "category", "step"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "aliases": { "type": "array", "items": { "type": "string" } },
+        "category": { "type": "string", "enum": ["flat", "street", "transition"] },
+        "step": {
+          "type": "integer", "minimum": 0, "maximum": 6,
+          "description": "How hard this obstacle is to ride: flat 0, kerb 1, ledge 2, rail 3, stairs and gap 4. Added to a trick's difficulty to rank a variant (decisions §36a)."
+        }
+      }
+    },
+    "modifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "group", "difficultyDelta", "description"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "group": {
+          "type": "string",
+          "enum": ["stance", "rotation", "count", "grab", "hand", "landing"]
+        },
+        "difficultyDelta": { "type": "integer", "minimum": 0, "maximum": 10 },
+        "description": { "type": "string", "minLength": 1 }
+      }
+    },
+    "trick": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "name", "aliases", "family", "difficulty", "description",
+        "prerequisites", "related", "contexts"
+      ],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "aliases": { "type": "array", "items": { "type": "string" } },
+        "family": { "type": "string", "minLength": 1 },
+        "difficulty": { "type": "integer", "minimum": 1, "maximum": 10 },
+        "description": { "type": "string", "minLength": 1 },
+        "prerequisites": { "type": "array", "items": { "$ref": "#/definitions/id" } },
+        "related": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/id" },
+          "minItems": 0,
+          "maxItems": 5
+        },
+        "contexts": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/id" },
+          "minItems": 1
+        }
+      }
+    },
+    "progression": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to", "hint"],
+      "properties": {
+        "from": { "$ref": "#/definitions/id" },
+        "to": { "$ref": "#/definitions/id" },
+        "hint": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

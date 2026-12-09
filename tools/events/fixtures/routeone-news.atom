@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xml:lang="en" xmlns="http://www.w3.org/2005/Atom" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:s="http://jadedpixel.com/-/spec/shopify">
+  <id>https://www.routeone.co.uk/blogs/news.atom</id>
+  <link rel="alternate" type="text/html" href="https://www.routeone.co.uk/blogs/news"/>
+  <link rel="self" type="application/atom+xml" href="https://www.routeone.co.uk/blogs/news.atom"/>
+  <title>Route One - Route One Skate News</title>
+  <updated>2026-09-07T10:56:38+01:00</updated>
+  <author>
+    <name>Route One</name>
+  </author>
+  
+<entry>
+    <id>https://www.routeone.co.uk/blogs/news/corsham-ramp-antics-2026-event-information</id>
+    <published>2026-09-07T10:56:38+01:00</published>
+    <updated>2026-09-07T11:06:23+01:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.routeone.co.uk/blogs/news/corsham-ramp-antics-2026-event-information"/>
+    <title>Corsham Ramp Antics 2026 Event Information</title>
+    <author>
+      <name>Harry Stephens</name>
+    </author>
+    <content type="html">
+      <![CDATA[<div class="text-block" style="margin-bottom: 36px;">
+<p><img alt="" src="https://cdn.shopify.com/s/files/1/0274/4293/7933/files/Ramp-Antics-2026---Corsham-Hard-Post-1.jpg?v=1788774752" style="width: 100%; max-width: 400px; height: auto; display: block; margin: 0 auto;"></p>
+<div class="rich-text">
+<p>Not long to go until our final Ramp Antics of summer. Join us at Springfield Campus (Rear Car Park), Beechfield Road, Corsham on Saturday 19th August from 12pm-6pm, where we'll be taking our pop up skatepark for a packed day of skate lessons, open sessions and skate jams in support of Corsham Skatepark Project for a third year in a row.</p>
+<p>We’ll kick off the day with free skateboard lessons for beginners to get help from Skateboard GB qualified tutors, and we’ll bring down all the equipment needed for those who don’t have their own yet (minimum participant age for the event is 7+ years old). Later in the day, we’ll be putting on a jam for everyone to have a chance to win a bunch of prizes from our sponsors, and C.S.P will be running a showstopper limbo challenge to round out the day. This time out in Corsham, we have an extra two obstacles and will have a tonne of &#8230; (trimmed for the fixture)</content>
+  </entry>
+<entry>
+    <id>https://www.routeone.co.uk/blogs/news/skate-update-lay-leo-and-international-liaison</id>
+    <published>2026-09-03T08:45:46+01:00</published>
+    <updated>2026-09-03T08:45:49+01:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.routeone.co.uk/blogs/news/skate-update-lay-leo-and-international-liaison"/>
+    <title>Skate Update: Lay, Leo and International Liaison</title>
+    <author>
+      <name>Alex Winstanley</name>
+    </author>
+    <content type="html">
+      <![CDATA[<section class="text-block" id="tacoma-time">
+  <h2>tacoma time</h2>
+<div class="block-wrap" style="margin-bottom:36px">
+<div class="rich-text">
+<p>Route One fave Ryan Lay continues his low-key YouTube assault with the release of his latest edit, Tacoma Time, and it’s more of the relatable-yet-still-great static-cam tinkering that has seen his account become the slow-burn success his followers love.</p>
+<p>About as far removed from the curated, rectilinear lens look of big-budget releases as you can get, Ryan gets in on that self-filming action and shows that the port city of Tacoma has spots! Obviously, it helps that Ryan is uniquely talented, mixing creativity with the lightest of deft feet, while able to capture the most stunning backdrops. Meaning this ain’t your ‘little Tommy Berkins down the local Aldi’ kinda selfie vid!</p>
+<p>Clocking in at a smidge over ten minutes and interspersed with the beautiful Washington State countryside, this is yet more proof that Sci-Fi Fantasy pro Ryan is steadily turning his YouTube channel into one of the year’s must-follows. So go give him a follow and enjoy even more of his content!</p>
+</div>
+</div>
+<div class="block-wrap" &#8230; (trimmed for the fixture)</content>
+  </entry>
+<entry>
+    <id>https://www.routeone.co.uk/blogs/news/skate-update-mullen-moto-and-miles-out-west</id>
+    <published>2026-08-21T09:09:33+01:00</published>
+    <updated>2026-08-21T09:12:36+01:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.routeone.co.uk/blogs/news/skate-update-mullen-moto-and-miles-out-west"/>
+    <title>Skate Update: Mullen, Moto and Miles out West!</title>
+    <author>
+      <name>Alex Winstanley</name>
+    </author>
+    <content type="html">
+      <![CDATA[<section class="text-block" id="feeling-scene-cornwall-uk">
+  <h2>Feeling Scene - Cornwall, UK</h2>
+<div class="block-wrap" style="margin-bottom:36px">
+<div class="rich-text">
+<p>The latest instalment of Feeling Scene – the series from the Ben Raemers Foundation exploring provincial skate scenes across the UK – has just dropped, and it's a belter. Showcasing the realities of skateboarding in the more parochial corners of this island, we're treated to a glimpse of the skateboarders of Cornwall and the spots they call home.</p>
+<p>Chatting with local legends like the Smith twins, Adam Moss and Sidewalk photog Leo Sharp, as well as northern transplants like Eddie Belvedere and neighbouring talent in the form of Exeter's Barney Page, the series not only delves into the realities of everyday skateboarding on the south-western peninsula, but also shines a light on the history of one of the UK's most cut-off communities.</p>
+<p>With archive footage and coverage of the Foundation's jam at Truro, the 17-minute film serves as a wonderfully curated foray into Cornwall and the skaters that hold the scene down. It's also giving full-on tourist board, as a Cornwall trip is now fi&#8230; (trimmed for the fixture)</content>
+  </entry>
+</feed>

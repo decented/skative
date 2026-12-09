@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Legacy (pre-API 31) counterpart to data_extraction_rules.xml: same
+  exclusions, older syntax. See that file for why the identity prefs, the Room
+  database and the external media directory are excluded.
+
+  Dead while android:allowBackup is "false" in the manifest, and kept anyway:
+  it says what must never leave the device if anybody ever turns backup on.
+-->
+<full-backup-content>
+    <exclude domain="sharedpref" path="skative_identity.xml" />
+    <exclude domain="sharedpref" path="skative_login.xml" />
+    <!-- Every rider's skative-<pubkey>.db and the older shared skative.db. -->
+    <exclude domain="database" path="." />
+    <!-- Every rider's preferences and private media (riders/<pubkey>/...). -->
+    <exclude domain="file" path="." />
+    <exclude domain="external" path="." />
+</full-backup-content>

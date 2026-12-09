@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+ <channel>
+  <title>A made-up shop's news</title>
+  <link>https://example.invalid/blog</link>
+  <item>
+   <title>Go Skateboarding Day jam, 21 June 2027</title>
+   <link>https://example.invalid/blog/gsd-jam</link>
+   <pubDate>Mon, 01 Jun 2026 09:00:00 +0000</pubDate>
+   <description><![CDATA[<p>Join us for a jam from 12pm-6pm at the shop park. Free entry, all wheels.</p>]]></description>
+  </item>
+  <item>
+   <title>New Vans in stock</title>
+   <link>https://example.invalid/blog/new-vans</link>
+   <pubDate>Tue, 02 Jun 2026 09:00:00 +0000</pubDate>
+   <description>No event here, just shoes.</description>
+  </item>
+  <item>
+   <title>Beginners comp recap</title>
+   <link>https://example.invalid/blog/recap</link>
+   <pubDate>Wed, 03 Jun 2026 09:00:00 +0000</pubDate>
+   <description>Photos from the comp on 5 January 2027 — what a day.</description>
+  </item>
+ </channel>
+</rss>

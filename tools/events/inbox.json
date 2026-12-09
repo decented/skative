@@ -1,0 +1,4 @@
+{
+  "_comment": "decisions v0.2 section 18f, door 2 read as a third: one-off urls an organiser sends the owner directly, rather than a page the registry crawls on its own. crawl.mjs fetches each url (robots and the rate limit as usual) into state/raw/inbox.json; normalise.mjs reads it back through the JSON-LD adapter first, then the LLM adapter when ANTHROPIC_API_KEY is set, else it logs 'needs ANTHROPIC_API_KEY' and skips that entry for the run. An entry whose event has passed is removed here automatically, with a printed line, once normalise.mjs can tell. Add one by hand: { url, addedOn: 'YYYY-MM-DD', from: 'who sent it (optional)', note: 'optional' }.",
+  "urls": []
+}

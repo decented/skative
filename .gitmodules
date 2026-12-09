@@ -1,0 +1,3 @@
+[submodule "third_party/signet-contacts-kotlin"]
+	path = third_party/signet-contacts-kotlin
+	url = https://github.com/forgesworn/signet-contacts-kotlin.git

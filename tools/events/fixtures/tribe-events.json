@@ -1,0 +1,42 @@
+{
+ "total": 2,
+ "total_pages": 1,
+ "events": [
+  {
+   "id": 101,
+   "title": "Autumn Comp Night",
+   "description": "<p>Our autumn competition night for skateboarders. &pound;10 on the door.</p>",
+   "url": "https://example.invalid/event/autumn-comp-night/",
+   "start_date": "2026-09-11 16:00:00",
+   "end_date": "2026-09-11 21:00:00",
+   "all_day": false,
+   "cost": "£10",
+   "image": { "url": "https://example.invalid/img/comp.jpg" },
+   "venue": {
+    "venue": "Copeland Park",
+    "address": "133 Rye Lane",
+    "city": "London",
+    "zip": "SE15 3SN",
+    "geo_lat": 51.4703,
+    "geo_lng": -0.0685
+   }
+  },
+  {
+   "id": 102,
+   "title": "Skatepark Opening Jam",
+   "description": "A jam to open the new park. Free, all wheels welcome.",
+   "url": "https://example.invalid/event/opening-jam/",
+   "start_date": "2026-09-12 00:00:00",
+   "end_date": "2026-09-12 23:59:59",
+   "all_day": true,
+   "cost": "Free",
+   "venue": { "venue": "Cobham Skatepark", "city": "Cobham", "zip": "KT11 3EP" }
+  },
+  {
+   "id": 103,
+   "title": "An event with no date at all",
+   "description": "Dropped by the validator.",
+   "url": "https://example.invalid/event/no-date/"
+  }
+ ]
+}

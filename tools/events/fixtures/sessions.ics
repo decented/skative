@@ -1,0 +1,38 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Skative//events fixture//EN
+X-WR-CALNAME:A made-up park's timetable
+BEGIN:VEVENT
+UID:beginners-night@example-park
+SUMMARY:Beginners Night — skate and scooter
+DESCRIPTION:A coached session for first timers\, ages 8+. Boards provided.\n
+ Book at https://example.invalid/book
+LOCATION:Example Skatepark\, Someplace
+DTSTART;TZID=Europe/London:20260901T180000
+DTEND;TZID=Europe/London:20260901T200000
+RRULE:FREQ=WEEKLY;BYDAY=TU;INTERVAL=1
+EXDATE;TZID=Europe/London:20260922T180000
+URL:https://example.invalid/beginners
+END:VEVENT
+BEGIN:VEVENT
+UID:autumn-jam@example-park
+SUMMARY:Autumn BMX Jam
+DESCRIPTION:One-off competition. £10 entry.
+LOCATION:Example Skatepark\, Someplace
+DTSTART;VALUE=DATE:20260919
+DTEND;VALUE=DATE:20260921
+END:VEVENT
+BEGIN:VEVENT
+UID:folded@example-park
+SUMMARY:Women's session with a very long title that the calen
+ dar folded across two lines
+DTSTART:20260925T190000Z
+DTEND:20260925T210000Z
+END:VEVENT
+BEGIN:VEVENT
+UID:first-saturday@example-park
+SUMMARY:First Saturday Skate Club
+DTSTART;TZID=Europe/London:20260905T100000
+RRULE:FREQ=MONTHLY;BYDAY=1SA;COUNT=4
+END:VEVENT
+END:VCALENDAR

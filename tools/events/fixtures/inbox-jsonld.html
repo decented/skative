@@ -1,0 +1,26 @@
+<!-- Synthetic, in the shape of the pages the inbox door actually sees: an
+     organiser's own page for one event, with a real schema.org Event block
+     — decisions v0.2 section 18f's "someone sent a link". -->
+<html>
+<head><title>Winter Jam | Example Skatepark</title></head>
+<body>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "Winter Jam",
+  "description": "An end-of-year jam for all wheels, open to everyone.",
+  "startDate": "2026-12-05T18:00:00",
+  "endDate": "2026-12-05T21:00:00",
+  "location": {
+    "@type": "Place",
+    "name": "Example Skatepark",
+    "address": "12 Ramp Road, Someplace, AB1 2CD"
+  },
+  "offers": { "@type": "Offer", "price": "5", "priceCurrency": "GBP" }
+}
+</script>
+<h1>Winter Jam</h1>
+<p>An end-of-year jam for all wheels, open to everyone.</p>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ux_your_bag">Your bag</string>
+    <string name="ux_latest_clips">Your latest clips</string>
+    <string name="ux_signet_connected">My Signet · Connected</string>
+    <string name="ux_signet_contacts">Kin and Kith contacts</string>
+    <string name="ux_manage">Manage</string>
+    <string name="ux_game_actions">Game actions</string>
+    <string name="ux_game_turn_target">Your move: %1$s</string>
+    <string name="ux_game_matching_used">You\'ve used your matching clips in this game. Film another %1$s.</string>
+    <string name="ux_game_no_matching_clip">No matching %1$s clip in your bag yet. Film one live.</string>
+    <string name="ux_share_paper_counts">Printed %1$s · %2$s · %3$s</string>
+    <string name="ux_share_picture_counts">%1$s · %2$s</string>
+    <plurals name="ux_tricks_in_the_bag">
+        <item quantity="one">%d trick in the bag</item>
+        <item quantity="other">%d tricks in the bag</item>
+    </plurals>
+    <plurals name="ux_tricks_landed">
+        <item quantity="one">%d trick landed</item>
+        <item quantity="other">%d tricks landed</item>
+    </plurals>
+    <plurals name="ux_variants_in_the_bag">
+        <item quantity="one">%d variant in the bag</item>
+        <item quantity="other">%d variants in the bag</item>
+    </plurals>
+    <plurals name="ux_variants_landed">
+        <item quantity="one">%d variant landed</item>
+        <item quantity="other">%d variants landed</item>
+    </plurals>
+</resources>

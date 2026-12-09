@@ -1,0 +1,7 @@
+{
+  "_comment": "decisions v0.2 §18b: a venue 'may ask for its listings to be withdrawn, which the tool honours by adding the venue to a denylist.json that survives reruns'. Anything named here is never published, and anything already published under it is withdrawn with a kind 5 on the next run. Match by spot id, by source id, or by venue name (compared case- and punctuation-insensitively). §18i adds 'events': one event's `d`, written by `publish.mjs --withdraw` when a venue pulls a single listing rather than all of them.",
+  "venues": [],
+  "spotIds": [],
+  "sourceIds": [],
+  "events": []
+}

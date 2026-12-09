@@ -1,0 +1,27 @@
+{
+  "_comment": "adapters/browser.test.mjs's fixture for rawEventsFromDayGroups — decisions v0.2 §18f. This is the real shape `dayGroupsFromPage` returned from https://www.floskatepark.com/book-online on 2026-09-08 (captured with Playwright's own accessibility inspector, not the page's raw HTML — the widget's markup is Wix's hashed theme classes and carries no fixture worth trimming), trimmed to three of the seven days a real week carries.",
+  "dayGroups": [
+    {
+      "label": "Tuesday the 8th",
+      "sessions": [
+        { "time": "12:00", "name": "Skateboard/ Quad/ Inline/ Scooters", "bookable": false }
+      ]
+    },
+    {
+      "label": "Wednesday the 9th",
+      "sessions": [
+        { "time": "12:00", "name": "Skateboard/ Quad/ Inline/ Scooters", "bookable": true },
+        { "time": "17:00", "name": "Women and Girls - Skateboard Only", "bookable": true }
+      ]
+    },
+    {
+      "label": "Saturday the 12th",
+      "sessions": [
+        { "time": "09:30", "name": "5 to 17 Skateboarding Only", "bookable": true },
+        { "time": "11:00", "name": "Skateboard/ Quad/ Inline/ Scooters", "bookable": true },
+        { "time": "11:00", "name": "Skateboarding Taster- All Ages 5 & Up", "bookable": true },
+        { "time": "13:00", "name": "All Ages Skateboard Only", "bookable": true }
+      ]
+    }
+  ]
+}

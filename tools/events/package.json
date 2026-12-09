@@ -1,0 +1,19 @@
+{
+  "name": "skative-events",
+  "private": true,
+  "type": "module",
+  "description": "Crawl UK skate, scooter and BMX events from venues' own public pages and publish them as NIP-52 calendar events (decisions v0.2 §18).",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "crawl": "node crawl.mjs",
+    "normalise": "node normalise.mjs",
+    "publish": "node publish.mjs"
+  },
+  "dependencies": {
+    "nostr-tools": "^2.25.0",
+    "playwright": "^1.63.0"
+  }
+}

@@ -1,0 +1,111 @@
+{
+ "osm:node:8780964334": [
+  "builder:maverick-skateparks"
+ ],
+ "osm:way:1131704515": [
+  "builder:bendcrete-skateparks"
+ ],
+ "osm:way:1150988850": [
+  "builder:maverick-skateparks"
+ ],
+ "osm:way:128613658": [
+  "builder:bendcrete-skateparks",
+  "builder:canvas-spaces"
+ ],
+ "osm:way:1354164935": [
+  "builder:clark-and-kent-contractors"
+ ],
+ "osm:way:1422538891": [
+  "builder:bendcrete-skateparks"
+ ],
+ "osm:way:1458344804": [
+  "builder:wheelscape"
+ ],
+ "osm:way:1467646653": [
+  "builder:maverick-skateparks"
+ ],
+ "osm:way:1549570378": [
+  "builder:wheelscape"
+ ],
+ "osm:way:187943809": [
+  "builder:fearless-ramps"
+ ],
+ "osm:way:204394068": [
+  "builder:gravity-skateparks"
+ ],
+ "osm:way:223418504": [
+  "builder:bendcrete-skateparks"
+ ],
+ "osm:way:226270624": [
+  "builder:gravity-skateparks"
+ ],
+ "osm:way:231656486": [
+  "builder:gravity-skateparks"
+ ],
+ "osm:way:239443472": [
+  "builder:maverick-skateparks"
+ ],
+ "osm:way:283152190": [
+  "builder:gravity-skateparks"
+ ],
+ "osm:way:288224019": [
+  "builder:betongpark"
+ ],
+ "osm:way:34231461": [
+  "builder:wheelscape"
+ ],
+ "osm:way:379180623": [
+  "builder:gravity-skateparks"
+ ],
+ "osm:way:408404132": [
+  "builder:gravity-skateparks"
+ ],
+ "osm:way:411939060": [
+  "builder:gravity-skateparks"
+ ],
+ "osm:way:45010463": [
+  "builder:betongpark"
+ ],
+ "osm:way:45875377": [
+  "builder:gravity-skateparks"
+ ],
+ "osm:way:48616354": [
+  "builder:bendcrete-skateparks"
+ ],
+ "osm:way:588995093": [
+  "builder:gravity-skateparks"
+ ],
+ "osm:way:618629016": [
+  "builder:canvas-spaces"
+ ],
+ "osm:way:630374556": [
+  "builder:wheelscape"
+ ],
+ "osm:way:651831170": [
+  "builder:bendcrete-skateparks"
+ ],
+ "osm:way:694509151": [
+  "builder:bendcrete-skateparks"
+ ],
+ "osm:way:766793056": [
+  "builder:bendcrete-skateparks"
+ ],
+ "osm:way:821625235": [
+  "builder:clark-and-kent-contractors"
+ ],
+ "osm:way:840561774": [
+  "builder:gravity-skateparks"
+ ],
+ "osm:way:85873890": [
+  "builder:bendcrete-skateparks"
+ ],
+ "osm:way:90311539": [
+  "builder:gravity-skateparks"
+ ],
+ "osm:way:909917344": [
+  "builder:bendcrete-skateparks"
+ ],
+ "osm:way:995895848": [
+  "builder:canvas-spaces"
+ ]
+}

@@ -1,0 +1,532 @@
+{
+ "schemaVersion": 1,
+ "generatedAt": "2026-09-07T11:52:27Z",
+ "source": "Skative brands directory (hand-curated)",
+ "spots": [
+  {
+   "id": "brand:death-skateboards",
+   "name": "Death Skateboards",
+   "kind": "brand",
+   "sports": [
+    "skate"
+   ],
+   "features": [],
+   "onlineOnly": true,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://deathskateboards.com",
+   "description": "A long-running skateboard company based around Kingston in Greater London, making decks, trucks, wheels and apparel and releasing its own team video parts.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T11:52:27Z"
+  },
+  {
+   "id": "brand:lovenskate",
+   "name": "Lovenskate",
+   "kind": "brand",
+   "sports": [
+    "skate"
+   ],
+   "features": [],
+   "onlineOnly": true,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://lovenskate.com",
+   "description": "A UK skateboard brand trading since 2001, growing from a photocopied fanzine into a maker of skateboards, apparel and headwear.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T11:52:27Z"
+  },
+  {
+   "id": "brand:skateboard-cafe",
+   "name": "Skateboard Café",
+   "kind": "brand",
+   "sports": [
+    "skate"
+   ],
+   "features": [],
+   "onlineOnly": true,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://skateboardcafe.com",
+   "description": "A UK skateboard brand selling decks and apparel, shipping internationally from its home market in Britain.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T11:52:27Z"
+  },
+  {
+   "id": "brand:palace-skateboards",
+   "name": "Palace Skateboards",
+   "kind": "brand",
+   "sports": [
+    "skate"
+   ],
+   "features": [],
+   "onlineOnly": true,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://palaceskateboards.com",
+   "description": "A London skateboard company, trading as Palace Skateboards Limited, producing decks and its widely recognised streetwear range.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T11:52:27Z"
+  },
+  {
+   "id": "brand:drawing-boards",
+   "name": "Drawing Boards",
+   "kind": "brand",
+   "sports": [
+    "skate"
+   ],
+   "features": [],
+   "onlineOnly": true,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://thedrawingboards.com",
+   "description": "A Brighton skateboard brand built around hand-drawn, artist-led deck graphics and collaborative art pieces.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T11:52:27Z"
+  },
+  {
+   "id": "brand:blast-skates",
+   "name": "Blast Skates",
+   "kind": "brand",
+   "sports": [
+    "skate"
+   ],
+   "features": [],
+   "onlineOnly": true,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://blast-skates.co.uk",
+   "description": "A Brixton, South London skateboard brand founded in 2012, selling decks, apparel and beginner packages with a playful house mascot.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T11:52:27Z"
+  },
+  {
+   "id": "brand:fracture-skateboards",
+   "name": "Fracture Skateboards",
+   "kind": "brand",
+   "sports": [
+    "skate"
+   ],
+   "features": [],
+   "onlineOnly": true,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://www.fractureskateboards.com",
+   "description": "A UK skateboard brand founded in 2002 making decks, trucks, wheels, bearings and hardware for riders of all abilities, with a UK artist deck series.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T11:52:27Z"
+  },
+  {
+   "id": "brand:enuff-skateboards",
+   "name": "Enuff Skateboards",
+   "kind": "brand",
+   "sports": [
+    "skate"
+   ],
+   "features": [],
+   "onlineOnly": true,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://enuffskateboards.com",
+   "description": "An Amersham-based skateboard brand founded in 2006 making affordable complete skateboards, trucks and wheels, and running its own grassroots skate academy.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T11:52:27Z"
+  },
+  {
+   "id": "brand:forty-skateboard-co",
+   "name": "Forty Skateboard Co.",
+   "kind": "brand",
+   "sports": [
+    "skate"
+   ],
+   "features": [],
+   "onlineOnly": true,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://fortyskateboards.com",
+   "description": "A Southampton skateboard company producing decks and apparel, including artist collaboration decks and seasonal collections.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T11:52:27Z"
+  },
+  {
+   "id": "brand:garden-skateboards",
+   "name": "Garden Skateboards",
+   "kind": "brand",
+   "sports": [
+    "skate"
+   ],
+   "features": [],
+   "onlineOnly": true,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://gardenskateboards.com",
+   "description": "A UK skateboard brand distributing decks and apparel through stockists across Britain and Europe.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T11:52:27Z"
+  },
+  {
+   "id": "brand:insane-emporium",
+   "name": "Insane Emporium",
+   "kind": "brand",
+   "sports": [
+    "skate"
+   ],
+   "features": [],
+   "onlineOnly": true,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://www.insaneemporium.com",
+   "description": "A London skateboard and apparel brand founded in 1984 by artist and skateboarder Ged Wells, known for its recurring hand-drawn characters across decks, clothing and prints.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T11:52:27Z"
+  },
+  {
+   "id": "brand:heathen-skateboards",
+   "name": "Heathen Skateboards",
+   "kind": "brand",
+   "sports": [
+    "skate"
+   ],
+   "features": [],
+   "onlineOnly": true,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://heathenskateboards.uk",
+   "description": "A UK skateboard brand selling decks, outerwear and accessories built around recurring folklore-inspired graphic themes, sold through Rollersnakes.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T11:52:27Z"
+  },
+  {
+   "id": "brand:sex-skateboards",
+   "name": "Sex Skateboards",
+   "kind": "brand",
+   "sports": [
+    "skate"
+   ],
+   "features": [],
+   "onlineOnly": true,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://sexskateboards.com",
+   "description": "A UK skateboard brand selling decks, hardware and streetwear-influenced apparel, including collaborations with UK musicians and artists.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T11:52:27Z"
+  },
+  {
+   "id": "brand:carve-wicked",
+   "name": "Carve Wicked",
+   "kind": "brand",
+   "sports": [
+    "skate"
+   ],
+   "features": [],
+   "onlineOnly": true,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://carvewicked.com",
+   "description": "A UK skateboard brand (CRV WKD) focused on carve-style skateboards and themed apparel for cruising rather than street or park skating.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T11:52:27Z"
+  },
+  {
+   "id": "brand:yardsale",
+   "name": "Yardsale",
+   "kind": "brand",
+   "sports": [
+    "skate"
+   ],
+   "features": [],
+   "onlineOnly": true,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://yardsale-xxx.com",
+   "description": "A South-East London skateboard brand founded in 2012, making decks and a wide clothing range with strong ties to the local skate scene.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T11:52:27Z"
+  },
+  {
+   "id": "brand:palm-skateboarding",
+   "name": "Palm Skateboarding",
+   "kind": "brand",
+   "sports": [
+    "skate"
+   ],
+   "features": [],
+   "onlineOnly": true,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://www.palmskateboarding.com",
+   "description": "A small UK skateboarding apparel brand selling t-shirts, sweatshirts and hardware under the tagline \"skateboarding apparel and hardware for the crazy\".",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T11:52:27Z"
+  },
+  {
+   "id": "brand:slamm-scooters",
+   "name": "Slamm Scooters",
+   "kind": "brand",
+   "sports": [
+    "scooter"
+   ],
+   "features": [],
+   "onlineOnly": true,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://www.slammscooters.com",
+   "description": "A London-registered stunt scooter brand, distributed by Amersham-based Stateside Skates Ltd, designing complete scooters, wheels and protective gear in-house.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T11:52:27Z"
+  },
+  {
+   "id": "brand:blazer-pro-scooters",
+   "name": "Blazer Pro Scooters",
+   "kind": "brand",
+   "sports": [
+    "scooter"
+   ],
+   "features": [],
+   "onlineOnly": true,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://blazerproscooters.com",
+   "description": "A British stunt scooter brand developed from 2010, selling complete scooters and parts aimed at affordable, durable freestyle riding.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T11:52:27Z"
+  },
+  {
+   "id": "brand:frenzy-scooters",
+   "name": "Frenzy Scooters",
+   "kind": "brand",
+   "sports": [
+    "scooter"
+   ],
+   "features": [],
+   "onlineOnly": true,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://www.frenzyscooters.com",
+   "description": "A British recreational and commuter scooter brand from the makers of Slamm Scooters, offering folding scooters across a wide range of wheel sizes.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T11:52:27Z"
+  },
+  {
+   "id": "brand:core-action-sports",
+   "name": "CORE Action Sports",
+   "kind": "brand",
+   "sports": [
+    "scooter",
+    "skate",
+    "bmx"
+   ],
+   "features": [],
+   "onlineOnly": true,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://ridecore.pro",
+   "description": "A Liverpool action sports brand making stunt scooters, BMX bikes, skateboards and protective gear including helmets and pads.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T11:52:27Z"
+  },
+  {
+   "id": "brand:osprey-scooters",
+   "name": "Osprey Scooters",
+   "kind": "brand",
+   "sports": [
+    "scooter"
+   ],
+   "features": [],
+   "onlineOnly": true,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://ospreyscooters.com",
+   "description": "A Devon-based action sports brand trading since 1994, designing stunt, dirt and BMX-style scooters for skate parks and off-road riding.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T11:52:27Z"
+  },
+  {
+   "id": "brand:xootz",
+   "name": "Xootz",
+   "kind": "brand",
+   "sports": [
+    "scooter",
+    "skate"
+   ],
+   "features": [],
+   "onlineOnly": true,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://www.xootz.co.uk",
+   "description": "A UK brand of children's outdoor ride-on toys, including stunt and kick scooters and complete skateboards, distributed by Wilton Bradley.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T11:52:27Z"
+  },
+  {
+   "id": "brand:drone-scooters",
+   "name": "Drone Scooters",
+   "kind": "brand",
+   "sports": [
+    "scooter"
+   ],
+   "features": [],
+   "onlineOnly": true,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://www.dronescooters.com",
+   "description": "A UK stunt scooter brand engineered in Britain, selling complete scooters, decks, bars, forks and clamps alongside signature pro-rider products.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T11:52:27Z"
+  },
+  {
+   "id": "brand:federal-bikes",
+   "name": "Federal Bikes",
+   "kind": "brand",
+   "sports": [
+    "bmx"
+   ],
+   "features": [],
+   "onlineOnly": true,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://federalbikes.com",
+   "description": "A Hastings BMX company founded in 2000 by Steve Hamilton and Ian Morris, making BMX frames, forks, parts and clothing sold worldwide.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T11:52:27Z"
+  },
+  {
+   "id": "brand:bsd-bmx",
+   "name": "BSD BMX",
+   "kind": "brand",
+   "sports": [
+    "bmx"
+   ],
+   "features": [],
+   "onlineOnly": true,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://bsdforever.com",
+   "description": "A Glasgow-based, rider-owned BMX brand making precision-engineered frames, parts and apparel distributed to riders across the UK, EU and beyond.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T11:52:27Z"
+  },
+  {
+   "id": "brand:tall-order-bmx",
+   "name": "Tall Order BMX",
+   "kind": "brand",
+   "sports": [
+    "bmx"
+   ],
+   "features": [],
+   "onlineOnly": true,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://tallorderbmx.com",
+   "description": "A UK BMX brand producing complete bikes, frames and parts engineered specifically for transition and park riding, alongside its own clothing range.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T11:52:27Z"
+  },
+  {
+   "id": "brand:united-bike-co",
+   "name": "United Bike Co.",
+   "kind": "brand",
+   "sports": [
+    "bmx"
+   ],
+   "features": [],
+   "onlineOnly": true,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://unitedbikeco.com",
+   "description": "A Hastings BMX brand, trading since 2006 through 4Down Distribution Ltd, making complete bikes, frames, forks and parts.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T11:52:27Z"
+  },
+  {
+   "id": "brand:total-bmx",
+   "name": "Total BMX",
+   "kind": "brand",
+   "sports": [
+    "bmx"
+   ],
+   "features": [],
+   "onlineOnly": true,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://totalbmx.com",
+   "description": "A UK rider-owned-and-run BMX company founded in 2010 by former pro riders Ronnie Johnson and Mark Webb, making frames, parts and protective gear.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T11:52:27Z"
+  },
+  {
+   "id": "brand:vocal-bmx",
+   "name": "Vocal BMX",
+   "kind": "brand",
+   "sports": [
+    "bmx"
+   ],
+   "features": [],
+   "onlineOnly": true,
+   "indoor": true,
+   "lit": false,
+   "access": "free",
+   "website": "https://vocalbmx.com",
+   "description": "A Hertfordshire BMX brand making hard goods such as pegs, sprockets, seatposts and gyro cable systems, alongside a small apparel range.",
+   "status": "open",
+   "source": "curated",
+   "updatedAt": "2026-09-07T11:52:27Z"
+  }
+ ]
+}

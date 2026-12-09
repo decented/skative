@@ -1,0 +1,32 @@
+build/
+.gradle/
+local.properties
+*.keystore
+*.jks
+keystore.properties
+.idea/
+*.iml
+.kotlin/
+.cxx/
+captures/
+.gradle-native-tmp/
+
+# Claude Code session state and agent worktrees.
+.claude/
+.playwright-mcp/
+
+# Internal planning, status, research and screenshots live in the private
+# decented/skative-internal repository; these paths are local symlinks into
+# its checkout at ../skative-internal and are never committed here.
+/GOAL.md
+/skative_product_spec_v0.1.md
+/docs/STATUS.md
+/docs/brand-identity.md
+/docs/contacts-dogfood.md
+/docs/decisions-v0.2.md
+/docs/marketing-v0.1.md
+/docs/marketing-v0.2.md
+/docs/plans
+/docs/research
+/docs/reviews
+/docs/screenshots

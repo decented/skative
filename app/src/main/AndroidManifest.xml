@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!--
+      Lets Skative tell the rider an update has landed (update/UpdateLandedNotifier.kt)
+      instead of leaving them to guess when the ~20 s replace is done. On API 33+ this
+      is a runtime permission, asked for when the rider taps Install; below that it is
+      granted at install time like the others here.
+    -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Scanning a friend's QR in person is the only way friends are added (decisions-v0.2 §5). -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!--
+      The roll recorder's sound (decisions-v0.2 §16). Optional: a rider who
+      says no still gets a roll, it is just a silent one.
+    -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!--
+      Keep & roll on's buzz (decisions-v0.2 §38a): the phone is often on the
+      floor or with the filmer, so a take landing has to be felt, not seen.
+      A normal permission, granted at install.
+    -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!--
+      Coarse only, asked for only when the rider taps "Use my location" on the
+      Spots screen, and used only to sort the list. No coordinate from it is
+      ever stored or published (decisions-v0.2 §12).
+    -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+    <!--
+      "Open My Signet" pins the pairing link to the My Signet app. Without this
+      the package-visibility filter on API 30+ hides it and the button finds
+      nothing.
+    -->
+    <queries>
+        <package android:name="app.mysignet" />
+    </queries>
+
+    <!--
+      allowBackup is off (decisions-v0.2 §7). The scrapbook's backup story is
+      the zip the rider writes themselves, which they choose the destination
+      for and which only carries the secret key if they tick the box. Auto
+      Backup is the opposite of that: it copies getExternalFilesDir — where
+      every clip, sticker and thumbnail lives (media/MediaStorage.kt) —
+      to Google Drive and across a device-to-device transfer, without asking,
+      including clips the rider marked Private. The rules files below stay,
+      and name the same exclusions, so the intent survives anyone turning
+      this back on.
+    -->
+    <application
+        android:name=".SkativeApplication"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.Skative"
+        android:supportsRtl="true">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.Skative"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!--
+              A signer hands out its connection as a link (NIP-46). Taking it
+              here means a rider who taps `bunker://…` in their signer app
+              lands on the Identity screen with the URI already in the paste
+              field, instead of being told no app can open it. It is only
+              ever *filled in*, never connected: a link from outside must not
+              be able to re-point this phone's signer on its own.
+              singleTop above, so a link arriving while Skative is open comes
+              through onNewIntent rather than stacking a second copy.
+            -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="bunker" />
+                <data android:scheme="nostrconnect" />
+            </intent-filter>
+        </activity>
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!--
+          The install session's answer, which arrives after Skative has closed
+          itself and often after its process is gone (see the class's kdoc).
+          Declared here because Android will start a process for a manifest
+          receiver and will not for a registered one; not exported because the
+          only thing that ever sends to it is our own PendingIntent.
+        -->
+        <receiver
+            android:name=".update.UpdateInstallResultReceiver"
+            android:exported="false" />
+
+        <!--
+          The other half of the install's answer: heard only when the
+          PackageInstaller session's own success broadcast reached no
+          process, because the one that started the install is the one the
+          replacement just killed. MY_PACKAGE_REPLACED is delivered only to
+          the app's own manifest receivers, so this needs no export either.
+        -->
+        <receiver
+            android:name=".update.UpdateLandedReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+    </application>
+
+</manifest>

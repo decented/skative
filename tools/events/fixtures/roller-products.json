@@ -1,0 +1,30 @@
+{
+  "_comment": "adapters/browser.test.mjs's fixture for the §18g rework of rollerSessions. `f51Day` is what rollerDayProductsFromPage read off https://ecom.roller.app/f51/mainsitev1/en/products (today, 2026-09-09) — every card under every category heading, trimmed to one representative per category; `f51SessionDetail`/`f51LessonDetail` are what rollerProductDetailFromPage read off two of those cards' own product pages (a general-entry session with three real bookable times, a lesson with one); `graystoneEventsDay` is Graystone's own \"EVENTS\" heading the same day, still carrying the three real events fixtures/roller-events.json (the pre-rework fixture) was built from, plus its own \"OPEN SESSION\" heading's general-entry products, real names Graystone's default excludeProducts override reasoning in sources/index.mjs was checked against.",
+  "f51Day": [
+    { "category": "Skate Park", "name": "2 Hour Session", "description": "2 hour mixed access to F51's skatepark floors, whether you skateboard, scooter, BMX, quad or inline - everyone is welcome to this session.", "soldOut": false },
+    { "category": "Skate Park", "name": "Weekday: Day Pass", "description": "Access to all three skate park floors from 2pm-9pm on the selected day", "soldOut": false },
+    { "category": "Lessons", "name": "Intro To Skateboarding – Ages 12-17", "description": "New to skateboarding and looking to learn how to skate and improve your ability? These sessions will cover the basics to get you rolling!", "soldOut": false },
+    { "category": "Lessons", "name": "1:1 Lesson", "description": "Book a 1:1 lesson with one of our instructors. All your hire equipment is included with your booking.", "soldOut": true },
+    { "category": "Memberships", "name": "Park Drop In Membership", "description": "Unlock unlimited access to F51 Skatepark with our monthly membership. Enjoy full access to all park & exclusive perks!", "soldOut": false },
+    { "category": "Gift Vouchers", "name": "F51 Gift Voucher Online", "description": "Want to give someone the gift of skateboarding, BMXing, scootering or climb? Check out our gift card options.", "soldOut": false },
+    { "category": "Birthday Parties", "name": "Kids Birthday Party Weekdays", "description": "Celebrate your birthday with a skate party package at F51!...", "soldOut": false }
+  ],
+  "f51SessionDetail": {
+    "title": "2 Hour Session",
+    "description": "2 hour mixed access to F51's skatepark floors, whether you skateboard, scooter, BMX, quad or inline - everyone is welcome to this session.",
+    "times": ["14:00", "16:00", "18:00"]
+  },
+  "f51LessonDetail": {
+    "title": "Intro To Skateboarding – Ages 12-17",
+    "description": "New to skateboarding and looking to learn how to skate and improve your ability? These sessions will cover the basics to get you rolling!",
+    "times": ["17:00"]
+  },
+  "graystoneEventsDay": [
+    { "category": "EVENTS", "name": "SKATE NIGHT!", "description": "Access to all areas & Playground is reserved for skateboarders ONLY.\n\nEvery Thursday 7-10pm", "soldOut": false },
+    { "category": "EVENTS", "name": "GRAYSTONE CLASH 2026 | Scooter Comp", "description": "GRAYSTONE CLASH 🛴\n\nSaturday 12th September 2026 | 2pm to 9pm", "soldOut": false },
+    { "category": "EVENTS", "name": "🍂 GIRLS NIGHT 2nd SEPTEMBER: NEW SEASON, NEW GOALS 🍂🛹", "description": "", "soldOut": false },
+    { "category": "OPEN SESSION", "name": "2 HR OPEN SESSION", "description": "", "soldOut": false },
+    { "category": "OPEN SESSION", "name": "4 HR OPEN SESSION", "description": "", "soldOut": false },
+    { "category": "OPEN SESSION", "name": "6 HR OPEN SESSION", "description": "", "soldOut": false }
+  ]
+}

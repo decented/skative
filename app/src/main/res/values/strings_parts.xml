@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Saved parts: the list, one part's screen, and the share dialog. -->
+    <string name="part_saved_list_title">Your parts · %1$s</string>
+    <string name="part_saved_make">Make a part</string>
+    <string name="part_saved_list_empty">Save a part in the editor. It stays private until you choose to share it.</string>
+    <string name="part_saved_default_title">Part</string>
+    <string name="part_saved_loading">Loading part…</string>
+    <string name="part_saved_not_here">This part is not saved for this identity.</string>
+    <string name="part_saved_video_missing">The saved video is missing. Restore it from your backup.</string>
+    <string name="part_saved_duration_tier">%1$s · %2$s</string>
+    <string name="part_saved_tier_private">Private</string>
+    <string name="part_saved_tier_friends">Friends</string>
+    <string name="part_saved_tier_public">Public</string>
+    <string name="part_saved_shared">Shared. Anyone who saved a copy keeps it.</string>
+    <string name="part_saved_withdrawing">Withdrawing previous share…</string>
+    <string name="part_saved_sharing">Sharing part…</string>
+    <string name="part_saved_retry">Retry</string>
+    <string name="part_saved_send_failed">Couldn\'t send. Check your connection and try again.</string>
+    <string name="part_saved_change_failed">This part could not be changed.</string>
+    <string name="part_saved_who">Who can watch this?</string>
+    <string name="part_saved_export">Export to another app</string>
+    <string name="part_saved_export_failed">No app could open this saved video.</string>
+    <string name="part_saved_delete">Delete part</string>
+    <string name="part_saved_delete_title">Delete this part?</string>
+    <string name="part_saved_delete_body">The saved video and poster are removed from this phone. Your source clips stay. Shared copies are withdrawn when the job syncs; anyone who already saved a copy keeps it.</string>
+    <string name="part_saved_delete_confirm">Delete</string>
+    <string name="part_saved_chapters">Tricks in this part</string>
+    <string name="part_saved_chapter">%1$s · %2$s</string>
+    <string name="part_saved_chapter_linked">%1$s · %2$s · clip and vouches</string>
+    <string name="part_saved_clip_missing">The original clip is not available on this phone.</string>
+
+    <string name="part_share_title">Who can watch this part?</string>
+    <string name="part_share_private_hint">Kept on this phone. Earlier shares will be withdrawn.</string>
+    <string name="part_share_friends_hint">Goes to your Kin in My Signet. The video and poster are encrypted first.</string>
+    <string name="part_share_public_hint">Anyone on Nostr can watch the finished video. Copies cannot be recalled later.</string>
+    <string name="part_share_public_off">Public is off for this identity until My Signet allows it.</string>
+    <string name="part_share_links">Original clips keep their audiences. Links and vouches appear only for clips already shared with this audience.</string>
+    <string name="part_share_music">Only share a track you have permission to use. Copyrighted music may be removed by the host or reported.</string>
+    <string name="part_share_u18">Not for under-18s</string>
+    <string name="part_share_u18_locked">A clip in this part is marked not for under-18s, so this part is too.</string>
+    <string name="part_share_confirm_public">Make public</string>
+    <string name="part_share_confirm_private">Keep private</string>
+    <string name="part_share_confirm_friends">Share with Friends</string>
+</resources>

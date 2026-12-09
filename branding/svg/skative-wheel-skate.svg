@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <title>Skateboard wheel</title>
+  <!-- Original Skative artwork; matches the Android drawable. -->
+  <path d="M 2,24 a 22,22 0 1,0 44,0 a 22,22 0 1,0 -44,0 Z M 16,24 a 8,8 0 1,0 16,0 a 8,8 0 1,0 -16,0 Z" fill="currentColor" fill-rule="evenodd"/>
+  <path d="M 17.8,24 a 6.2,6.2 0 1,0 12.4,0 a 6.2,6.2 0 1,0 -12.4,0 Z M 21.4,24 a 2.6,2.6 0 1,0 5.2,0 a 2.6,2.6 0 1,0 -5.2,0 Z" fill="currentColor" fill-rule="evenodd"/>
+</svg>

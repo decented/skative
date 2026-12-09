@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  API 31+ backup/transfer rules.
+
+  Dead while android:allowBackup is "false" in the manifest (decisions-v0.2
+  §7 makes the rider's own zip the backup story), and kept anyway: these two
+  files are where the rule lives that nothing here may be uploaded, so that
+  turning backup back on does not silently start uploading it.
+
+  The identity vault (identity/KeyVault.kt) wraps the local secret key under an
+  AndroidKeyStore key that is generated per-install and never leaves the
+  device's secure hardware: it cannot be exported, and it does not survive a
+  cloud restore or a device-to-device transfer onto different hardware. If the
+  wrapped blob in "skative_identity" came along without the key that opens it,
+  the restored install would find a secret it can never unwrap: exactly the
+  "unopenable blob" IdentityStore.LocalKeyState.Unavailable exists to survive,
+  but on a *first* launch there would be no working identity at all until the
+  rider noticed and cleared it.
+
+  The Room database is excluded alongside it because its rows (friends,
+  vouches, publications) are keyed to that identity; carrying them into an
+  install with no matching key, or a different key, produces a scrapbook that
+  claims a history the new identity did not sign.
+
+  The `external` domain is the scrapbook itself: media/MediaStorage.kt keeps
+  every clip, sticker and thumbnail under getExternalFilesDir, and a clip the
+  rider marked Private (§4) means private — not "private, and also in Google
+  Drive". Export/restore (data/export/) is the explicit, chosen way to carry
+  media between installs.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="skative_identity.xml" />
+        <exclude domain="sharedpref" path="skative_login.xml" />
+        <!-- Every rider's skative-<pubkey>.db and the older shared skative.db. -->
+        <exclude domain="database" path="." />
+        <!-- Every rider's preferences and private media (riders/<pubkey>/...). -->
+        <exclude domain="file" path="." />
+        <exclude domain="external" path="." />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="skative_identity.xml" />
+        <exclude domain="sharedpref" path="skative_login.xml" />
+        <!-- Every rider's skative-<pubkey>.db and the older shared skative.db. -->
+        <exclude domain="database" path="." />
+        <!-- Every rider's preferences and private media (riders/<pubkey>/...). -->
+        <exclude domain="file" path="." />
+        <exclude domain="external" path="." />
+    </device-transfer>
+</data-extraction-rules>

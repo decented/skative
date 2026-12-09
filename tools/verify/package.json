@@ -1,0 +1,15 @@
+{
+  "name": "skative-verify",
+  "private": true,
+  "type": "module",
+  "description": "Issue Skative verifier attestations (kind 31000 NIP-VA): the owner-verification fallback, coach qualifications and DBS checks (decisions v0.2 §12, §21d, §21e).",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "nostr-tools": "^2.25.0"
+  }
+}
