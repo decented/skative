@@ -16,3 +16,4 @@ website: https://skative.com
 tags: [skateboarding, bmx, scooter, video, nostr]
 
 icon: ./branding/png/skative-app-icon-512.png
+metadata_sources: [github]

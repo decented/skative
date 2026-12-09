@@ -215,6 +215,15 @@ Needs [`zsp`](https://github.com/zapstore/zsp) and two environment variables:
   reads listings and files from these, and zsp also copies uploads to every
   server in the 10063 list.
 
+**Known issues (as of 2026-12-09):**
+- zsp up to v2.2.0 sends NIP-46 `get_public_key` with `"params": null`, which
+  Heartwood (firmware beta.50) drops without replying, so zsp times out.
+  Until either side is fixed, use a zsp built with `[]string{}` in place of
+  `nil` at `internal/nostr/signer.go:246` (installed locally as
+  `~/.local/bin/zsp-patched`).
+- The ownership proof (NIP-C1) published with 0.5.3 expires on 2028-12-08.
+  Renew it before then by running the `zsp` wizard again with the keystore.
+
 Then, from the repository root, after the release build (§3) and the
 signature check (§4):
 
