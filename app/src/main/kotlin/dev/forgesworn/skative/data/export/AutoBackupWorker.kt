@@ -38,8 +38,8 @@ class AutoBackupWorker(
         val folderUri = prefs.folderUri.first()?.let { runCatching { Uri.parse(it) }.getOrNull() }
             ?: return Result.success()
 
-        // Whose scrapbook this is, as a pubkey; never a key (§45).
-        val identity = container.signers.activePubkey.value?.let { BackupIdentity(it) }
+        // The database belongs to this worker's rider even if the active signer changes mid-run.
+        val identity = BackupIdentity(owner)
         val enabledSports = container.onboardingPreferences.enabledSports.first().map { it.id }.toSet()
 
         val runner = AutoBackupRunner(container.database, container.mediaStorage, owner)

@@ -129,8 +129,15 @@ class ScrapbookExporter(
         identity: BackupIdentity? = null,
         now: Long = System.currentTimeMillis(),
         includeArchivedTakes: Boolean = false,
+    ): ExportSummary = exportSnapshot(outputStream, buildManifest(enabledSports, now), identity, includeArchivedTakes)
+
+    /** Automatic backups must write the same manifest they fingerprinted, even during an edit. */
+    internal suspend fun exportSnapshot(
+        outputStream: OutputStream,
+        snapshot: ScrapbookManifest,
+        identity: BackupIdentity?,
+        includeArchivedTakes: Boolean = false,
     ): ExportSummary = withContext(Dispatchers.IO) {
-        val snapshot = buildManifest(enabledSports, now)
         val takes = if (includeArchivedTakes) db.sourceVideoDao().all().mapNotNull { source ->
             if (ScrapbookZip.mediaEntry("takes/${source.id}.mp4") == null) return@mapNotNull null
             val file = mediaStorage.takeFile(source.id)

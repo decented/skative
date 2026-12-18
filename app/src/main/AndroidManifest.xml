@@ -24,9 +24,9 @@
     -->
     <uses-permission android:name="android.permission.VIBRATE" />
     <!--
-      Coarse only, asked for only when the rider taps "Use my location" on the
-      Spots screen, and used only to sort the list. No coordinate from it is
-      ever stored or published (decisions-v0.2 §12).
+      Approximate location is optional. Spots and Events can ask once on
+      first open when no area is known. The directory keeps a truncated
+      geohash for regional lookups. Riders can choose a town instead.
     -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-feature android:name="android.hardware.location" android:required="false" />
@@ -44,7 +44,7 @@
     <!--
       allowBackup is off (decisions-v0.2 §7). The scrapbook's backup story is
       the zip the rider writes themselves, which they choose the destination
-      for and which only carries the secret key if they tick the box. Auto
+      for and which identifies the rider by public key only. Auto
       Backup is the opposite of that: it copies getExternalFilesDir — where
       every clip, sticker and thumbnail lives (media/MediaStorage.kt) —
       to Google Drive and across a device-to-device transfer, without asking,

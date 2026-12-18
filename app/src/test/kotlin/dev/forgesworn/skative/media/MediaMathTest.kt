@@ -30,6 +30,14 @@ class MediaMathTest {
     }
 
     @Test
+    fun `impossible camera timestamps defer to the next source without changing the day`() {
+        assertNull(CaptureDateParser.parse("20260229T143000Z"))
+        assertNull(CaptureDateParser.parse("20260431T143000Z"))
+        assertNull(CaptureDateParser.parse("20260906T240000Z"))
+        assertEquals(1_709_164_800_000L, CaptureDateParser.parse("20240229T000000Z"))
+    }
+
+    @Test
     fun `returns null for nothing usable`() {
         assertNull(CaptureDateParser.parse(null))
         assertNull(CaptureDateParser.parse(""))

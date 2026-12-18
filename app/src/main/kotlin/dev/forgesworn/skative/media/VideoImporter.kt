@@ -71,7 +71,7 @@ class VideoImporter(private val context: Context) {
     private fun takePersistablePermission(uri: Uri) {
         runCatching {
             context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        }.onFailure { Log.d(TAG, "no persistable permission for $uri: ${it.message}") }
+        }.onFailure { Log.d(TAG, "No persistable permission (${it.javaClass.simpleName})") }
     }
 
     private fun mediaStoreTime(uri: Uri, column: String, millis: Boolean): Long? = runCatching {

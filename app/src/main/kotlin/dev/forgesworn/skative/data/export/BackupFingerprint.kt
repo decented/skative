@@ -8,7 +8,7 @@ import java.security.MessageDigest
  * a sha256 of the serialized export manifest -- the actual database content
  * [ScrapbookExporter] writes -- plus everything else that changes what the
  * zip would contain without changing the manifest itself: which folder it is
- * going to, whether the identity is included, which sports are enabled, and
+ * going to, which public identity is included, which sports are enabled, and
  * the manifest's own schema version (review round 1, P1-1 and P1-2).
  *
  * A row count and a recency column (the original design) missed an *edit* to
@@ -23,22 +23,17 @@ object BackupFingerprint {
     /** The export timestamp is not a fact about the scrapbook, and must not move the hash. */
     private const val FIXED_EXPORTED_AT = 0L
 
-    suspend fun compute(
-        exporter: ScrapbookExporter,
-        enabledSports: Set<String>,
+    fun compute(
+        snapshot: ScrapbookManifest,
         folderId: String,
-        includeIdentity: Boolean,
+        identity: BackupIdentity?,
     ): String {
-        val manifest = exporter.buildManifest(enabledSports, exportedAt = FIXED_EXPORTED_AT)
+        val manifest = snapshot.copy(exportedAt = FIXED_EXPORTED_AT, enabledSports = snapshot.enabledSports.sorted())
         val manifestJson = ScrapbookZip.json.encodeToString(ScrapbookManifest.serializer(), manifest)
         val input = buildString {
-            append(MANIFEST_SCHEMA_VERSION)
-            append('|')
             append(folderId)
             append('|')
-            append(includeIdentity)
-            append('|')
-            append(enabledSports.sorted().joinToString(","))
+            append(identity?.encode().orEmpty())
             append('|')
             append(manifestJson)
         }

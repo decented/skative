@@ -8,8 +8,7 @@
   it says what must never leave the device if anybody ever turns backup on.
 -->
 <full-backup-content>
-    <exclude domain="sharedpref" path="skative_identity.xml" />
-    <exclude domain="sharedpref" path="skative_login.xml" />
+    <exclude domain="sharedpref" path="." />
     <!-- Every rider's skative-<pubkey>.db and the older shared skative.db. -->
     <exclude domain="database" path="." />
     <!-- Every rider's preferences and private media (riders/<pubkey>/...). -->

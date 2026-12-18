@@ -304,6 +304,44 @@ class AutoBackupRunnerTest : RoomTest() {
     }
 
     @Test
+    fun `a truncated zip directory fails verification and leaves the previous backup in place`() = runTest {
+        val target = FakeBackupTarget()
+        val first = runner.run(target, emptySet(), null, null) as AutoBackupRunner.Outcome.Success
+        // The entries and their CRCs are intact, but the end of central directory is gone.
+        target.keeps = { it.copyOf(it.size - 22) }
+        addOneClaim()
+
+        val result = runner.run(target, emptySet(), null, first.fingerprint, first.fileName)
+
+        assertTrue(result is AutoBackupRunner.Outcome.Failed)
+        assertEquals(setOf(first.fileName), target.files.keys)
+    }
+
+    @Test
+    fun `changing the rider named in identity json triggers a fresh export`() = runTest {
+        val target = FakeBackupTarget()
+        val first = runner.run(target, emptySet(), BackupIdentity("a".repeat(64)), null)
+            as AutoBackupRunner.Outcome.Success
+        val nextRider = BackupIdentity("b".repeat(64))
+        val result = runner.run(target, emptySet(), nextRider, first.fingerprint, first.fileName)
+
+        assertTrue(result is AutoBackupRunner.Outcome.Success)
+        assertEquals(nextRider, BackupIdentity.parse(identityEntry(target.files.getValue(result.fileName))))
+    }
+
+    @Test
+    fun `a legacy key flag forces replacement even if the fingerprint matches`() = runTest {
+        val target = FakeBackupTarget()
+        val identity = BackupIdentity("a".repeat(64))
+        val first = runner.run(target, emptySet(), identity, null) as AutoBackupRunner.Outcome.Success
+        val result = runner.run(target, emptySet(), identity, first.fingerprint, first.fileName, lastBackupIncludedIdentity = true)
+
+        assertTrue(result is AutoBackupRunner.Outcome.Success)
+        assertEquals(setOf(result.fileName), target.files.keys)
+        assertFalse(first.fileName in target.files)
+    }
+
+    @Test
     fun `a zip that lost a clip video on the way fails verification`() = runTest {
         db.sourceVideoDao().upsert(dev.forgesworn.skative.data.db.SourceVideoEntity("source-1", "a".repeat(64), 1, 3_000, 1080, 1920, null, null, null))
         db.clipDao().upsert(dev.forgesworn.skative.data.db.ClipEntity(

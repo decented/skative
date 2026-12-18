@@ -43,10 +43,10 @@ object CrashRecord {
         appendLine(time.toString())
         appendLine("Skative ${device.versionName} (${device.versionCode})")
         appendLine("${device.manufacturer} ${device.model}, Android ${device.androidRelease} (SDK ${device.sdkInt})")
-        appendLine("Thread: $threadName")
+        appendLine("Thread: " + threadName.replace('\n', ' ').replace('\r', ' '))
         appendLine()
         append(throwable.stackTraceToString())
-    }
+    }.let(LogScrub::scrub)
 
     /**
      * The timestamp from the header line and the first line of the trace

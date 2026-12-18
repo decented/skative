@@ -2,10 +2,15 @@ package dev.forgesworn.skative.data.export
 
 import dev.forgesworn.skative.data.db.SkativeDatabase
 import dev.forgesworn.skative.media.MediaStorage
+import java.security.DigestInputStream
+import java.security.DigestOutputStream
+import java.security.MessageDigest
 import java.util.zip.ZipInputStream
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 
 /**
  * The automatic backup's actual work (decisions-v0.2 §35 session 4): decide
@@ -68,12 +73,12 @@ class AutoBackupRunner(
     ): Outcome = mutex.withLock {
         try {
             val exporter = ScrapbookExporter(db, mediaStorage)
-            val includeIdentity = identity != null
-            val fingerprint = BackupFingerprint.compute(exporter, enabledSports, target.id, includeIdentity)
+            val snapshot = exporter.buildManifest(enabledSports, now)
+            val fingerprint = BackupFingerprint.compute(snapshot, target.id, identity)
 
-            val lastBackupStillThere = lastBackupFileName != null &&
+            if (!lastBackupIncludedIdentity && fingerprint == lastFingerprint && lastBackupFileName != null &&
                 target.list().any { it.name == lastBackupFileName }
-            if (fingerprint == lastFingerprint && lastBackupStillThere) {
+            ) {
                 // Still tidy up anything a crashed run left behind, even on a
                 // quiet day where nothing else changes.
                 cleanStaleParts(target, now)
@@ -82,14 +87,16 @@ class AutoBackupRunner(
 
             val wantedFinalName = AutoBackupRetention.fileNameFor(now, prefix)
             val wantedTempName = AutoBackupRetention.partNameFor(wantedFinalName)
+            val written = MessageDigest.getInstance("SHA-256")
             var summary: ScrapbookExporter.ExportSummary? = null
             // The target's write/rename return what it actually named the
             // file, which is not guaranteed to be what was asked for -- use
             // that from here on, never the name minted above.
             val tempName = target.write(wantedTempName) { stream ->
-                summary = exporter.export(stream, enabledSports, identity, now)
+                summary = exporter.exportSnapshot(DigestOutputStream(stream, written).buffered(), snapshot, identity)
             }
-            verify(target, tempName, summary?.missingClipIds.orEmpty().toSet())
+            val exported = checkNotNull(summary) { "The backup was not written" }
+            verify(target, tempName, exported.missingClipIds.toSet(), written.digest())
             val finalName = target.rename(tempName, wantedFinalName)
 
             // The last zip carried a secret key (0.3.x, with the identity
@@ -108,7 +115,7 @@ class AutoBackupRunner(
                 fileName = finalName,
                 targetLabel = target.label,
                 includedIdentity = false,
-                summary = summary ?: ScrapbookExporter.ExportSummary(0, 0),
+                summary = exported,
             )
         } catch (cancellation: CancellationException) {
             // Not a failure: the run was cancelled (the app was killed, the
@@ -132,10 +139,17 @@ class AutoBackupRunner(
      * reported failure, rather than renaming a file nothing could restore
      * from into the name a real backup uses.
      */
-    private suspend fun verify(target: BackupTarget, tempName: String, missingClipIds: Set<String>) {
+    private suspend fun verify(
+        target: BackupTarget,
+        tempName: String,
+        missingClipIds: Set<String>,
+        expectedDigest: ByteArray,
+    ) = withContext(Dispatchers.IO) {
         try {
             val stream = target.read(tempName) ?: error("Could not reopen $tempName to verify it")
-            ZipInputStream(stream).use { zip ->
+            val actual = MessageDigest.getInstance("SHA-256")
+            val input = DigestInputStream(stream, actual).buffered(64 * 1024)
+            ZipInputStream(input).use { zip ->
                 var manifest: ScrapbookManifest? = null
                 val clipVideos = mutableSetOf<String>()
                 val buffer = ByteArray(64 * 1024)
@@ -154,6 +168,10 @@ class AutoBackupRunner(
                 requireNotNull(manifest) { "$tempName has no manifest.json" }
                 val lost = manifest.clips.map { it.id }.filter { it !in clipVideos && it !in missingClipIds }
                 require(lost.isEmpty()) { "$tempName is missing ${lost.size} clip videos" }
+                // ZipInputStream stops at the central directory. Include the tail too, so a
+                // provider that lost only the end of the archive cannot pass verification.
+                while (input.read(buffer) >= 0) Unit
+                require(actual.digest().contentEquals(expectedDigest)) { "The saved backup differs from the original" }
             }
         } catch (t: Throwable) {
             // The folder does not hold a usable backup under this name;

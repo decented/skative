@@ -3,7 +3,9 @@ package dev.forgesworn.skative.diagnostics
 import java.time.Instant
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class CrashRecordTest {
 
@@ -15,6 +17,22 @@ class CrashRecordTest {
         androidRelease = "15",
         sdkInt = 35,
     )
+
+    @Test
+    fun `the saved trace scrubs the thread, nested causes and suppressed exceptions`() {
+        val cause = IllegalStateException("bunker://signer?secret=pairing-value")
+        val outer = RuntimeException("wss://user:password@relay.example/?token=private", cause)
+        outer.addSuppressed(IllegalArgumentException("content://media/private-clip"))
+        val text = CrashRecord.format(Instant.EPOCH, device, "connect 192.168.1.7\n\nworker", outer)
+
+        assertEquals("java.lang.RuntimeException: wss://relay.example/", CrashRecord.parse(text).firstLine)
+        assertTrue("Caused by: java.lang.IllegalStateException" in text)
+        assertTrue("Suppressed: java.lang.IllegalArgumentException" in text)
+        for (value in listOf("password", "private-clip", "token=private", "pairing-value", "192.168.1.7")) {
+            assertFalse(value in text)
+        }
+        assertEquals(text, LogScrub.scrub(text))
+    }
 
     @Test
     fun `round-trips the time and the first line of a plain exception`() {

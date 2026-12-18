@@ -84,6 +84,7 @@ import dev.forgesworn.skative.data.export.AutoBackupPreferences
 import dev.forgesworn.skative.data.export.BackupState
 import dev.forgesworn.skative.data.export.ScrapbookBackupViewModel
 import dev.forgesworn.skative.diagnostics.CrashRecord
+import dev.forgesworn.skative.diagnostics.LogScrub
 import dev.forgesworn.skative.ui.common.BrandHeader
 import dev.forgesworn.skative.net.NetworkSettings
 import dev.forgesworn.skative.notify.NotificationPreferences
@@ -303,7 +304,8 @@ private fun LastCrashRow() {
         loaded = false
         text = withContext(Dispatchers.IO) {
             val file = lastCrashFile(context)
-            if (file.exists()) runCatching { file.readText() }.getOrNull() else null
+            // Older builds recorded raw traces. Apply the same filter before display or copy.
+            if (file.exists()) runCatching { LogScrub.scrub(file.readText()) }.getOrNull() else null
         }
         loaded = true
     }

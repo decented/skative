@@ -41,6 +41,8 @@ class BackupExclusionsTest {
     @Test
     fun `the manifest turns Android's own backup off`() {
         val application = parse(manifest).getElementsByTagName("application").item(0) as Element
+        assertEquals("@xml/backup_rules", application.getAttribute("android:fullBackupContent"))
+        assertEquals("@xml/data_extraction_rules", application.getAttribute("android:dataExtractionRules"))
         assertEquals(
             "false",
             application.getAttribute("android:allowBackup"),
@@ -51,8 +53,8 @@ class BackupExclusionsTest {
     @Test
     fun `the identity prefs, every database and both media directories are excluded in both rules files`() {
         val required = setOf(
-            "sharedpref:skative_identity.xml",
-            "sharedpref:skative_login.xml",
+            // All SharedPreferences, including skative_identity.xml and skative_login.xml.
+            "sharedpref:.",
             // The whole database directory: every rider's skative-<pubkey>.db
             // as well as the older shared skative.db.
             "database:.",

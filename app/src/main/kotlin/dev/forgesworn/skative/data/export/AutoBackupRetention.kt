@@ -64,9 +64,16 @@ object AutoBackupRetention {
     fun partNameFor(name: String): String = "${name.removeSuffix(".zip")}$PART_SUFFIX"
 
     /** The `at` this name (or its `.part.zip` form) was minted with, or null if it does not match [fileNameFor]'s shape. */
-    fun timestampOf(name: String, prefix: String = PREFIX): Long? {
-        val rest = name.removePrefix(prefix).takeIf { it != name } ?: return null
-        return NAME_PATTERN.matchEntire(rest)?.groupValues?.get(1)?.toLongOrNull()
+    fun timestampOf(name: String, prefix: String = PREFIX): Long? = parse(name, prefix)?.timestamp
+
+    private data class BackupName(val name: String, val timestamp: Long, val sequence: Long)
+
+    private fun parse(name: String, prefix: String): BackupName? {
+        if (prefix.isEmpty() || !name.startsWith(prefix)) return null
+        val match = NAME_PATTERN.matchEntire(name.removePrefix(prefix)) ?: return null
+        val timestamp = match.groupValues[1].toLongOrNull() ?: return null
+        val sequence = match.groupValues[2].toLongOrNull() ?: return null
+        return BackupName(name, timestamp, sequence)
     }
 
     /**
@@ -74,9 +81,8 @@ object AutoBackupRetention {
      * (non-`.part.zip`) [prefix]-named file but the newest [keep], ordered by the
      * timestamp embedded in the name -- not [BackupTargetFile.lastModifiedAt],
      * which a provider can hand back as zero, stale or simply wrong (review
-     * round 1, P1-3). A name that does not parse sorts as though it were the
-     * oldest thing in the folder, so a corrupt or foreign entry never
-     * survives at the expense of a real backup.
+     * round 1, P1-3). Only names in the generated format count. A rider's
+     * own file can start with the same prefix in a shared folder.
      *
      * [justWritten], the zip this run has just made, is always one of the
      * kept: a clock set back since the last run gives it an older timestamp
@@ -85,10 +91,12 @@ object AutoBackupRetention {
      */
     fun toDelete(files: List<BackupTargetFile>, prefix: String = PREFIX, keep: Int = KEEP, justWritten: String? = null): List<String> =
         files
-            .filter { it.name.startsWith(prefix) && !it.name.endsWith(PART_SUFFIX) }
+            .filterNot { it.name.endsWith(PART_SUFFIX) }
+            .mapNotNull { parse(it.name, prefix) }
             .sortedWith(
-                compareByDescending<BackupTargetFile> { it.name == justWritten }
-                    .thenByDescending { timestampOf(it.name, prefix) ?: Long.MIN_VALUE },
+                compareByDescending<BackupName> { it.name == justWritten }
+                    .thenByDescending { it.timestamp }
+                    .thenByDescending { it.sequence },
             )
             .drop(keep)
             .map { it.name }
@@ -107,7 +115,8 @@ object AutoBackupRetention {
         maxAgeMs: Long = STALE_PART_AGE_MS,
     ): List<String> =
         files
-            .filter { it.name.startsWith(prefix) && it.name.endsWith(PART_SUFFIX) }
-            .filter { now - (timestampOf(it.name, prefix) ?: 0L) > maxAgeMs }
+            .filter { it.name.endsWith(PART_SUFFIX) }
+            .mapNotNull { parse(it.name, prefix) }
+            .filter { now - it.timestamp > maxAgeMs }
             .map { it.name }
 }

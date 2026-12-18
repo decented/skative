@@ -433,8 +433,7 @@ fun MapTilesFailedRow(modifier: Modifier = Modifier) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            "Those map tiles would not load. The server in Settings → Network may be wrong, " +
-                "or unreachable from here.",
+            "Map unavailable. Check your connection or Settings → Network.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.weight(1f),
@@ -445,7 +444,7 @@ fun MapTilesFailedRow(modifier: Modifier = Modifier) {
                     container.networkSettings.setMapStyleUrl(NetworkSettings.DEFAULT_MAP_STYLE_URL)
                 }
             },
-        ) { Text("Restore the default map") }
+        ) { Text("Reset map") }
     }
 }
 

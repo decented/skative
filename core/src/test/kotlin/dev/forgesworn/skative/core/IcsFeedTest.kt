@@ -35,6 +35,14 @@ class IcsFeedTest {
     """.trimIndent().replace("\n", "\r\n")
 
     @Test
+    fun `impossible dates are ignored without moving sessions to another day`() {
+        for (badStart in listOf("20260229", "20260431T120000Z", "20260908T240000")) {
+            val events = IcsFeed.parse(feed.replace("20260908T180000Z", badStart))
+            assertEquals(listOf("Jam"), events.map { it.summary })
+        }
+    }
+
+    @Test
     fun `every VEVENT with a start and a summary is read`() {
         val events = IcsFeed.parse(feed)
         assertEquals(listOf("Scooter night", "Jam"), events.map { it.summary })

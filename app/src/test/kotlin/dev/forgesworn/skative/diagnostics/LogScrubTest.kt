@@ -5,6 +5,12 @@ import kotlin.test.assertEquals
 
 class LogScrubTest {
 
+    @Test fun `redacts key material, private links and fragments`() {
+        val key = "a".repeat(64)
+        val input = "NSEC1abc $key file:///private/clip.mp4 nostrconnect://signer?secret=test https://example.org/#token"
+        assertEquals("<key> <key> <uri> <uri> https://example.org/", LogScrub.scrub(input))
+    }
+
     @Test fun `an IPv4 address becomes a placeholder`() {
         assertEquals("<ip>", LogScrub.scrub("192.168.1.7"))
         assertEquals("Failed to connect to /<ip>:443", LogScrub.scrub("Failed to connect to /10.0.0.5:443"))

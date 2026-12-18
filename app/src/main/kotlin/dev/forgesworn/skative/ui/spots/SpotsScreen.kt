@@ -48,8 +48,7 @@ import dev.forgesworn.skative.ui.events.SpotsSegment
  *
  * §12's rule survives the change and is why the search field is the first
  * thing over the map: a rider who never grants location can still find every
- * spot by typing, and the permission is asked for on a tap rather than on the
- * way in.
+ * spot by typing after declining the first-open prompt.
  */
 @Composable
 fun SpotsScreen(

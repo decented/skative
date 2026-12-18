@@ -1,6 +1,8 @@
 package dev.forgesworn.skative.ui.common
 
 import android.content.Context
+import dev.forgesworn.skative.data.RiderStorage
+import dev.forgesworn.skative.media.MediaStorage
 import java.io.File
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -11,21 +13,9 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 /**
- * [sendFile]: "Send clip"/"Send sticker" hand a file to another app through
- * the FileProvider -- never Skative's own upload path (decisions-v0.2,
- * marketing-v0.1 §2). The one thing worth a test off a real device is the
- * boundary `file_paths.xml` draws: a file under the exposed `clips`
- * directory goes out, one outside every exposed directory does not crash the
- * sheet, it just says no.
- *
- * One positive case only, not one per exposed directory: androidx's
- * `FileProvider` caches the roots it resolved for an authority in a static
- * field the first time `getUriForFile` runs, and Robolectric hands each test
- * method a fresh `Application` (so a fresh external-files root) -- a second
- * positive case in the same class would be checked against the *first*
- * test's now-stale root and fail for a reason that has nothing to do with
- * [sendFile]. The negative case is unaffected: whichever root is cached,
- * `not-exposed.mp4` sits under neither.
+ * Check both allowed and excluded paths with the same Application. FileProvider
+ * caches roots per authority, while Robolectric gives each test a new files
+ * directory. Even a rejected request can populate the cache.
  */
 @RunWith(RobolectricTestRunner::class)
 // A plain Application, as in InstallOutcomeMemoryTest: SkativeApplication's
@@ -37,20 +27,26 @@ class SendFileTest {
     private val context: Context = RuntimeEnvironment.getApplication()
 
     @Test
-    fun `sends a clip file that lives under the exposed clips directory`() {
+    fun `shares clips, parts and thumbnail fallbacks but refuses private directories`() {
         val clipsDir = context.getExternalFilesDir("clips") ?: File(context.filesDir, "clips")
         clipsDir.mkdirs()
         val clip = File(clipsDir, "abc123.mp4").apply { writeBytes(byteArrayOf(1, 2, 3)) }
 
         assertTrue(sendFile(context, clip, "video/mp4", "Kickflip"))
-        // Both positive cases use this same Application, matching FileProvider's cached roots.
         val partsDir = File(context.filesDir, "parts").apply { mkdirs() }
         val part = File(partsDir, "part-1.mp4").apply { writeBytes(byteArrayOf(4, 5, 6)) }
         assertTrue(sendFile(context, part, "video/mp4"))
-    }
 
-    @Test
-    fun `refuses a file that is not under any exposed directory`() {
+        val rider = RiderStorage(context, "a".repeat(64))
+        val media = MediaStorage(rider)
+        for (thumb in listOf(media.thumbFile("clip"), File(rider.privateMediaDir("thumbs"), "clip.jpg"))) {
+            thumb.writeBytes(byteArrayOf(1))
+            val fallback = checkNotNull(stickerToSend(media.stickerFile("clip"), thumb))
+            assertTrue(sendFile(context, fallback, "image/jpeg"), thumb.path)
+        }
+        assertFalse(sendFile(context, media.takeFile("clip"), "video/mp4"))
+        assertFalse(sendFile(context, File(media.stagingDir, "manifest.json"), "application/json"))
+
         val outside = File(context.filesDir, "not-exposed.mp4").apply { writeBytes(byteArrayOf(1)) }
 
         assertFalse(sendFile(context, outside, "video/mp4", null))

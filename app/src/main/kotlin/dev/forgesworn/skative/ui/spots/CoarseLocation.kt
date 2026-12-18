@@ -11,20 +11,14 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resume
 
 /**
- * Where the rider is, coarsely, for as long as one screen needs it
- * (decisions-v0.2 §12).
+ * Optional approximate location for nearby spots and events. The directory can
+ * request it once on first open when no area is known, or on a rider's tap.
+ * A refusal leaves search and town selection available.
  *
- * Three deliberate limits:
- *
- * - the permission is `ACCESS_COARSE_LOCATION` and is asked for only when the
- *   rider taps "Use my location". A directory that demands location before it
- *   will show anything is a directory nobody opens;
- * - the answer is turned into a geohash immediately and the [android.location.Location]
- *   is dropped. Nothing here writes to the database, and no claim ever gains a
- *   coordinate from it (§4). The answer is at spot precision for sorting;
- *   a caller that keeps or publishes anything derived from it cuts it with
- *   [dev.forgesworn.skative.data.DeviceCell.storable] first;
- * - it is only ever used to *sort*. Every spot is reachable by typing.
+ * Convert the fix to a geohash immediately. [dev.forgesworn.skative.data.DirectoryArea]
+ * keeps the finer hash in memory for sorting and stores a truncated cell for
+ * regional lookups. Editors use [dev.forgesworn.skative.data.DeviceCell.storable]
+ * to limit the precision of a device-derived location.
  */
 object CoarseLocation {
 

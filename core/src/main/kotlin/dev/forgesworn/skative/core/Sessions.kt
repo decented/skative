@@ -8,6 +8,7 @@ import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.ZoneOffset
 import java.time.format.DateTimeParseException
+import java.time.format.ResolverStyle
 
 /**
  * Reading a spot's weekly timetable (decisions-v0.2 §12).
@@ -275,6 +276,8 @@ object IcsFeed {
     private const val MAX_COUNT = 5_000
     private const val MAX_BLOCKS = 100_000L
 
-    private val COMPACT = java.time.format.DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss")
-    private val DATE = java.time.format.DateTimeFormatter.ofPattern("yyyyMMdd")
+    private val COMPACT = java.time.format.DateTimeFormatter.ofPattern("uuuuMMdd'T'HHmmss")
+        .withResolverStyle(ResolverStyle.STRICT)
+    private val DATE = java.time.format.DateTimeFormatter.ofPattern("uuuuMMdd")
+        .withResolverStyle(ResolverStyle.STRICT)
 }

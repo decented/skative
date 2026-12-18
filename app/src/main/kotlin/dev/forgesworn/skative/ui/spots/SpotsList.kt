@@ -44,8 +44,10 @@ fun SpotsList(
     state: SpotsUiState,
     onOpenSpot: (String) -> Unit,
     modifier: Modifier = Modifier,
+    header: (@Composable () -> Unit)? = null,
 ) {
     LazyColumn(modifier.fillMaxSize()) {
+        if (header != null) item(key = "area-prompt") { header() }
         if (state.searching) {
             section("Results", state.results, onOpenSpot)
             if (state.results.isEmpty() && !state.loading) {
@@ -76,7 +78,7 @@ fun SpotsList(
                         if (state.total == 0) {
                             "The spot directory is still loading."
                         } else {
-                            "${state.total} spots loaded. Search for one, or turn on location."
+                            "${state.total} spots loaded. Search for a spot by name."
                         },
                     )
                 }

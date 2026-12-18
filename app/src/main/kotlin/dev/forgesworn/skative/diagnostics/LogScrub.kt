@@ -1,8 +1,8 @@
 package dev.forgesworn.skative.diagnostics
 
 /**
- * Removes what must not reach a log line: IP addresses, and the credentials
- * and query string of a URL.
+ * Removes known sensitive values from diagnostics, including IP addresses,
+ * URL credentials, pairing links, local media URIs and key material.
  *
  * An OkHttp or socket exception message can carry this phone's own address
  * ("failed to connect to relay/203.0.113.9 (port 443) from /192.168.1.7"),
@@ -21,10 +21,15 @@ object LogScrub {
     private const val PLACEHOLDER = "<ip>"
 
     /** `user:pw@` and `user@`, with or without a scheme in front. */
-    private val USERINFO = Regex("""[^\s/@:]+:[^\s/@]*@|(?<=://)[^\s/@]*@""")
+    private val USERINFO = Regex("""(?<![^\s/@])[^\s/@:]+:[^\s/@]*@|(?<=://)[^\s/@]*@""")
+
+    private val PRIVATE_URI = Regex("""(?i)(?:bunker|nostrconnect|content|file)://\S+""")
+
+    // A 32-byte hex value could be a public id or a secret. Redact either.
+    private val KEY = Regex("""(?i)nsec1[a-z0-9]+|[a-f0-9]{64,}""")
 
     /** `?token=...` after something that is not a space: a URL's query, not a question. */
-    private val QUERY = Regex("""(?<=\S)\?\S+""")
+    private val QUERY = Regex("""(?<=\S)[?#]\S+""")
 
     private val BRACKETED = Regex("""\[([0-9A-Fa-f:.]+)(?:%[A-Za-z0-9_.~-]+)?]""")
     private val HEX_RUN = Regex("""[0-9A-Fa-f:.]+(?:%[A-Za-z0-9_.~-]+)?""")
@@ -35,8 +40,10 @@ object LogScrub {
 
     fun scrub(text: String): String {
         if (text.isEmpty()) return text
-        var out = USERINFO.replace(text, "")
+        var out = PRIVATE_URI.replace(text, "<uri>")
+        out = USERINFO.replace(out, "")
         out = QUERY.replace(out, "")
+        out = KEY.replace(out, "<key>")
         out = BRACKETED.replace(out) { m -> if (isIpv6(m.groupValues[1])) PLACEHOLDER else m.value }
         val beforeRuns = out
         out = HEX_RUN.replace(beforeRuns) { m ->

@@ -87,8 +87,8 @@ import kotlinx.coroutines.delay
  * - a rider with no location and no search lands on the country rather than
  *   on nothing, and is told plainly what to do about it -- §25n's one explicit
  *   warning;
- * - the permission is still asked for on a tap (the chip here, the crosshair
- *   on the map), never as a toll on the way in.
+ * - after the first-open prompt the location chip and crosshair let a rider
+ *   ask again.
  *
  * And §25n's other warning -- 2,638 seeded parks is the first thing in the app
  * that could feel slow on a Pixel 4a -- is [SpotsViewport]: the pins are the
@@ -219,7 +219,12 @@ fun SpotsMapView(
                 // clear what they typed -- and the search is exactly what
                 // fills the sheet.
                 val height = (available - TOP_RESERVE).coerceAtLeast(if (landscape) LANDSCAPE_MIN_PEEK else SHEET_PEEK)
-                SpotsList(state, onOpenSpot, Modifier.height(height))
+                // The sheet can scroll. The map cannot fit the area choices below
+                // both the search field and a tile error on a short screen.
+                val prompt: (@Composable () -> Unit)? = if (!state.hasLocation && !state.searching) {
+                    { LandingCard(state, onUseMyLocation, onChooseTown = { areaOpen = true }) }
+                } else null
+                SpotsList(state, onOpenSpot, Modifier.height(height), header = prompt)
             }
         },
         modifier = Modifier.fillMaxSize(),
@@ -273,12 +278,6 @@ fun SpotsMapView(
                     ) {
                         MapTilesFailedRow()
                     }
-                }
-                // §25n's warning, answered: no location and no search is the
-                // whole country on the screen, and the rider is told what to
-                // do about it rather than left to guess.
-                if (!state.hasLocation && !state.searching) {
-                    LandingCard(state = state, onUseMyLocation = onUseMyLocation, onChooseTown = { areaOpen = true })
                 }
                 // Once an area is set it is one small chip, and the same sheet (§46).
                 state.area?.let { AreaChip(label = it.describe(), onClick = { areaOpen = true }) }
@@ -388,16 +387,7 @@ private fun SearchBar(
     }
 }
 
-/**
- * What the map says to a rider it has never been told the whereabouts of.
- *
- * Both lines are the ones the search-first screen used, kept word for word and
- * gated the same way (bug sweep 2026-09-15): `subscribesToNothing` first,
- * because it is recomputed from durable state on every launch, and
- * `locationRefused` only as the "a region already exists, so nothing changed"
- * case. The third line is this screen's own, and is the one §25n asks for:
- * the map is showing the country, and here is what to do about that.
- */
+/** Area choices stay reachable in the list when the map is unavailable. */
 @Composable
 private fun LandingCard(state: SpotsUiState, onUseMyLocation: () -> Unit, onChooseTown: () -> Unit) {
     Surface(
@@ -410,9 +400,7 @@ private fun LandingCard(state: SpotsUiState, onUseMyLocation: () -> Unit, onChoo
             Text(
                 when {
                     state.subscribesToNothing ->
-                        "No area and no spot saved — search still finds everything, but new " +
-                            "listings and edits won't reach this phone yet. Choose a town, allow location, " +
-                            "or save a spot, to start watching for them."
+                        "Choose an area or save a spot to get local updates. Search works without location."
                     state.locationRefused -> "No location, no problem — search finds everything."
                     else ->
                         "Showing all of Great Britain. Search for a spot, choose a town, or allow " +
@@ -421,8 +409,7 @@ private fun LandingCard(state: SpotsUiState, onUseMyLocation: () -> Unit, onChoo
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
+            FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 AssistChip(

@@ -32,6 +32,12 @@ class AutoBackupRetentionTest {
     }
 
     @Test
+    fun `equal timestamps use the numeric sequence regardless of folder order`() {
+        val files = listOf(9, 11, 10).map { file(zipName(42, it), 0) }
+        assertEquals(listOf(zipName(42, 9)), AutoBackupRetention.toDelete(files))
+    }
+
+    @Test
     fun `a clock set back never deletes the zip just written`() {
         val earlier = zipName(100, 0)
         val latest = zipName(200, 1)
@@ -103,17 +109,18 @@ class AutoBackupRetentionTest {
     }
 
     @Test
-    fun `a name that does not parse is treated as the oldest thing in the folder`() {
+    fun `a shared prefix alone never authorises deleting an unrecognised file`() {
         val files = listOf(
+            file(zipName(0, 0), 999),
             file(zipName(1, 0), 999),
             file(zipName(2, 0), 999),
             file("${AutoBackupRetention.PREFIX}not-a-real-name.zip", 999),
+            file("${AutoBackupRetention.PREFIX}notes.txt", 999),
+            file("${AutoBackupRetention.PREFIX}mine.part.zip", 999),
         )
 
-        assertEquals(
-            listOf("${AutoBackupRetention.PREFIX}not-a-real-name.zip"),
-            AutoBackupRetention.toDelete(files),
-        )
+        assertEquals(listOf(zipName(0, 0)), AutoBackupRetention.toDelete(files))
+        assertTrue(AutoBackupRetention.staleParts(files, Long.MAX_VALUE).isEmpty())
     }
 
     @Test

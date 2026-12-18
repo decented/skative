@@ -43,7 +43,11 @@ class BackupFingerprintTest : RoomTest() {
         enabledSports: Set<String> = setOf("skate"),
         folderId: String = "folder-1",
         includeIdentity: Boolean = false,
-    ) = BackupFingerprint.compute(exporter, enabledSports, folderId, includeIdentity)
+    ) = BackupFingerprint.compute(
+        exporter.buildManifest(enabledSports, System.currentTimeMillis()),
+        folderId,
+        if (includeIdentity) BackupIdentity("a".repeat(64)) else null,
+    )
 
     @Test
     fun `an empty database has a stable fingerprint`() = runTest {
@@ -88,6 +92,11 @@ class BackupFingerprintTest : RoomTest() {
         db.claimDao().upsert(claim("claim-1", caption = "first go"))
 
         assertNotEquals(fingerprint(includeIdentity = false), fingerprint(includeIdentity = true))
+    }
+
+    @Test
+    fun `sports iteration order does not trigger a fresh backup`() = runTest {
+        assertEquals(fingerprint(setOf("bmx", "skate")), fingerprint(setOf("skate", "bmx")))
     }
 
     @Test

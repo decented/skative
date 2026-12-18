@@ -4,6 +4,7 @@ import java.time.LocalDateTime
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeFormatterBuilder
+import java.time.format.ResolverStyle
 import java.time.temporal.ChronoField
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -17,7 +18,7 @@ import kotlin.math.roundToInt
 object CaptureDateParser {
 
     private val FORMAT: DateTimeFormatter = DateTimeFormatterBuilder()
-        .appendPattern("yyyyMMdd'T'HHmmss")
+        .appendPattern("uuuuMMdd'T'HHmmss")
         .optionalStart()
         .appendFraction(ChronoField.MILLI_OF_SECOND, 1, 3, true)
         .optionalEnd()
@@ -25,6 +26,7 @@ object CaptureDateParser {
         .appendLiteral('Z')
         .optionalEnd()
         .toFormatter()
+        .withResolverStyle(ResolverStyle.STRICT)
 
     fun parse(metadataDate: String?): Long? {
         val value = metadataDate?.trim().orEmpty()
