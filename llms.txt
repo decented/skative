@@ -1,0 +1,16 @@
+# skative
+
+> Build an Android action sports journal for skate, scooter and BMX clips using Kotlin and Jetpack Compose.
+
+## First check
+
+Use an anonymous sample clip. Test trim, tag and offline playback before enabling sharing. Run `git submodule update --init --recursive` first (see Build and install in README.md).
+
+## Reference
+
+- [README.md](https://github.com/decented/skative/blob/main/README.md)
+- [protocol](https://github.com/decented/skative/tree/main/protocol)
+- [core](https://github.com/decented/skative/tree/main/core)
+- [app](https://github.com/decented/skative/tree/main/app)
+- [docs/RELEASING.md](https://github.com/decented/skative/blob/main/docs/RELEASING.md)
+- [Canonical repository](https://github.com/decented/skative)

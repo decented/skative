@@ -68,3 +68,7 @@ project's internal planning notes, which are not published; the code and tests h
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
+
+## Developer reference
+
+[Starting points for developers and coding assistants](llms.txt) · Build an Android action sports journal for skate, scooter and BMX clips using Kotlin and Jetpack Compose.
