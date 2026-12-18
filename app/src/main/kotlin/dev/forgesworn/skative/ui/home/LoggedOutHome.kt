@@ -49,12 +49,12 @@ fun LoggedOutHome(
 
     Column(Modifier.fillMaxSize()) {
         Column(
-            modifier = Modifier.fillMaxWidth().padding(20.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(
-                text = "Track what you're learning and what you've landed.",
-                style = MaterialTheme.typography.headlineSmall,
+                text = "Browse spots and events here. Log in to film and save clips to your Bag.",
+                style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Bold,
             )
             Button(

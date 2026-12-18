@@ -9,30 +9,39 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.ModalBottomSheetProperties
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.SecureFlagPolicy
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.forgesworn.skative.R
 import dev.forgesworn.skative.data.SkativeContainer
 import dev.forgesworn.skative.identity.PairingState
 import dev.forgesworn.skative.identity.SignInWithSignet
 import dev.forgesworn.skative.net.RelayPool
+import dev.forgesworn.skative.ui.common.QrCode
 import kotlinx.coroutines.flow.first
 
 /**
@@ -76,7 +85,7 @@ fun LoginGateHost(readyToContinue: Boolean) {
 }
 
 @Composable
-private fun LoginGateSheet(
+internal fun LoginGateSheet(
     pairing: PairingState,
     onSignIn: () -> Unit,
     onPairWithQr: () -> Unit,
@@ -105,28 +114,42 @@ private fun LoginGateSheet(
     // first.
     LaunchedEffect(pairing) {
         val waiting = pairing as? PairingState.Waiting ?: return@LaunchedEffect
-        val uri = waiting.uri
-        val signInUrl = waiting.signInUrl
-        if (uri != null) {
-            openMySignet(context, uri)
-        } else if (signInUrl != null && signInStartedHere && claimSignInLaunch(signInUrl)) {
+        val signInUrl = waiting.signInUrl ?: return@LaunchedEffect
+        if (signInStartedHere && claimSignInLaunch(signInUrl)) {
             signInStartedHere = false
             launchMySignet(context, android.net.Uri.parse(signInUrl))
         }
     }
 
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    // A QR request is for a second device. Keep the code visible here and
+    // protect the sheet window from screenshots, including during dismissal.
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        properties = ModalBottomSheetProperties(securePolicy = SecureFlagPolicy.SecureOn, shouldDismissOnBackPress = true),
+    ) {
+        // A rider who scrolled to the QR option must see the code from
+        // the top, independent of the previous step's scroll offset.
+        val scroll = key(pairing::class) { rememberScrollState() }
         Column(
-            Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 28.dp),
+            Modifier.fillMaxWidth().verticalScroll(scroll)
+                .padding(horizontal = 20.dp).padding(bottom = 28.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text("Log in with My Signet", style = MaterialTheme.typography.titleMedium)
-            Text(
-                "My Signet holds your identity. Log in there and Skative picks it up automatically.",
-                style = MaterialTheme.typography.bodyMedium,
-            )
             when (pairing) {
                 is PairingState.Waiting -> {
+                    pairing.uri?.let { uri ->
+                        Text("Scan this code with My Signet on your other device.")
+                        QrCode(
+                            contents = uri,
+                            modifier = Modifier.align(Alignment.CenterHorizontally)
+                                .semantics { contentDescription = "My Signet pairing QR code" },
+                        )
+                        TextButton(onClick = { openMySignet(context, uri) }) {
+                            Text("Open My Signet on this phone")
+                        }
+                    }
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -175,13 +198,20 @@ private fun LoginGateSheet(
                     TextButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) { Text("Not now") }
                 }
                 else -> {
+                    Text(
+                        "My Signet is a separate app. Approve your login there, then return to Skative to continue.",
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
                     Button(onClick = startSignIn, modifier = Modifier.fillMaxWidth()) {
                         Text("Sign in with My Signet")
                     }
                     TextButton(onClick = onPairWithQr, modifier = Modifier.fillMaxWidth()) {
                         Text("Pair with a QR code instead")
                     }
-                    TextButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) { Text("Not now") }
+                    TextButton(onClick = { openMySignet(context) }, modifier = Modifier.fillMaxWidth()) {
+                        Text("Get My Signet")
+                    }
+                    TextButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) { Text("Browse without logging in") }
                 }
             }
         }

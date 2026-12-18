@@ -56,7 +56,7 @@ class QuickKeepTest {
         assertEquals(QuickKeep.Note("roll-a", 7L, 3), QuickKeep.read(marker))
 
         marker.writeText("roll-a\n7")
-        assertEquals(QuickKeep.Note("roll-a", 7L, 0), QuickKeep.read(marker))
+        assertEquals(QuickKeep.Note("roll-a", 7L, 0, writer = null), QuickKeep.read(marker))
     }
 
     // --- the launch ----------------------------------------------------------
@@ -75,6 +75,25 @@ class QuickKeepTest {
     @Test
     fun `a note with no take is a write that never produced footage`() {
         assertEquals(QuickKeep.Recovery.DROP, recovery(hasRow = false, hasTake = false, at = before))
+    }
+
+    @Test
+    fun `startup leaves the marker in place before the current writer creates the file`() {
+        val marker = QuickKeep.markerFor(root, "keep")
+        QuickKeep.write(marker, QuickKeep.Note("roll", started))
+        val note = requireNotNull(QuickKeep.read(marker))
+        // Even if the clock was moved backwards since the process started.
+        assertEquals(QuickKeep.Recovery.WAIT, QuickKeep.recoveryOf(false, false, before, started, note.writer))
+        assertEquals(QuickKeep.Recovery.WAIT, recovery(hasRow = false, hasTake = false, at = started))
+    }
+
+    @Test
+    fun `an immediate restart recovers footage from the old writer even within filesystem clock slack`() {
+        val marker = QuickKeep.markerFor(root, "keep")
+        QuickKeep.write(marker, QuickKeep.Note("roll", started, writer = "previous-process"))
+        val note = requireNotNull(QuickKeep.read(marker))
+        assertEquals(QuickKeep.Recovery.REGISTER, QuickKeep.recoveryOf(false, true, started, started, note.writer))
+        assertEquals(QuickKeep.Recovery.DROP, QuickKeep.recoveryOf(false, false, started, started, note.writer))
     }
 
     @Test
@@ -103,21 +122,30 @@ class QuickKeepTest {
     @Test
     fun `a take that still decodes never loses its note, however often it fails`() {
         val note = QuickKeep.Note("roll-a", 1L, failedAttempts = 1_000)
-        assertEquals(QuickKeep.AfterFailure.KEEP, QuickKeep.afterFailure(note, takeDecodes = true))
+        assertEquals(note.copy(failedAttempts = 0), QuickKeep.afterFailure(note, takeDecodes = true))
     }
 
     @Test
     fun `one bad launch does not drop the note of a take that will not decode`() {
         val note = QuickKeep.Note("roll-a", 1L, failedAttempts = 0)
-        assertEquals(QuickKeep.AfterFailure.KEEP, QuickKeep.afterFailure(note, takeDecodes = false))
+        assertEquals(note.copy(failedAttempts = 1), QuickKeep.afterFailure(note, takeDecodes = false))
     }
 
     @Test
     fun `a take that has failed to decode on enough launches is let go`() {
         val nearly = QuickKeep.Note("roll-a", 1L, failedAttempts = QuickKeep.GIVE_UP_ATTEMPTS - 2)
-        assertEquals(QuickKeep.AfterFailure.KEEP, QuickKeep.afterFailure(nearly, takeDecodes = false))
         val last = QuickKeep.Note("roll-a", 1L, failedAttempts = QuickKeep.GIVE_UP_ATTEMPTS - 1)
-        assertEquals(QuickKeep.AfterFailure.DROP, QuickKeep.afterFailure(last, takeDecodes = false))
+        assertEquals(last, QuickKeep.afterFailure(nearly, takeDecodes = false))
+        assertNull(QuickKeep.afterFailure(last, takeDecodes = false))
+    }
+
+    @Test
+    fun `a playable take breaks the failed decode streak when the database is full`() {
+        val marker = QuickKeep.markerFor(root, "retry")
+        val note = QuickKeep.Note("roll-a", 7L, QuickKeep.GIVE_UP_ATTEMPTS - 1)
+        QuickKeep.write(marker, requireNotNull(QuickKeep.afterFailure(note, takeDecodes = true)))
+        val retry = requireNotNull(QuickKeep.read(marker))
+        assertEquals(note.copy(failedAttempts = 1), QuickKeep.afterFailure(retry, takeDecodes = false))
     }
 
     // --- leaving To sort -----------------------------------------------------

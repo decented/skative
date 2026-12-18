@@ -152,7 +152,7 @@
     <!-- Export and restore -->
     <string name="export_restore">Export &amp; restore</string>
     <string name="export_scrapbook">Export scrapbook</string>
-    <string name="export_scrapbook_summary">Save your clips, stickers and claims to a zip file. It also carries the keys that open clips your friends have sent you, and the secrets from your in-person scans, so keep the file somewhere you would keep those.</string>
+    <string name="export_scrapbook_summary">This ZIP is unencrypted. Anyone with the file can read your clips, notes, keys for clips from friends and secrets from in-person scans. Save it somewhere private.</string>
     <string name="restore_from_zip">Restore from zip</string>
     <string name="restore_from_zip_summary">Bring back a scrapbook from an exported zip file.</string>
     <string name="export_reminder">Save a backup somewhere off this phone, like Drive or a computer: an uninstall or a lost phone can\'t take it then.</string>
@@ -179,7 +179,12 @@
     <string name="notifications_wifi_only">Only on Wi-Fi</string>
     <string name="notifications_explainer">Skative checks the relays itself, now and then. No push service, no server. If My Signet isn\'t open, Skative can only tell you that something is waiting, not what it is. What shows on your lock screen follows your phone\'s notification settings.</string>
     <string name="automatic_backup">Automatic backup</string>
-    <string name="automatic_backup_summary">Back up to a folder you choose -- Drive, Nextcloud, an SD card -- on a schedule, with no need to remember.</string>
+    <string name="automatic_backup_summary">Scheduled backups save an unencrypted ZIP. Anyone with access to the folder can read your clips, notes and keys for clips from friends. Choose a private folder.</string>
+    <string name="automatic_backup_off">Off</string>
+    <string name="automatic_backup_waiting">Waiting for the first backup</string>
+    <string name="automatic_backup_on_schedule">On schedule</string>
+    <string name="automatic_backup_failed">Last attempt failed</string>
+    <string name="automatic_backup_overdue">Backup overdue</string>
     <string name="automatic_backup_choose_folder">Choose a folder</string>
     <string name="automatic_backup_change_folder">Folder: %1$s</string>
     <string name="automatic_backup_no_folder">No folder chosen yet</string>
@@ -187,10 +192,9 @@
     <string name="automatic_backup_interval_weekly">Weekly</string>
     <string name="automatic_backup_interval_daily">Daily</string>
     <string name="automatic_backup_now">Back up now</string>
-    <string name="automatic_backup_last">Last backed up %1$s to %2$s.</string>
+    <string name="automatic_backup_last">Last ZIP saved %1$s.</string>
     <string name="automatic_backup_never">No automatic backup yet.</string>
-    <string name="automatic_backup_failing">Automatic backup failing: %1$s</string>
-    <string name="automatic_backup_failing_generic">hasn\'t run in a while</string>
+    <string name="automatic_backup_failing_generic">Check folder access and try Back up now.</string>
 
     <!-- Clip screen -->
     <string name="back">Back</string>

@@ -63,8 +63,8 @@ android {
         applicationId = "dev.forgesworn.skative"
         minSdk = 29
         targetSdk = 36
-        versionCode = 22
-        versionName = "0.5.4"
+        versionCode = 23
+        versionName = "0.5.5"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

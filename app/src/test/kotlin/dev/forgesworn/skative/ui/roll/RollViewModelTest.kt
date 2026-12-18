@@ -37,6 +37,15 @@ import kotlin.test.assertTrue
 @OptIn(ExperimentalCoroutinesApi::class)
 class RollViewModelTest {
 
+    @Test fun `low storage does not promise a successful keep or expose a private path`() {
+        val failed = IllegalStateException("write failed", java.io.IOException("/private/file.mp4: ENOSPC"))
+        val message = failed.keepFailureMessage(quick = true)
+        assertTrue(message.contains("To sort"))
+        assertFalse(message.contains("private"))
+        assertFalse(failed.keepFailureMessage(quick = false).contains("To sort"))
+        assertEquals("Camera stopped", java.io.IOException("Camera stopped").keepFailureMessage(true))
+    }
+
     private val dispatcher = UnconfinedTestDispatcher()
 
     @BeforeTest
@@ -56,6 +65,8 @@ class RollViewModelTest {
         private val keepGate: CompletableDeferred<Unit>? = null,
         /** When set, the next `start()` waits on it -- a camera still opening. */
         var startGate: CompletableDeferred<Unit>? = null,
+        /** The recorder still reports rolling until camera teardown completes. */
+        var stopGate: CompletableDeferred<Unit>? = null,
         /** Every take comes back as this row, as the scrapbook does for byte-identical footage. */
         private val sameRow: String? = null,
     ) : RollSession {
@@ -116,6 +127,7 @@ class RollViewModelTest {
         }
 
         override suspend fun stop() {
+            stopGate?.await()
             isRolling = false
             calls += "stop"
         }
@@ -393,6 +405,57 @@ class RollViewModelTest {
     }
 
     // --- Keep & roll on (§38a) ----------------------------------------------
+
+    @Test
+    fun `a foreground return during teardown restarts once and preserves a pending keep`() = runTest(dispatcher) {
+        val stop = CompletableDeferred<Unit>()
+        val save = CompletableDeferred<Unit>()
+        val roll = FakeRoll(keepGate = save, stopGate = stop)
+        val screen = viewModel(roll)
+        try {
+            screen.resumeRolling(withAudio = false)
+            screen.keepAndRollOn()
+            screen.onSurfaceLost()
+            screen.stopRolling(byRider = false)
+            screen.resumeRolling(withAudio = false)
+            runCurrent()
+            assertTrue(roll.isRolling)
+            assertTrue(screen.state.value.starting)
+            assertEquals(1, screen.state.value.quickPending)
+            assertEquals(0, screen.state.value.quickKept)
+
+            stop.complete(Unit)
+            save.complete(Unit)
+            runCurrent()
+            assertTrue(roll.isRolling && screen.state.value.rolling)
+            assertEquals(2, roll.startRotations.size)
+            assertEquals(1, screen.state.value.quickKept)
+            assertEquals(1, screen.state.value.pendingBuzzes)
+            assertEquals(0, screen.state.value.quickPending)
+        } finally {
+            stop.complete(Unit)
+            save.complete(Unit)
+            screen.onCleared()
+        }
+    }
+
+    @Test
+    fun `a rider stop cancels a foreground restart waiting for teardown`() = runTest(dispatcher) {
+        val gate = CompletableDeferred<Unit>()
+        val roll = FakeRoll(stopGate = gate)
+        val screen = viewModel(roll)
+        screen.resumeRolling(withAudio = false)
+        screen.stopRolling(byRider = false)
+        screen.resumeRolling(withAudio = false)
+        screen.stopRolling()
+        gate.complete(Unit)
+        runCurrent()
+        assertFalse(roll.isRolling)
+        assertFalse(screen.state.value.starting)
+        assertTrue(screen.state.value.stopped)
+        assertEquals(1, roll.startRotations.size)
+        screen.onCleared()
+    }
 
     @Test
     fun `a keep and roll on is filed under this roll and leaves the camera rolling`() = runTest(dispatcher) {

@@ -1,0 +1,8 @@
+allprojects { p ->
+    p.plugins.withId("com.android.application") {
+        p.androidComponents.finalizeDsl { ext ->
+            ext.buildTypes.getByName("debug").applicationIdSuffix = ".rehearsal"
+            ext.defaultConfig.testInstrumentationRunner = "dev.forgesworn.skative.rehearsal.OfflineRunner"
+        }
+    }
+}

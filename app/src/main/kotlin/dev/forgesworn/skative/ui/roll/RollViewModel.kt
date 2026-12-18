@@ -232,6 +232,10 @@ class RollViewModel(
     /** The lock that makes a restart a stop *then* a start rather than a race. */
     private val cameraLock = Mutex()
 
+    // A short interruption can return to the foreground before the previous
+    // session has even started closing on the camera dispatcher.
+    private var pendingStop: Job? = null
+
     /**
      * Moved on by every Stop. A start remembers the value it was asked for
      * under and gives up if it has moved by the time it holds the camera, so
@@ -300,10 +304,14 @@ class RollViewModel(
     }
 
     private fun startRolling(withAudio: Boolean) {
-        if (!roll.hasPreview || roll.isRolling) return
+        if (!roll.hasPreview || _state.value.rolling || _state.value.starting) return
         _state.update { it.copy(starting = true, error = null) }
         val wanted = generation.get()
-        cameraScope.launch { cameraLock.withLock { startLocked(withAudio, wanted) } }
+        val closing = pendingStop
+        cameraScope.launch {
+            closing?.join()
+            cameraLock.withLock { startLocked(withAudio, wanted) }
+        }
     }
 
     /**
@@ -405,7 +413,13 @@ class RollViewModel(
                 openToSort = if (byRider && (it.quickKept > 0 || it.quickPending > 0)) rollId else it.openToSort,
             )
         }
-        cameraScope.launch { cameraLock.withLock { runCatching { roll.stop() } } }
+        // Surface loss and lifecycle stop can both arrive. A subsequent
+        // resume must wait for both, even if the dispatcher reorders them.
+        val previous = pendingStop
+        pendingStop = cameraScope.launch {
+            previous?.join()
+            cameraLock.withLock { runCatching { roll.stop() } }
+        }
     }
 
     fun onToSortShown() = _state.update { it.copy(openToSort = null) }
@@ -478,6 +492,7 @@ class RollViewModel(
         val wanted = generation.get()
         cameraScope.launch {
             cameraLock.withLock {
+                if (wanted != generation.get()) return@withLock
                 runCatching { roll.stop() }
                 startLocked(withAudio, wanted)
             }
@@ -640,12 +655,14 @@ class RollViewModel(
         keepScope.launch {
             runCatching { writeLock.withLock { held.write(keptAt, rollId.takeIf { quick }) } }
                 .onSuccess { source ->
+                    // StateFlow can retry an update if the ticker races it.
+                    // Deduplicate once so the retry still counts the take.
+                    val isNew = quick && synchronized(quickKeptIds) { quickKeptIds.add(source.id) }
                     _state.update {
                         if (quick) {
                             // A take whose bytes were already kept comes back
                             // as that row: it is one take in To sort, so it
                             // is one on the count and one buzz, not two.
-                            val isNew = synchronized(quickKeptIds) { quickKeptIds.add(source.id) }
                             it.copy(
                                 quickPending = it.quickPending - 1,
                                 quickKept = if (isNew) it.quickKept + 1 else it.quickKept,
@@ -660,12 +677,13 @@ class RollViewModel(
                     }
                 }
                 .onFailure { failure ->
-                    Log.e(TAG, "keeping the roll failed", failure)
+                    Log.e(TAG, "Keeping the roll failed (${failure.javaClass.simpleName})")
+                    val message = failure.keepFailureMessage(quick)
                     _state.update {
                         if (quick) {
-                            it.copy(quickPending = it.quickPending - 1, error = failure.readable())
+                            it.copy(quickPending = it.quickPending - 1, error = message)
                         } else {
-                            it.copy(tagPending = false, error = failure.readable())
+                            it.copy(tagPending = false, error = message)
                         }
                     }
                 }
@@ -733,6 +751,22 @@ class RollViewModel(
                 ) as T
             }
         }
+    }
+}
+
+/** A database write can fail after the footage was saved. Avoid promising either success or loss. */
+internal fun Throwable.keepFailureMessage(quick: Boolean): String {
+    val full = generateSequence(this) { it.cause }.take(12).any {
+        it is android.database.sqlite.SQLiteFullException ||
+            (it is android.system.ErrnoException && it.errno == android.system.OsConstants.ENOSPC) ||
+            (it is java.io.IOException && (it.message?.contains("ENOSPC") == true ||
+                it.message?.contains("no space left on device", ignoreCase = true) == true))
+    }
+    if (!full) return userMessage("Couldn't save this take. Try again.")
+    return if (quick) {
+        "Storage is full. Free up space, reopen Skative and check To sort for this take."
+    } else {
+        "Storage is full. Free up space before saving another take."
     }
 }
 

@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
@@ -22,7 +24,7 @@ private val TIERS = listOf(
     VisibilityTier(
         emoji = "🔒",
         name = "Private",
-        description = "The default for every new claim. Never leaves this device.",
+        description = "New clips start here. Only you see them in your Bag.",
     ),
     VisibilityTier(
         emoji = "🤝",
@@ -32,7 +34,7 @@ private val TIERS = listOf(
     VisibilityTier(
         emoji = "🌍",
         name = "Public",
-        description = "World-readable. Anyone on Nostr can see it once you publish.",
+        description = "Anyone can see a public clip and save a copy.",
     ),
 )
 
@@ -51,16 +53,17 @@ fun VisibilityExplainerScreen(onDone: () -> Unit) {
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
-                .padding(horizontal = 24.dp),
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 24.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.Center,
         ) {
             Text(
-                text = "Who can see your claims",
+                text = "Who can see your clips?",
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
             )
             Text(
-                text = "Every clip you save gets one of three visibilities. You choose it per clip.",
+                text = "Choose who can see each clip. Your My Signet settings may limit the options.",
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.padding(top = 8.dp, bottom = 24.dp),
             )

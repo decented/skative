@@ -1,6 +1,7 @@
 package dev.forgesworn.skative.media.roll
 
 import java.io.File
+import java.util.UUID
 
 /**
  * A quick keep (decisions-v0.2 §38): a take kept with **Keep & roll on**,
@@ -27,6 +28,10 @@ import java.io.File
  */
 internal object QuickKeep {
 
+    // File timestamps alone cannot distinguish a quick relaunch from a mux
+    // still in progress, particularly if the clock has just changed.
+    private val processId = UUID.randomUUID().toString()
+
     /** What a note is called, after the source video's id. */
     const val MARKER_SUFFIX = ".tosort"
 
@@ -52,7 +57,12 @@ internal object QuickKeep {
      * Which roll the take was kept in, when the rider tapped, and how many
      * launches have already tried and failed to register it.
      */
-    data class Note(val rollId: String, val keptAtMillis: Long, val failedAttempts: Int = 0)
+    data class Note(
+        val rollId: String,
+        val keptAtMillis: Long,
+        val failedAttempts: Int = 0,
+        val writer: String? = processId,
+    )
 
     /** What a note that will not read is taken to say: the take is kept, the roll is unknown. */
     const val UNKNOWN_ROLL = "unknown"
@@ -62,7 +72,7 @@ internal object QuickKeep {
 
     fun write(marker: File, note: Note) {
         marker.parentFile?.mkdirs()
-        marker.writeText("${note.rollId}\n${note.keptAtMillis}\n${note.failedAttempts}")
+        marker.writeText("${note.rollId}\n${note.keptAtMillis}\n${note.failedAttempts}\n${note.writer.orEmpty()}")
     }
 
     /** The note, or null when it is empty or not one of ours. */
@@ -71,7 +81,8 @@ internal object QuickKeep {
         val rollId = lines.getOrNull(0)?.trim().orEmpty()
         val keptAt = lines.getOrNull(1)?.trim()?.toLongOrNull()
         val failed = lines.getOrNull(2)?.trim()?.toIntOrNull() ?: 0
-        if (rollId.isEmpty() || keptAt == null) null else Note(rollId, keptAt, failed)
+        val writer = lines.getOrNull(3)?.trim()?.takeIf { it.isNotEmpty() }
+        if (rollId.isEmpty() || keptAt == null) null else Note(rollId, keptAt, failed, writer)
     }.getOrNull()
 
     /** Every note in [takesDir]. */
@@ -95,30 +106,36 @@ internal object QuickKeep {
     }
 
     /**
-     * [noteModifiedAt] against [processStartedAt]: a note older than this
-     * process was written by one that has died, so nothing can still be
-     * writing its take and it is registered now (review 2026-09-23 -- a
-     * fixed grace kept a recovered take hidden until the *next* death). A
-     * note from this process is a quick keep that may still be muxing, and
-     * its own write finishes the job.
+     * A note from this process may still be waiting for its writer to create
+     * the take, so check its origin before treating a missing file as stale.
+     * Fall back to the old clock rule for older and incomplete notes.
      */
-    fun recoveryOf(hasRow: Boolean, hasTake: Boolean, noteModifiedAt: Long, processStartedAt: Long): Recovery =
-        when {
+    fun recoveryOf(
+        hasRow: Boolean,
+        hasTake: Boolean,
+        noteModifiedAt: Long,
+        processStartedAt: Long,
+        writer: String? = null,
+    ): Recovery {
+        val writing = writer?.let { it == processId } ?: (noteModifiedAt >= processStartedAt - CLOCK_SLACK_MILLIS)
+        return when {
             hasRow -> Recovery.DROP
+            writing -> Recovery.WAIT
             !hasTake -> Recovery.DROP
-            noteModifiedAt >= processStartedAt - CLOCK_SLACK_MILLIS -> Recovery.WAIT
             else -> Recovery.REGISTER
         }
-
-    /** After a failed [Recovery.REGISTER]: keep the note (with the count raised), or let it go. */
-    enum class AfterFailure { KEEP, DROP }
+    }
 
     /**
-     * Never drops a note whose take still decodes, however often it has
-     * failed: the failure was somewhere else, and the take is footage.
+     * Return the updated note, or null after consecutive failed decodes.
+     * A registration failure with playable footage (e.g. a full database)
+     * breaks the streak, even if the next launch cannot read that footage.
      */
-    fun afterFailure(note: Note, takeDecodes: Boolean): AfterFailure =
-        if (!takeDecodes && note.failedAttempts + 1 >= GIVE_UP_ATTEMPTS) AfterFailure.DROP else AfterFailure.KEEP
+    fun afterFailure(note: Note, takeDecodes: Boolean): Note? = when {
+        takeDecodes -> note.copy(failedAttempts = 0)
+        note.failedAttempts >= GIVE_UP_ATTEMPTS - 1 -> null
+        else -> note.copy(failedAttempts = note.failedAttempts + 1)
+    }
 
     /**
      * Which takes left To sort between two readings of it (§38c, review

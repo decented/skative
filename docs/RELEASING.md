@@ -50,6 +50,24 @@ it.
 **Release signing certificate SHA-256:**
 `ffe7b27f28c46ad870af0caa9d7e983e61780859aac4b250483125468b63073a`
 
+### Rehearse recovery without publishing
+
+On an offline machine with a JDK (17+), restore the encrypted backup into a
+private directory separate from the live signing setup. Put the restored
+`keystore.properties` and keystore file together in that directory. Run
+this from the Skative checkout, supplying the directory only.
+
+```bash
+java scripts/VerifyReleaseKey.java /path/to/restored-directory
+```
+
+The check uses the filename from `storeFile` inside the supplied directory
+even if the original absolute path still exists. It verifies the pinned
+certificate and signs and verifies a fresh random challenge in memory.
+It writes no APK and publishes nothing. Record the rehearsal date, outcome
+and certificate digest only. A successful check of the **live** directory
+confirms current access. Recovery requires the independently restored copy.
+
 **Release announcement pubkey** (minted 2026-09-08, pinned in `ReleaseTrust.kt`):
 `e7b1b24c4b5039800d2fefef0e59a6d0a3760fe2f87dbf060f936c564d5d7a75`
 (`npub1u7cmynzt2qucqrf0alhsukdx6z3hvrlzlp7m7ps0jdk9vn2a0f6sgcc3ck`)

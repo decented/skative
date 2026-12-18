@@ -81,6 +81,7 @@ import dev.forgesworn.skative.ui.common.SportWheel
 import dev.forgesworn.skative.data.ProgressionPreferences
 import dev.forgesworn.skative.data.SkativeContainer
 import dev.forgesworn.skative.data.export.AutoBackupPreferences
+import dev.forgesworn.skative.data.export.AutoBackupUiState
 import dev.forgesworn.skative.data.export.BackupState
 import dev.forgesworn.skative.data.export.ScrapbookBackupViewModel
 import dev.forgesworn.skative.diagnostics.CrashRecord
@@ -644,12 +645,16 @@ private fun UpdatesSection(versionName: String) {
     }
 }
 
-/**
- * The on/off switch, folder picker, interval, "include my identity" and
- * "Back up now", plus the quiet "last backed up" / "failing" line
- * (decisions-v0.2 §35 session 4). Bothy is not wired in here -- the one
- * target today is [dev.forgesworn.skative.data.export.SafFolderTarget].
- */
+/** A recent successful run may have skipped a write because nothing changed. */
+@androidx.annotation.StringRes
+internal fun AutoBackupUiState.statusLabel(): Int = when {
+    !enabled -> R.string.automatic_backup_off
+    failing && failureReason != null -> R.string.automatic_backup_failed
+    failing -> R.string.automatic_backup_overdue
+    lastBackupAt == null -> R.string.automatic_backup_waiting
+    else -> R.string.automatic_backup_on_schedule
+}
+
 @Composable
 private fun AutomaticBackupSection() {
     val context = LocalContext.current
@@ -697,6 +702,12 @@ private fun AutomaticBackupSection() {
         }
         ListItem(
             headlineContent = { Text(stringResource(R.string.automatic_backup)) },
+            supportingContent = {
+                Text(
+                    stringResource(state.statusLabel()),
+                    color = if (state.failing) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            },
             trailingContent = {
                 Switch(
                     checked = state.enabled,
@@ -723,28 +734,27 @@ private fun AutomaticBackupSection() {
             }
             ListItem(
                 headlineContent = {
+                    // Keep the last successful write visible during a failure.
+                    // The selected folder may have changed since that write.
+                    val date = state.lastBackupAt?.let {
+                        Instant.ofEpochMilli(it).atZone(ZoneId.systemDefault())
+                            .format(DateTimeFormatter.ofPattern("d MMM yyyy, HH:mm"))
+                    }
                     Text(
-                        text = if (state.failing) {
-                            stringResource(
-                                R.string.automatic_backup_failing,
-                                state.failureReason ?: stringResource(R.string.automatic_backup_failing_generic),
-                            )
-                        } else if (state.lastBackupAt != null) {
-                            val date = Instant.ofEpochMilli(state.lastBackupAt!!)
-                                .atZone(ZoneId.systemDefault())
-                                .format(DateTimeFormatter.ofPattern("d MMM yyyy"))
-                            stringResource(R.string.automatic_backup_last, date, state.folderName.orEmpty())
-                        } else {
-                            stringResource(R.string.automatic_backup_never)
-                        },
+                        text = if (date == null) stringResource(R.string.automatic_backup_never)
+                            else stringResource(R.string.automatic_backup_last, date),
                         style = MaterialTheme.typography.bodySmall,
-                        color = if (state.failing) {
-                            MaterialTheme.colorScheme.error
-                        } else {
-                            MaterialTheme.colorScheme.onSurfaceVariant
-                        },
                     )
                 },
+                supportingContent = if (state.failing) {
+                    {
+                        Text(
+                            state.failureReason?.takeIf { it.isNotBlank() }
+                                ?: stringResource(R.string.automatic_backup_failing_generic),
+                            color = MaterialTheme.colorScheme.error,
+                        )
+                    }
+                } else null,
                 trailingContent = {
                     TextButton(onClick = viewModel::backUpNow) {
                         Text(stringResource(R.string.automatic_backup_now))
@@ -930,9 +940,9 @@ private fun ExportRestoreSection(
             text = {
                 Text(
                     if (viewModel.canClaimArchive) {
-                        "This archive may contain several riders’ private clips, friends and notes. Claim it only if it belongs in your account. Claiming copies the scrapbook into this account and reserves the archive for you. Anything another account published comes in private. Exporting saves a ZIP you can keep separately."
+                        "This archive may contain several riders’ private clips, friends and notes. Claim it only if it belongs in your account. Claiming copies the scrapbook into this account and reserves the archive for you. Anything another account published comes in private. Exporting saves an unencrypted ZIP. Keep it private."
                     } else {
-                        "You have already claimed this archive into your account. Exporting saves a ZIP of it you can keep separately."
+                        "You have already claimed this archive into your account. Exporting saves an unencrypted ZIP. Keep it private."
                     },
                 )
             },
