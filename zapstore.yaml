@@ -7,10 +7,10 @@ release_source: ./app/build/outputs/apk/release/app-release.apk
 name: Skative
 summary: A video-first trick scrapbook for skate, scooter and BMX
 description: |
-  Import a clip, trim it, tag the trick and where you landed it, and watch it
-  join your bag. Skative works offline first and keeps your clips on your
-  phone. Share with friends, follow progress and sign in with your own Nostr
-  identity when you want to.
+  Browse spots and events without signing in. Connect My Signet to record,
+  import and save clips. Trim a clip, tag the trick and where you landed it,
+  then add it to your bag. Skative works offline first and keeps clips on
+  your phone until you choose to share them.
 license: MIT
 website: https://skative.com
 tags: [skateboarding, bmx, scooter, video, nostr]
